@@ -1,0 +1,103 @@
+{
+  "tables": {
+    "faculties": {
+      "raw_rows": 3,
+      "clean_rows": 3,
+      "rejected_rows": 0,
+      "normalized_values": 0,
+      "rejection_breakdown": {}
+    },
+    "instructors": {
+      "raw_rows": 18,
+      "clean_rows": 18,
+      "rejected_rows": 0,
+      "normalized_values": 0,
+      "rejection_breakdown": {}
+    },
+    "courses": {
+      "raw_rows": 22,
+      "clean_rows": 20,
+      "rejected_rows": 2,
+      "normalized_values": 3,
+      "rejection_breakdown": {
+        "INVALID_CREDITS_VALUE": 1,
+        "FK_MISSING_FACULTY": 1
+      }
+    },
+    "semesters": {
+      "raw_rows": 6,
+      "clean_rows": 6,
+      "rejected_rows": 0,
+      "normalized_values": 1,
+      "rejection_breakdown": {}
+    },
+    "students": {
+      "raw_rows": 1200,
+      "clean_rows": 1200,
+      "rejected_rows": 0,
+      "normalized_values": 0,
+      "rejection_breakdown": {}
+    },
+    "sections": {
+      "raw_rows": 271,
+      "clean_rows": 269,
+      "rejected_rows": 2,
+      "normalized_values": 21,
+      "rejection_breakdown": {
+        "INVALID_ROOM_CAPACITY": 1,
+        "FK_MISSING_SEMESTER": 1
+      }
+    },
+    "survey_questions": {
+      "raw_rows": 5,
+      "clean_rows": 5,
+      "rejected_rows": 0,
+      "normalized_values": 0,
+      "rejection_breakdown": {}
+    },
+    "enrollments": {
+      "raw_rows": 11407,
+      "clean_rows": 11374,
+      "rejected_rows": 33,
+      "normalized_values": 284,
+      "rejection_breakdown": {
+        "DUPLICATE_PRIMARY_KEY": 15,
+        "DUPLICATE_BUSINESS_KEY_STUDENT_SECTION": 10,
+        "GRADE_OUT_OF_RANGE": 2,
+        "MISSING_REQUIRED_FIELD": 2,
+        "COMPLETED_MISSING_FINAL_GRADE": 1,
+        "FK_MISSING_STUDENT": 1,
+        "FK_MISSING_SECTION": 1,
+        "CANCELLED_SECTION_ENROLLMENT": 1
+      }
+    },
+    "survey_responses": {
+      "raw_rows": 7983,
+      "clean_rows": 7969,
+      "rejected_rows": 14,
+      "normalized_values": 239,
+      "rejection_breakdown": {
+        "DUPLICATE_PRIMARY_KEY": 10,
+        "UNELIGIBLE_OR_NON_ENROLLED_RESPONDENT": 2,
+        "INVALID_DATE_FORMAT": 1,
+        "MISSING_REQUIRED_FIELD": 1
+      }
+    },
+    "survey_ratings": {
+      "raw_rows": 39560,
+      "clean_rows": 39537,
+      "rejected_rows": 23,
+      "normalized_values": 30,
+      "rejection_breakdown": {
+        "DUPLICATE_RESPONSE_QUESTION": 15,
+        "INVALID_LIKERT_RATING": 5,
+        "FK_MISSING_OR_REJECTED_RESPONSE": 2,
+        "FK_MISSING_QUESTION": 1
+      }
+    }
+  },
+  "total_raw_rows": 60475,
+  "total_clean_rows": 60401,
+  "total_rejected_rows": 74,
+  "total_normalized_values": 578
+}

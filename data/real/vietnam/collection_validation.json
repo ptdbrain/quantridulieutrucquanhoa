@@ -1,0 +1,92 @@
+{
+  "status": "passed",
+  "checks": [
+    "23 distinct Vietnam source records",
+    "HaUI: 37 items, 6 domains, 1 overall indicator",
+    "HaUI: 1,408 unit/year indicators across 11 units",
+    "HaUI: unique unit/year/indicator keys",
+    "HaUI: all 1,408 unit values and 132 institution values match PDF numeric captures",
+    "HaUI: 407 same-year item comparisons",
+    "HaUI: benchmark joins and percentage-point differences reconcile",
+    "UIT: 9 units, 3 course types, 1 headcount record",
+    "UIT: registration/survey totals reconcile at one independent grouping",
+    "UIT: registration/survey totals reconcile at one independent grouping",
+    "UIT: 3,645 / 4,266 students kept separate from course survey opportunities",
+    "HUST / HLU / HCMUS expected extracted row counts",
+    "HUST / HLU category counts and independently calculated shares reconcile",
+    "HCMUS: unpublished scale bounds and sample sizes stay missing",
+    "Every collected and derived row has a cataloged source"
+  ],
+  "vietnam_source_count": 23,
+  "institutions_with_collected_tables": [
+    "HUST",
+    "HAUI",
+    "UIT",
+    "HCMUS",
+    "HLU"
+  ],
+  "collected_aggregate_rows": 1537,
+  "derived_comparison_rows": 407,
+  "files": [
+    {
+      "path": "haui/bi_ready/bi_haui_2023_unit_comparison.csv",
+      "rows": 407,
+      "sha256": "0c1d30c2a3ddb838fec7ca0766a89934a68cab004ffa1643d37a7a2fe799b738"
+    },
+    {
+      "path": "haui/processed/haui_2021_2023_unit_metrics.csv",
+      "rows": 1408,
+      "sha256": "d106fbd88a3861ab3633ac4f851925d6bc120fc7d7f7cecfffda37fa5d91d0b7"
+    },
+    {
+      "path": "haui/processed/haui_2023_institution_metrics.csv",
+      "rows": 44,
+      "sha256": "c4d6e393bee53b224e77ac0cbf4437358be639c1d3b2a619bcc0a44df42c6431"
+    },
+    {
+      "path": "hcmus/processed/hcmus_2023_support_satisfaction.csv",
+      "rows": 9,
+      "sha256": "b32b769e69e684802c95aa5405e7d553b20bca005714f52bfe68d327f47867e5"
+    },
+    {
+      "path": "hlu/processed/hlu_2025_library_distributions.csv",
+      "rows": 20,
+      "sha256": "4c3c6f554c7b4324aca765aeb2b77c4754a6c921b2d9d0bdb4a4ce9c150ec02e"
+    },
+    {
+      "path": "hust/processed/hust_2017_graduate_distributions.csv",
+      "rows": 38,
+      "sha256": "a5146b2a4a1bb44b96de6a5ee8727aab2fd714e402c7da039381dd0596bf9edc"
+    },
+    {
+      "path": "hust/processed/hust_2020_2024_public_metrics.csv",
+      "rows": 5,
+      "sha256": "cb05baac568fd190d7077f1ece9d260dfbe1c2f151a2a566c9399487ce528bf6"
+    },
+    {
+      "path": "source_catalog.csv",
+      "rows": 23,
+      "sha256": "7ae5b4573d8e3095debb9610f8b37aa43bfb3970381a4c013e18a0024d63efec"
+    },
+    {
+      "path": "uit/processed/uit_2017_2018_s1_participation_by_type.csv",
+      "rows": 3,
+      "sha256": "c10cbed0229cb184595a8020683279282ae0eb745d903c75a637eeb6679e0579"
+    },
+    {
+      "path": "uit/processed/uit_2017_2018_s1_participation_by_unit.csv",
+      "rows": 9,
+      "sha256": "f97762f08a10f0184c49fb7e6be5333ca16e317e3a8ead576247aa9e971e8adf"
+    },
+    {
+      "path": "uit/processed/uit_2017_2018_s1_student_participation.csv",
+      "rows": 1,
+      "sha256": "b01a30e5400567b7a8a8747e06fe9e244abf63bdfd36c37dc8a4a73a8f96c020"
+    }
+  ],
+  "limitations": [
+    "PDF screenshots were unavailable; validation uses extracted text and numeric captures.",
+    "Original PDF bytes were not downloaded because shell DNS was unavailable.",
+    "No claim that published report percentages are free of source errors."
+  ]
+}

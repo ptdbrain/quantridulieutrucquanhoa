@@ -1,0 +1,29 @@
+﻿dataset_id,question_code,question_order,question_label_vi,scale_min,scale_max
+uci_262,Q1,1,"Thông tin nội dung, phương pháp dạy và đánh giá được cung cấp đầu kỳ",1,5
+uci_262,Q2,2,Mục tiêu môn học được nêu rõ đầu kỳ,1,5
+uci_262,Q3,3,Môn học tương xứng số tín chỉ,1,5
+uci_262,Q4,4,Nội dung giảng dạy tuân theo đề cương đã công bố,1,5
+uci_262,Q5,5,"Thảo luận, bài tập và hoạt động học tập đáp ứng kỳ vọng",1,5
+uci_262,Q6,6,"Giáo trình và học liệu đầy đủ, cập nhật",1,5
+uci_262,Q7,7,"Môn học tạo điều kiện thực hành, thí nghiệm và thảo luận",1,5
+uci_262,Q8,8,"Bài kiểm tra, bài tập, đồ án và thi hỗ trợ việc học",1,5
+uci_262,Q9,9,Người học yêu thích và muốn tham gia tích cực vào môn học,1,5
+uci_262,Q10,10,Môn học đáp ứng kỳ vọng ban đầu,1,5
+uci_262,Q11,11,Môn học hữu ích cho phát triển nghề nghiệp,1,5
+uci_262,Q12,12,Môn học mở rộng góc nhìn về cuộc sống và thế giới,1,5
+uci_262,Q13,13,Kiến thức của giảng viên phù hợp và cập nhật,1,5
+uci_262,Q14,14,Giảng viên chuẩn bị bài trước khi lên lớp,1,5
+uci_262,Q15,15,Giảng viên giảng dạy theo kế hoạch đã công bố,1,5
+uci_262,Q16,16,Giảng viên tận tâm và trình bày dễ hiểu,1,5
+uci_262,Q17,17,Giảng viên đến lớp đúng giờ,1,5
+uci_262,Q18,18,"Cách diễn đạt của giảng viên mạch lạc, dễ theo dõi",1,5
+uci_262,Q19,19,Giảng viên sử dụng hiệu quả thời gian trên lớp,1,5
+uci_262,Q20,20,Giảng viên giải thích và sẵn sàng hỗ trợ sinh viên,1,5
+uci_262,Q21,21,Giảng viên có thái độ tích cực với sinh viên,1,5
+uci_262,Q22,22,"Giảng viên cởi mở, tôn trọng ý kiến sinh viên",1,5
+uci_262,Q23,23,Giảng viên khuyến khích tham gia học tập,1,5
+uci_262,Q24,24,Giảng viên giao bài tập phù hợp và hướng dẫn thực hiện,1,5
+uci_262,Q25,25,Giảng viên giải đáp câu hỏi trong và ngoài lớp,1,5
+uci_262,Q26,26,"Hệ thống kiểm tra, đánh giá đo lường đúng mục tiêu môn học",1,5
+uci_262,Q27,27,Giảng viên cung cấp và thảo luận lời giải bài thi,1,5
+uci_262,Q28,28,Giảng viên đối xử công bằng và khách quan,1,5

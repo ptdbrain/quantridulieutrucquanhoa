@@ -1,0 +1,80 @@
+{
+  "dataset_id": "uci_262",
+  "title": "Turkiye Student Evaluation",
+  "classification": "PUBLIC REAL OBSERVATIONAL SURVEY DATA",
+  "institution": "Gazi University, Ankara, Türkiye",
+  "creators": [
+    "Ernest Fokoue",
+    "Necla Gunduz"
+  ],
+  "citation": "Fokoue, E. & Gunduz, N. (2013). Turkiye Student Evaluation [Dataset]. UCI Machine Learning Repository. https://doi.org/10.24432/C5S02S.",
+  "canonical_page": "https://archive.ics.uci.edu/dataset/262/turkiye+student+evaluation",
+  "doi": "10.24432/C5S02S",
+  "repository_donation_date": "2013-08-31",
+  "survey_collection_dates": null,
+  "license": {
+    "name": "Creative Commons Attribution 4.0 International",
+    "spdx": "CC-BY-4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "recorded_at_utc": "2026-11-11 10:56:41 UTC",
+  "collected_from": "https://raw.githubusercontent.com/abishekarun/Student-Evaluation-dataset/master/turkiye-student-evaluation_generic.csv",
+  "canonical_archive_url": "https://archive.ics.uci.edu/static/public/262/turkiye+student+evaluation.zip",
+  "transport": "Browser tool text/plain page, complete line extraction",
+  "original_archive_downloaded": false,
+  "original_upstream_bytes_verified": false,
+  "mirror_comparison": "Row count and schema agree with UCI metadata; not checked byte-for-byte against UCI.",
+  "acquisition": {
+    "shell_download_status": "Failed: DNS resolution unavailable",
+    "web_page_total_lines": 5821,
+    "extracted_line_range_inclusive": [
+      0,
+      5820
+    ],
+    "missing_line_indices": [],
+    "overlapping_lines_checked_for_equal_content": true,
+    "transformations": [
+      "Removed browser display line-number prefixes",
+      "Reassembled lines by their original zero-based index",
+      "Normalized line endings to LF"
+    ],
+    "raw_filename": "raw/turkiye-student-evaluation_generic.csv",
+    "stored_raw_sha256": "062c7b42eae0c3460161995a4455bf98c2ac42fbb9af46e4ce390a0712158861"
+  },
+  "grain": "One source row / course evaluation; respondent identity not available.",
+  "identifiers": {
+    "source_instructor_codes": [
+      1,
+      2,
+      3
+    ],
+    "source_course_codes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "response_id": "Generated technical row key only, never a student identifier.",
+    "source_row_number": "One-based CSV physical row including header."
+  },
+  "duplicate_policy": "Preserve all rows, including identical values; no respondent identifier supports deduplication.",
+  "derived_metadata": "Vietnamese question labels are paraphrases for display, not official translations.",
+  "preparation_command": "python -m src.prepare_real_data",
+  "dictionary": "../../../docs/real_data_dictionary.md",
+  "caveats": [
+    "Historical public research data; publication year is not a semester or survey timestamp.",
+    "No enrollment roster, student identifiers, grades, response-rate denominator, dates, faculties, or room capacities.",
+    "Observed instructor-course pairs are not class sections.",
+    "Benchmarks describe this released sample only and include the group being compared.",
+    "No synthetic records or fabricated missing dimensions were added."
+  ]
+}

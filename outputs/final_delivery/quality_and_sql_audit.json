@@ -1,0 +1,268 @@
+{
+  "dq_summary": {
+    "overall_passed": true,
+    "total_checks": 22,
+    "passed_checks": 22,
+    "failed_checks": 0,
+    "checks": [
+      {
+        "dimension": "Completeness",
+        "check_name": "Zero NULL primary keys across Star Schema",
+        "passed": true,
+        "expected": "0",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Completeness",
+        "check_name": "Completed enrollments have non-null final_grade",
+        "passed": true,
+        "expected": "0 missing",
+        "actual": "0 missing",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Completeness",
+        "check_name": "Zero NULL ratings in fact_survey_rating",
+        "passed": true,
+        "expected": "0",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Uniqueness",
+        "check_name": "Unique primary keys across all 10 tables",
+        "passed": true,
+        "expected": "0 duplicates",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Uniqueness",
+        "check_name": "Unique (student_id, section_id) in fact_enrollment",
+        "passed": true,
+        "expected": "0 duplicates",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Uniqueness",
+        "check_name": "Unique (student_id, section_id) in fact_survey_response",
+        "passed": true,
+        "expected": "0 duplicates",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Uniqueness",
+        "check_name": "Unique (response_id, question_id) in fact_survey_rating",
+        "passed": true,
+        "expected": "0 duplicates",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Validity",
+        "check_name": "Clean Likert ratings strictly within [1, 5]",
+        "passed": true,
+        "expected": "0 invalid",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Validity",
+        "check_name": "Clean final_grade values strictly within [0.0, 10.0]",
+        "passed": true,
+        "expected": "0 invalid",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Validity",
+        "check_name": "All sections have positive room_capacity > 0",
+        "passed": true,
+        "expected": "0 invalid",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Validity",
+        "check_name": "Section response_rate_pct within [0, 100]",
+        "passed": true,
+        "expected": "0 out-of-bounds",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Validity",
+        "check_name": "Section completion_rate_pct within [0, 100]",
+        "passed": true,
+        "expected": "0 out-of-bounds",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Consistency",
+        "check_name": "grade_category matches final_grade scale",
+        "passed": true,
+        "expected": "0 mismatches",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Consistency",
+        "check_name": "is_passed flag matches pass_threshold",
+        "passed": true,
+        "expected": "0 mismatches",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Consistency",
+        "check_name": "Valid survey responses <= eligible students per section",
+        "passed": true,
+        "expected": "0 violations",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Referential Integrity",
+        "check_name": "Zero orphan foreign keys across Star Schema",
+        "passed": true,
+        "expected": "0 orphans",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Referential Integrity",
+        "check_name": "All survey responses belong to active enrolled students",
+        "passed": true,
+        "expected": "0 ineligible",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Accuracy & Reconciliation",
+        "check_name": "Row accounting: clean + rejected == raw (all tables)",
+        "passed": true,
+        "expected": "0 mismatched tables",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Accuracy & Reconciliation",
+        "check_name": "Grade distribution sum == Completed enrollments",
+        "passed": true,
+        "expected": "10467",
+        "actual": "10467",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Accuracy & Reconciliation",
+        "check_name": "Class count consistent (dim_section == section == course_sem)",
+        "passed": true,
+        "expected": "267",
+        "actual": "sec=267, course_sem=267",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Accuracy & Reconciliation",
+        "check_name": "No double counting across enrollment rollups",
+        "passed": true,
+        "expected": "10674",
+        "actual": "sec=10674, cs=10674, fs=10674",
+        "failed_count": 0,
+        "details": ""
+      },
+      {
+        "dimension": "Accuracy & Reconciliation",
+        "check_name": "Institution OVERALL benchmark reconciles with micro ratings",
+        "passed": true,
+        "expected": "0 diffs > 1e-4",
+        "actual": "0",
+        "failed_count": 0,
+        "details": ""
+      }
+    ]
+  },
+  "sql_report": {
+    "sql_integrity_checks": {
+      "invalid_likert_ratings": 0,
+      "invalid_final_grades": 0,
+      "ineligible_survey_responses": 0,
+      "cancelled_section_enrollments": 0,
+      "response_rate_over_100": 0,
+      "grade_distribution_reconciliation": 0,
+      "enrollment_sum_reconciliation": 0
+    },
+    "all_sql_checks_passed": true,
+    "sql_vs_python_reconciliation": {
+      "1_total_enrollment": {
+        "rows_compared": 6,
+        "max_abs_diff": 0.0,
+        "matched": true
+      },
+      "2_class_count": {
+        "rows_compared": 18,
+        "max_abs_diff": 0.0,
+        "matched": true
+      },
+      "3_response_rate": {
+        "rows_compared": 120,
+        "max_abs_diff": 0.0,
+        "matched": true
+      },
+      "4_completion_and_pass_rate": {
+        "rows_compared": 120,
+        "max_abs_diff": 0.0,
+        "matched": true
+      },
+      "5_average_rating": {
+        "rows_compared": 600,
+        "max_abs_diff": 0.0001,
+        "matched": true
+      },
+      "6_faculty_benchmark": {
+        "rows_compared": 90,
+        "max_abs_diff": 0.0001,
+        "matched": true
+      },
+      "7_institution_benchmark": {
+        "rows_compared": 30,
+        "max_abs_diff": 0.0,
+        "matched": true
+      },
+      "8_capacity_utilization": {
+        "rows_compared": 267,
+        "max_abs_diff": 0.0,
+        "matched": true
+      },
+      "9_grade_distribution": {
+        "rows_compared": 515,
+        "max_abs_diff": 0.0,
+        "matched": true
+      }
+    },
+    "all_reconciled": true
+  }
+}

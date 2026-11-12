@@ -1,0 +1,24 @@
+{
+  "recorded_at_utc": "2026-11-11 12:12:12 UTC",
+  "source_report_year": 2023,
+  "classification": "PUBLIC REAL INSTITUTIONAL AGGREGATES",
+  "original_pdf_bytes_downloaded": false,
+  "annual_pdf_text_access": "Direct initial fetch rejected the ~61.6 MB file. Opening the indexed primary PDF result succeeded and exposed 1562 text lines. Table 5 is readable at browser line 1230.",
+  "visual_verification_completed": false,
+  "screenshot_status": "Failed: cache miss at PDF page index 44.",
+  "source_urls": [
+    "https://www.hust.edu.vn/uploads/sys/about/bao-cao-thuong-nien-2023.pdf",
+    "https://hust.edu.vn/vi/news/tin-tuc-su-kien/pho-chu-nhiem-uy-ban-van-hoa-va-xa-hoi-cua-quoc-hoi-bach-khoa-ha-noi-da-linh-hoat-tien-phong-de-co-cach-lam-moi-655422.html",
+    "https://hust.edu.vn/vi/news/tin-tuc-su-kien/hoi-nghi-dai-bieu-can-bo-vien-chuc-2025-nen-tang-cho-chu-ky-phat-trien-moi-655782.html"
+  ],
+  "annual_table_printed_pages": "44–45",
+  "threshold_semantics": "Thresholds reproduced from the annual report's comparison with the higher education institution standard; they are not faculty or institution survey means.",
+  "scope_warnings": [
+    "Report-year 2023 is not a per-response survey timestamp.",
+    "Graduation refers to programme graduation, not course completion.",
+    "2025 news uses 85.2 and 76.6 for service groups whereas annual-report table names lecturer satisfaction and graduate overall satisfaction. Use source-specific labels and never treat these as identical or a time series.",
+    "New admission counts, enrolled headcounts, course counts, class counts, and learner-participation counts have different grains.",
+    "Preserve value_relation='gt' for more-than observations.",
+    "Cannot reconstruct faculty/course/instructor/semester microdata from these aggregates."
+  ]
+}

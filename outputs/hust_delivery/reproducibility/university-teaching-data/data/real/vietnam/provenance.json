@@ -1,0 +1,47 @@
+{
+  "classification": "PUBLIC REAL AGGREGATES, EXTRACTED FROM OFFICIAL VIETNAMESE UNIVERSITY REPORTS AND ARTICLES",
+  "collected_date": "2026-11-11",
+  "source_catalog": "source_catalog.json",
+  "collected_institutions": [
+    "HUST",
+    "HAUI",
+    "UIT",
+    "HCMUS",
+    "HLU"
+  ],
+  "collected_source_count": 7,
+  "discovered_vietnam_source_count": 23,
+  "collected_aggregate_rows": 1537,
+  "derived_bi_comparison_rows": 407,
+  "acquisition": {
+    "tool": "Web browsing PDF text and HTML text",
+    "original_pdf_files_downloaded": false,
+    "shell_network_status": "DNS resolution failed",
+    "pdf_screenshot_status": "Attempted on HUST, HaUI, UIT; failed with cache miss",
+    "visual_verification_completed": false,
+    "values_estimated_from_chart_geometry": false
+  },
+  "processing": [
+    "Copied published numeric tables; kept published values rather than fabricating respondent rows.",
+    "Mapped HaUI appendix 2 to 44 institution indicators; appendix 3 to five units by three years; appendix 4 to five units by three years plus one unit by two years.",
+    "Read two-decimal numeric cells separately from concatenated PDF page footers.",
+    "Used 2023 from the HaUI report cover, rather than the 2023–2024 index link label.",
+    "Added short paraphrased display labels; local indicator and unit codes are technical labels.",
+    "Recomputed rates only where counts supply a denominator; kept published rates in separate fields.",
+    "Calculated HaUI 2023 differences in percentage points using institution and unit indices for the same item and year."
+  ],
+  "source_limitations": [
+    "Most collected rows are aggregates, not individual-level research survey records.",
+    "HaUI satisfaction index percent is not top-two-box satisfaction percent; retain both source columns.",
+    "HaUI merger-adjusted historical units: Foreign Languages–Tourism was formed in December 2021; Mechanics–Automotive in August 2023. The report averages predecessor units for relevant historical comparisons.",
+    "No unit/item response counts in HaUI appendix tables: cannot reconstruct response-weighted institution benchmarks.",
+    "HUST 2017 charts and printed table can round percentages differently; counts and printed table percentages are retained. Group counts differ between questions.",
+    "UIT report rating sections omit some classes with response below 50 percent; participation table and rating summaries therefore differ in scope.",
+    "UIT timetable/survey counts count course registration opportunities, while 3645/4266 counts students. Do not combine these denominators.",
+    "HLU selected item denominators differ. The uncollected reader-demographic section contains count/percentage inconsistencies.",
+    "HCMUS source excerpt does not specify sample size or maximum rating scale; those fields remain empty.",
+    "No open license is assumed for an official report just because it is publicly readable."
+  ],
+  "validation_command": "python -m src.validate_vietnam_data",
+  "validation_report": "collection_validation.json"
+}

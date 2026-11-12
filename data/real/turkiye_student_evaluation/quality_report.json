@@ -1,0 +1,27 @@
+{
+  "dataset_id": "uci_262",
+  "source_file_sha256": "062c7b42eae0c3460161995a4455bf98c2ac42fbb9af46e4ce390a0712158861",
+  "source_row_count": 5820,
+  "source_column_count": 33,
+  "instructor_count": 3,
+  "course_count": 13,
+  "observed_instructor_course_pairs": 14,
+  "rating_count": 162960,
+  "missing_cells": 0,
+  "out_of_range_ratings": 0,
+  "identical_value_extra_rows_retained": 1843,
+  "overall_rating_sum": 519216,
+  "response_id_is_generated_row_key_not_student_id": true,
+  "unsupported_kpis": [
+    "enrollment",
+    "response_rate",
+    "completion_rate",
+    "grade_distribution",
+    "room_capacity_utilization",
+    "semester_trend",
+    "faculty_benchmark",
+    "institution_benchmark",
+    "unique_student_count",
+    "class_section_count"
+  ]
+}

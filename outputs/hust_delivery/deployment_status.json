@@ -1,0 +1,11 @@
+{
+  "status": "not_published",
+  "project_id": "appgprj_6af45aea9bbc81918d4e82abe37a4d6a",
+  "audience": "owner_private",
+  "last_completed_step": "Private Site created; local static assets and deliverables prepared",
+  "failed_step": "Push exact source through Sites source helper",
+  "failure_reason": "Could not resolve host: git.chatgpt-team.site",
+  "live_url": null,
+  "local_dashboard": "dashboard/index.html",
+  "note": "No saved deployment or live URL was verified. Continue with existing project_id if publishing is retried; do not create another Site."
+}

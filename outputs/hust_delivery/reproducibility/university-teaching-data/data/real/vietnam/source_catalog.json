@@ -1,0 +1,490 @@
+{
+  "verified_at_utc": "2026-11-11 11:24:57 UTC",
+  "source_count": 23,
+  "sources": [
+    {
+      "id": "mendeley_hmp8vbyw5m_v1",
+      "title": "Data for: Data survey on the factors affecting students' satisfaction and academic performance among private universities in Vietnam",
+      "country": "Vietnam",
+      "landing_page": "https://data.mendeley.com/datasets/hmp8vbyw5m/1",
+      "doi": "10.17632/hmp8vbyw5m.1",
+      "license": "CC-BY-4.0",
+      "published_date": "2020-10-06",
+      "status": "landing_page_verified_files_not_collected",
+      "downloaded_rows": null,
+      "observed_columns": null,
+      "suitability": "Candidate for university student satisfaction; must inspect questionnaire and file schema.",
+      "limitations": [
+        "File names, row count, keys and item-level columns not verified.",
+        "Do not join with Gazi responses or label as a course-level evaluation without evidence."
+      ],
+      "institution": "Nghiên cứu tại các đại học tư thục Việt Nam",
+      "source_type": "research_survey_dataset",
+      "period": "Công bố 2020",
+      "granularity": "publisher_described_survey_data",
+      "fit_for_project_vi": "Nguồn về hài lòng và kết quả học tập; cần kiểm tra câu hỏi và khóa trong file."
+    },
+    {
+      "id": "mendeley_k4cbg4fz6t_v2",
+      "title": "Survey dataset on student perceptions and experiences of quality assurance in Vietnamese universities",
+      "country": "Vietnam",
+      "landing_page": "https://data.mendeley.com/datasets/k4cbg4fz6t/2",
+      "publication_article": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10279538/",
+      "doi": "10.17632/k4cbg4fz6t.2",
+      "license": "CC-BY-4.0",
+      "published_date": "2023-02-21",
+      "survey_collection_period": "2020-07 to 2020-09",
+      "status": "landing_page_verified_files_not_collected",
+      "publisher_reported_responses": 1323,
+      "downloaded_rows": null,
+      "observed_columns": null,
+      "suitability": "Institution-level quality assurance perceptions; separate study, not course or instructor evaluation.",
+      "limitations": [
+        "File contents and schema not inspected.",
+        "Convenience sample is not representative of all Vietnamese university students.",
+        "No verified keys linking to Gazi or the synthetic pipeline."
+      ],
+      "institution": "Nghiên cứu tại nhiều đại học Việt Nam; nhóm tác giả Văn Lang",
+      "source_type": "research_survey_dataset",
+      "period": "07–09/2020",
+      "granularity": "publisher_described_survey_data",
+      "fit_for_project_vi": "Khảo sát nhận thức đảm bảo chất lượng, không phải đánh giá từng môn."
+    },
+    {
+      "id": "hust_graduate_survey_2017",
+      "institution": "Đại học Bách khoa Hà Nội",
+      "title": "Phụ lục kết quả khảo sát sinh viên tốt nghiệp 2017",
+      "country": "Vietnam",
+      "landing_page": "https://hust.edu.vn/uploads/sys/quality-assurance/2019/05/cea-04-03-03-tong-hop-khao-sat-sv-tot-nghiep-2017.382459.20493.pdf",
+      "source_type": "official_report",
+      "period": "2017",
+      "granularity": "category_counts",
+      "status": "collected_aggregate_tables",
+      "fit_for_project_vi": "Phân phối việc làm, thu nhập; không phải điểm từng lớp.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "local_files": [
+        "hust/processed/hust_2017_graduate_distributions.csv"
+      ],
+      "collected_rows": 38,
+      "limitations": [
+        "Đơn vị/phạm vi mẫu không được xác định đầy đủ trong phụ lục.",
+        "Giữ tỷ lệ bảng nguồn; không đọc số lượng từ độ dài cột biểu đồ."
+      ]
+    },
+    {
+      "id": "hust_political_studies_2023_2024",
+      "institution": "Đại học Bách khoa Hà Nội",
+      "title": "Số liệu giảng dạy và hài lòng các học phần lý luận chính trị",
+      "country": "Vietnam",
+      "landing_page": "https://hust.edu.vn/vi/news/cong-tac-dang-va-doan-the/ban-tuyen-giao-va-dan-van-trung-uong-khao-sat-ket-qua-trien-khai-ket-luan-so-94-kl-tw-tai-dai-hoc-bach-khoa-ha-noi-655408.html",
+      "source_type": "official_news",
+      "period": "2020; 2024; 2023-2024",
+      "granularity": "published_scope_metrics",
+      "status": "collected_aggregate_tables",
+      "fit_for_project_vi": "Điểm hài lòng 3.4/4 và hai mốc người học B-learning, phạm vi Khoa Lý luận chính trị.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "local_files": [
+        "hust/processed/hust_2020_2024_public_metrics.csv"
+      ],
+      "collected_rows": 3,
+      "limitations": [
+        "Không công bố phiếu chi tiết hoặc mẫu số điểm hài lòng.",
+        "Không áp dụng điểm này cho toàn HUST."
+      ]
+    },
+    {
+      "id": "hust_scls_dialogue_2024",
+      "institution": "Đại học Bách khoa Hà Nội - Trường Hóa và Khoa học Sự sống",
+      "title": "Khảo sát phục vụ đối thoại sinh viên 2023-2024",
+      "country": "Vietnam",
+      "landing_page": "https://scls.hust.edu.vn/vi/news/diem-tin/sinh-hoat-cong-dan-doi-thoai-giua-nha-truong-va-sinh-vien-truong-hoa-va-khoa-hoc-su-song-nam-hoc-2023-2024-168.html",
+      "source_type": "official_news",
+      "period": "10–20/03/2024",
+      "granularity": "published_scope_metrics",
+      "status": "collected_aggregate_tables",
+      "fit_for_project_vi": "1.953 người tham gia, tỷ lệ công bố 34%; xác định được phạm vi khảo sát.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "local_files": [
+        "hust/processed/hust_2020_2024_public_metrics.csv"
+      ],
+      "collected_rows": 2,
+      "limitations": [
+        "Không suy ngược tổng sinh viên chính xác từ tỷ lệ làm tròn 34%.",
+        "Chưa có bảng điểm đánh giá theo câu."
+      ]
+    },
+    {
+      "id": "hust_annual_reports_2020_2023",
+      "institution": "Đại học Bách khoa Hà Nội",
+      "title": "Kho báo cáo thường niên 2020–2023",
+      "country": "Vietnam",
+      "landing_page": "https://hust.edu.vn/vi/about/bao-cao-thuong-nien.html",
+      "source_type": "official_report_index",
+      "period": "2020–2023",
+      "granularity": "institution_year",
+      "status": "index_verified_files_not_collected",
+      "fit_for_project_vi": "Ứng viên cho quy mô đào tạo, nhân lực, cơ sở vật chất; cần đọc bảng cụ thể.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "file_urls": [
+        "https://hust.edu.vn/uploads/sys/about/bao-cao-thuong-nien-2023.pdf",
+        "https://hust.edu.vn/uploads/sys/about/20231110_-bao-cao-thuong-nien-2022-verfinal.pdf",
+        "https://hust.edu.vn/uploads/sys/about/tieng-viet-annual-report-2021-20220720-indd.pdf",
+        "https://hust.edu.vn/uploads/sys/about/annual-report-2020-v6-20210823-indd.pdf"
+      ],
+      "limitations": [
+        "PDF năm 2023 bị công cụ duyệt từ chối vì kích thước khoảng 61.6 MB.",
+        "Chưa trích số liệu từ file."
+      ]
+    },
+    {
+      "id": "hust_annual_report_2024",
+      "institution": "Đại học Bách khoa Hà Nội",
+      "title": "Báo cáo thường niên năm 2024",
+      "country": "Vietnam",
+      "landing_page": "https://hust.edu.vn/vi/ba-cong-khai/bao-cao-thuong-nien-nam-2024.html",
+      "source_type": "official_report_index",
+      "period": "2024",
+      "granularity": "institution_year",
+      "status": "landing_page_verified_files_not_collected",
+      "fit_for_project_vi": "Đầu mối báo cáo cấp trường mới hơn; không sử dụng số liệu footer làm chỉ tiêu năm 2024.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "limitations": [
+        "Tài liệu nhúng không được trích xuất thành bảng trong lần thu thập này."
+      ]
+    },
+    {
+      "id": "hust_public_disclosure_archive",
+      "institution": "Đại học Bách khoa Hà Nội",
+      "title": "Ba công khai: năm học 2023–2024 về trước",
+      "country": "Vietnam",
+      "landing_page": "https://www.hust.edu.vn/vi/ba-cong-khai/thong-tin-cong-khai-313404.html",
+      "source_type": "official_report_index",
+      "period": "2017–2024",
+      "granularity": "institution_year",
+      "status": "search_index_verified_files_not_collected",
+      "fit_for_project_vi": "Các biểu chất lượng đào tạo, cơ sở vật chất, giảng viên và tài chính; chưa phải dữ liệu lớp.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "limitations": [
+        "Chưa kiểm tra và tải từng biểu đính kèm."
+      ]
+    },
+    {
+      "id": "haui_satisfaction_2023",
+      "institution": "Đại học Công nghiệp Hà Nội",
+      "title": "Báo cáo hài lòng người học đối với dịch vụ công năm 2023",
+      "country": "Vietnam",
+      "landing_page": "https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf",
+      "source_type": "official_report",
+      "period": "2021–2023; khảo sát chính 2023",
+      "granularity": "unit_year_indicator",
+      "status": "collected_aggregate_tables",
+      "fit_for_project_vi": "Có thể dựng dot plot đơn vị so với trường theo cùng tiêu chí và chỉ số, cùng năm 2023.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "publisher_reported_responses": 25054,
+      "collected_institution_rows": 44,
+      "collected_unit_year_rows": 1408,
+      "collected_bi_comparison_rows": 407,
+      "local_files": [
+        "haui/processed/haui_2023_institution_metrics.csv",
+        "haui/processed/haui_2021_2023_unit_metrics.csv",
+        "haui/bi_ready/bi_haui_2023_unit_comparison.csv"
+      ],
+      "limitations": [
+        "Chỉ số hài lòng quy đổi phần trăm khác tỷ lệ chọn mức 4+5.",
+        "Không có số phiếu từng đơn vị/câu để tính lại benchmark có trọng số.",
+        "Đơn vị sáp nhập được báo cáo tính lại lịch sử; không coi là cấu trúc tổ chức ổn định."
+      ]
+    },
+    {
+      "id": "haui_satisfaction_2025",
+      "institution": "Đại học Công nghiệp Hà Nội",
+      "title": "Báo cáo hài lòng dịch vụ giáo dục công năm 2025",
+      "country": "Vietnam",
+      "landing_page": "https://www.haui.edu.vn/media/29/uffile-upload-no-title29833.pdf",
+      "source_type": "official_report",
+      "period": "14/04–14/05/2025",
+      "granularity": "institution_and_unit_aggregates",
+      "status": "pdf_text_read_tables_not_collected",
+      "fit_for_project_vi": "Nguồn mới với 2.969 quan sát ở 9 khoa thuộc 3 trường; khác thiết kế khảo sát 2023.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "publisher_reported_responses": 2969,
+      "limitations": [
+        "Văn bản ghi khoa Tự động hóa 330 nhưng nhãn biểu đồ 303; cần kiểm tra PDF gốc.",
+        "Không nối chuỗi 2023–2025 khi chưa đối chiếu thay đổi bộ câu hỏi và phạm vi mẫu."
+      ]
+    },
+    {
+      "id": "uit_teaching_2017_2018_s1",
+      "institution": "Đại học Công nghệ Thông tin - ĐHQG TP.HCM",
+      "title": "Khảo sát sinh viên về hoạt động giảng dạy HKI 2017–2018",
+      "country": "Vietnam",
+      "landing_page": "https://dbcl.uit.edu.vn/sites/default/files/uploads/files/202202/bc_khao_sat_mon_hoc_hki_2017-2018_toan_truong.pdf",
+      "source_type": "official_report",
+      "period": "HKI 2017–2018",
+      "granularity": "unit_and_course_type_survey_opportunities",
+      "status": "collected_aggregate_tables",
+      "fit_for_project_vi": "Có mẫu số đăng ký theo thời khóa biểu và số phiếu; tính tỷ lệ phản hồi theo đơn vị/loại môn.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "local_files": [
+        "uit/processed/uit_2017_2018_s1_participation_by_unit.csv",
+        "uit/processed/uit_2017_2018_s1_participation_by_type.csv",
+        "uit/processed/uit_2017_2018_s1_student_participation.csv"
+      ],
+      "collected_rows": 13,
+      "reported_timetable_count": 31250,
+      "reported_survey_count": 26689,
+      "reported_participating_students": 3645,
+      "reported_target_students": 4266,
+      "limitations": [
+        "Phiếu theo môn và số sinh viên là hai mức chi tiết khác nhau.",
+        "Thang đánh giá 1–4; không ép vào Likert 1–5.",
+        "Báo cáo điểm loại một số lớp có tỷ lệ phản hồi dưới 50%; bảng tỷ lệ phản hồi có phạm vi rộng hơn."
+      ]
+    },
+    {
+      "id": "hcmus_support_2023",
+      "institution": "Đại học Khoa học Tự nhiên - ĐHQG TP.HCM",
+      "title": "Cải tiến chất lượng sau khảo sát, Phòng Quản trị - Thiết bị năm 2023",
+      "country": "Vietnam",
+      "landing_page": "https://ktdbcl.hcmus.edu.vn/attachments/article/840/16-Phong%20QTTB.pdf",
+      "source_type": "official_report",
+      "period": "2023",
+      "granularity": "indicator_by_respondent_scope",
+      "status": "collected_aggregate_tables",
+      "fit_for_project_vi": "Có điểm trung bình và tỷ lệ hài lòng về dịch vụ hỗ trợ; phân biệt cán bộ và sinh viên.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "local_files": [
+        "hcmus/processed/hcmus_2023_support_satisfaction.csv"
+      ],
+      "collected_rows": 9,
+      "limitations": [
+        "Thang điểm tối đa và số phiếu không được nêu ngay trong tài liệu trích.",
+        "Không gộp điểm các nhóm người trả lời."
+      ]
+    },
+    {
+      "id": "hlu_library_2025",
+      "institution": "Đại học Luật Hà Nội",
+      "title": "Kết quả khảo sát chất lượng phục vụ thư viện năm 2025",
+      "country": "Vietnam",
+      "landing_page": "https://thuvien.hlu.edu.vn/KIPOSDATA0/KIPOSSysWebFiles/files/DamBaoChatLuong/TongHopKetQuaKhaoSat2025.pdf",
+      "source_type": "official_report",
+      "period": "2025",
+      "granularity": "item_response_category_counts",
+      "status": "collected_aggregate_tables",
+      "fit_for_project_vi": "Bổ sung biểu đồ phân phối hài lòng tài liệu in và tài liệu số.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "local_files": [
+        "hlu/processed/hlu_2025_library_distributions.csv"
+      ],
+      "collected_rows": 20,
+      "limitations": [
+        "Mẫu số thay đổi theo câu; không phải điểm đánh giá giảng viên.",
+        "Các tỷ lệ ở phần nhóm bạn đọc có dấu hiệu không khớp số đếm; phần đó không được nhập."
+      ]
+    },
+    {
+      "id": "hou_teaching_reports_2021_2026",
+      "institution": "Đại học Mở Hà Nội - Viện CNSH và CNTP",
+      "title": "Kho báo cáo phản hồi hoạt động giảng dạy theo học kỳ",
+      "country": "Vietnam",
+      "landing_page": "https://biotech.hou.edu.vn/ho-tro-sinh-vien/bao-cao-ket-qua-khao-sat-ve-hoat-dong-giang-day-cua-giang-vien/",
+      "source_type": "official_report_index",
+      "period": "2021–2026",
+      "granularity": "semester_reports",
+      "status": "index_verified_pdf_retrieval_failed",
+      "fit_for_project_vi": "Nguồn gần bài toán môn–giảng viên và nhiều học kỳ.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "limitations": [
+        "Chưa trích bảng: một file 13.4 MB vượt giới hạn công cụ; file khác lỗi cache.",
+        "Phạm vi trang là Viện, không mặc định dữ liệu toàn trường."
+      ]
+    },
+    {
+      "id": "hcmou_course_evaluation_2023_2024_s1",
+      "institution": "Đại học Mở TP.HCM - Trung tâm Đào tạo từ xa",
+      "title": "Phụ lục khảo sát môn học và giảng viên HKI 2023–2024",
+      "country": "Vietnam",
+      "landing_page": "https://www.oude.edu.vn/www/uploads/files/Ket_qua_khao_sat/y_kien_phan_hoi_cua_nguoi_hoc_ve_hd_giang_vien/2024/233_bao_cao_khao_sat_phan_hoi_thong_tin_ve_mon_hoc_va_giang_vien_cua_hk1_2023_2024.pdf",
+      "source_type": "official_report",
+      "period": "HKI 2023–2024",
+      "granularity": "course_instructor_location_aggregates",
+      "status": "indexed_table_verified_full_pdf_too_large",
+      "fit_for_project_vi": "Rất gần dashboard: mục lục bảng có môn, giảng viên, địa điểm, số SV đăng ký/đánh giá, C1–C26 và TB.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "index_page": "https://www.oude.edu.vn/student/khảo-sát-lấy-ý-kiến-phản-hồi-từ-người-học-về-hoạt-động-giảng-dạy-của-giảng-viên-78",
+      "limitations": [
+        "File 22.3 MB chưa đọc/tải toàn bộ; không có CSV hoàn chỉnh.",
+        "Chưa xác minh mẫu số khảo sát hợp lệ và ý nghĩa toàn bộ C1–C26.",
+        "Phân biệt với Đại học Mở Hà Nội."
+      ]
+    },
+    {
+      "id": "hcmute_teaching_reports",
+      "institution": "Đại học Sư phạm Kỹ thuật TP.HCM",
+      "title": "Danh mục khảo sát sinh viên đánh giá hoạt động giảng dạy",
+      "country": "Vietnam",
+      "landing_page": "https://qao.hcmute.edu.vn/TopicId/0b026216-a7ce-41ba-ac3b-7480305176b5/khao-sat-sv-danh-gia-hdgd-cua-gv",
+      "source_type": "official_report_index",
+      "period": "2022–2026",
+      "granularity": "semester_reports",
+      "status": "search_index_verified_direct_page_502",
+      "fit_for_project_vi": "Có danh mục nhiều học kỳ; phù hợp mở rộng sau khi tải được báo cáo.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "limitations": [
+        "Đọc trực tiếp trang gặp 502; chưa xác minh bảng và quyền truy cập từng file."
+      ]
+    },
+    {
+      "id": "uit_vsfc",
+      "institution": "Nhóm tác giả UIT; phản hồi từ một đại học Việt Nam",
+      "title": "UIT-VSFC: Vietnamese Students’ Feedback Corpus",
+      "country": "Vietnam",
+      "landing_page": "https://github.com/kietnv/uit-vsfc",
+      "source_type": "research_text_dataset",
+      "period": "2013–2016; công bố 2018",
+      "granularity": "feedback_sentence",
+      "status": "author_page_verified_dataset_not_collected",
+      "fit_for_project_vi": "Phân tích cảm xúc và chủ đề phản hồi, không tính điểm Likert hay số người học.",
+      "license": "not_verified_from_original_distribution",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "publisher_reported_sentences": 16175,
+      "original_distribution": "http://nlp.uit.edu.vn/datasets/",
+      "limitations": [
+        "Không xác nhận trường nơi thu thập chỉ dựa vào tên UIT của nhóm tác giả.",
+        "Nhãn cảm xúc/chủ đề không phải điểm khảo sát.",
+        "Kiểm tra điều kiện sử dụng tại bản phát hành gốc trước khi lấy dữ liệu."
+      ]
+    },
+    {
+      "id": "neu_esc",
+      "institution": "Nhóm nghiên cứu Đại học Kinh tế Quốc dân và cộng sự",
+      "title": "NEU-ESC: Educational Sentiment and Topic Classification",
+      "country": "Vietnam",
+      "landing_page": "https://huggingface.co/datasets/hung20gg/NEU-ESC",
+      "source_type": "research_text_dataset",
+      "period": "công bố 2024/2025",
+      "granularity": "forum_comment",
+      "status": "gated_requires_login_and_contact_sharing",
+      "fit_for_project_vi": "Dữ liệu tiếng Việt về giáo dục cho sentiment/topic; không phải phiếu đánh giá môn chính thức.",
+      "license": "Apache-2.0 as stated on dataset card; access remains gated",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "publication": "https://arxiv.org/abs/2506.23524",
+      "limitations": [
+        "Chưa tải dữ liệu; không cung cấp thông tin liên hệ thay người dùng.",
+        "Nguồn diễn đàn, không đại diện toàn bộ sinh viên hoặc riêng NEU."
+      ]
+    },
+    {
+      "id": "vnu_ued_blended_472",
+      "institution": "Đại học Giáo dục - ĐHQG Hà Nội",
+      "title": "Evaluating teaching quality in blended learning environments",
+      "country": "Vietnam",
+      "landing_page": "https://data.mendeley.com/datasets/289trw52t9/2",
+      "source_type": "research_survey_dataset",
+      "period": "bản 2 công bố 06/04/2026",
+      "granularity": "respondent_item",
+      "status": "landing_page_verified_files_not_collected",
+      "fit_for_project_vi": "Ứng viên dữ liệu Likert 1–5 gần nhất cho đánh giá chất lượng giảng dạy tại Việt Nam.",
+      "license": "CC-BY-4.0",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "doi": "10.17632/289trw52t9.2",
+      "publication": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13285222/",
+      "publisher_reported_responses": 472,
+      "publisher_reported_items": 62,
+      "limitations": [
+        "432 sinh viên, 40 giảng viên theo bài báo; phải tách vai trò.",
+        "Chưa tải và kiểm tra các khóa môn, lớp, giảng viên, học kỳ."
+      ]
+    },
+    {
+      "id": "mendeley_hd2z967zjh_v1",
+      "institution": "Sinh viên đại học Việt Nam; trang nguồn không liệt kê rõ từng trường",
+      "title": "Technology Gap, Academic Performance, Learning Satisfaction and Motivation",
+      "country": "Vietnam",
+      "landing_page": "https://data.mendeley.com/datasets/hd2z967zjh/1",
+      "source_type": "research_survey_dataset",
+      "period": "01–03/2026",
+      "granularity": "respondent_item",
+      "status": "landing_page_verified_files_not_collected",
+      "fit_for_project_vi": "3.629 phản hồi, thang 1–5; dùng nghiên cứu hài lòng học tập trong môi trường số.",
+      "license": "CC-BY-4.0",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "doi": "10.17632/hd2z967zjh.1",
+      "publisher_reported_responses": 3629,
+      "limitations": [
+        "Kết quả học tập là cấu trúc tự báo cáo theo khảo sát; không gọi là bảng điểm chính thức.",
+        "Chưa kiểm tra file hay khóa liên kết học phần."
+      ]
+    },
+    {
+      "id": "mendeley_gamification_255",
+      "institution": "Nghiên cứu có đơn vị lưu trữ UEH; người học ở Hà Nội và TP.HCM",
+      "title": "Gamification elements and learning effectiveness among Vietnamese students",
+      "country": "Vietnam",
+      "landing_page": "https://data.mendeley.com/datasets/6n8brzcg7t/3",
+      "source_type": "research_survey_dataset",
+      "period": "01–03/2023",
+      "granularity": "respondent_item",
+      "status": "landing_page_verified_files_not_collected",
+      "fit_for_project_vi": "255 phản hồi về trò chơi hóa, hài lòng và hiệu quả học tập; nguồn bổ sung theo chủ đề.",
+      "license": "CC-BY-4.0",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "doi": "10.17632/6n8brzcg7t.3",
+      "publisher_reported_responses": 255,
+      "limitations": [
+        "Đơn vị tác giả/lưu trữ UEH không chứng minh toàn bộ người trả lời là sinh viên UEH.",
+        "Chưa kiểm tra file; không thay thế khảo sát môn–giảng viên."
+      ]
+    },
+    {
+      "id": "usth_stakeholder_2024_2025",
+      "institution": "Đại học Khoa học và Công nghệ Hà Nội (USTH)",
+      "title": "Báo cáo khảo sát các bên liên quan 2024–2025",
+      "country": "Vietnam",
+      "landing_page": "https://usth.edu.vn/bao-cao-ket-qua-khao-sat-cac-ben-lien-quan-nam-hoc-2024-2025-23544/",
+      "source_type": "official_report_index",
+      "period": "2024–2025",
+      "granularity": "semester_and_service_reports",
+      "status": "explicitly_internal_usth_account_required",
+      "fit_for_project_vi": "Danh mục có khảo sát học phần/giảng dạy; cần được trường cấp quyền.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "limitations": [
+        "Trang nêu chỉ lưu hành nội bộ và dùng email USTH; không coi là dữ liệu mở."
+      ]
+    },
+    {
+      "id": "hict_teaching_2023_2024_s2",
+      "institution": "Đại học Công nghiệp Dệt May Hà Nội",
+      "title": "Kết quả khảo sát giảng dạy HKII 2023–2024",
+      "country": "Vietnam",
+      "landing_page": "https://hict.edu.vn/dam-bao-chat-luong/ket-qua-khao-sat-sinh-vien-ve-giang-day-cua-giang-vien-trong-hoc-ky-2-nam-hoc-2023-2024-tai-truong.htm",
+      "source_type": "official_news",
+      "period": "HKII 2023–2024",
+      "granularity": "published_survey_summary",
+      "status": "search_index_verified_direct_page_403",
+      "fit_for_project_vi": "Bản chỉ mục nêu 14.978 lượt phản hồi và 118/187 giảng viên; có đối sánh học kỳ.",
+      "license": "not_stated_on_reviewed_report",
+      "verified_at_utc": "2026-11-11 11:24:57 UTC",
+      "limitations": [
+        "Trang trực tiếp trả 403; chưa trích số từ biểu đồ.",
+        "14.978 là lượt phản hồi, không được gọi là sinh viên duy nhất."
+      ]
+    }
+  ]
+}

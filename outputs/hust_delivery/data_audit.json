@@ -1,0 +1,49 @@
+{
+  "classification": "Public institutional aggregates; synthetic demonstration in separate view",
+  "public_source_count": 27,
+  "tables": {
+    "hust_verified_metrics": {
+      "rows": 22,
+      "sha256": "78f8513f9e478392d0182853cf1d59a2a37345f9bdba65c2e721117e649c7bc2"
+    },
+    "hust_legacy_metrics": {
+      "rows": 5,
+      "sha256": "3ed4f462a935851cabdaff55e8029ea24fefcd85814f408d05c0e36c05629446"
+    },
+    "hust_graduate_distribution": {
+      "rows": 38,
+      "sha256": "b95fc0bb903dccb4af47fa5c39f3e19b69dce33f444c0b9d21b117dcabccc3f5"
+    },
+    "haui_institution_metrics": {
+      "rows": 44,
+      "sha256": "791337bf7beb5a0f293fea47f93b8e524f64bf040158550b444e9cf1632ef842"
+    },
+    "haui_unit_year_metrics": {
+      "rows": 1408,
+      "sha256": "323ed8a1f8afdeee2ef5a22f997837c6af10e7270a82e17938ac222f366bc5cc"
+    },
+    "haui_unit_comparison": {
+      "rows": 407,
+      "sha256": "f3390185b052f7136a90a80c21a2a6d1882d8dca3d3e44ae11bb59dfe957b4bc"
+    },
+    "uit_participation_by_unit": {
+      "rows": 9,
+      "sha256": "dbeea9bb17eab5318fe5047e8d21b2050a59d958387cbf512e3c4a5762876d18"
+    },
+    "uit_participation_by_type": {
+      "rows": 3,
+      "sha256": "56f33ec8e65da22f9f1c77e138140c12005840d59c52696ebc8216a04023f734"
+    },
+    "uit_student_participation": {
+      "rows": 1,
+      "sha256": "0d2e4491e2f06ad71d83471812b0b9109a6ce443c1280b4962cfd7c9ad9e14f6"
+    },
+    "source_catalog": {
+      "rows": 27,
+      "sha256": "c70583b643d61b7c4ab0fc29e3ab9f997ef17dfbfe996ffbf654ad88042c0709"
+    }
+  },
+  "public_original_pdf_bytes_downloaded": false,
+  "visual_pdf_verification": false,
+  "new_hust_provenance": "data/real/vietnam/hust/research_extension/provenance.json"
+}

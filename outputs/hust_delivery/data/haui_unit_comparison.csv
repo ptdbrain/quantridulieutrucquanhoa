@@ -1,0 +1,408 @@
+﻿source_id,institution_id,unit_id,unit_label_vi,survey_year,indicator_id,row_type,domain_id,indicator_label_vi,reported_satisfaction_index_pct,source_pdf_page,source_browser_line,source_url,institution_benchmark_index_pct,diff_vs_institution_pp
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q01,question,A,Thông tin tuyển sinh,86.51,60,2746,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,0.93
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q01,question,A,Thông tin tuyển sinh,85.84,60,2746,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,0.26
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q01,question,A,Thông tin tuyển sinh,84.4,60,2746,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,-1.18
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q01,question,A,Thông tin tuyển sinh,84.42,60,2746,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,-1.16
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q01,question,A,Thông tin tuyển sinh,84.08,60,2746,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,-1.5
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q02,question,A,Thủ tục nhập học,85.46,60,2749,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,0.55
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q02,question,A,Thủ tục nhập học,85.02,60,2749,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,0.11
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q02,question,A,Thủ tục nhập học,83.28,60,2749,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,-1.63
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q02,question,A,Thủ tục nhập học,83.41,60,2749,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,-1.5
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q02,question,A,Thủ tục nhập học,83.32,60,2749,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,-1.59
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q03,question,A,Thông tin kế hoạch đào tạo,85.64,60,2751,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,0.76
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q03,question,A,Thông tin kế hoạch đào tạo,85.23,60,2751,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,0.35
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q03,question,A,Thông tin kế hoạch đào tạo,83.59,60,2751,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,-1.29
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q03,question,A,Thông tin kế hoạch đào tạo,83.58,60,2751,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,-1.3
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q03,question,A,Thông tin kế hoạch đào tạo,83.31,60,2751,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,-1.57
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q04,question,A,Đăng ký học phần,83.07,60,2752,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,2.09
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q04,question,A,Đăng ký học phần,81.49,60,2752,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,0.51
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q04,question,A,Đăng ký học phần,77.87,60,2752,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,-3.11
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q04,question,A,Đăng ký học phần,78.58,60,2752,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,-2.4
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q04,question,A,Đăng ký học phần,79.18,60,2752,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,-1.8
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q05,question,A,Mức học phí,81.63,60,2755,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,2.27
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q05,question,A,Mức học phí,79.49,60,2755,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,0.13
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q05,question,A,Mức học phí,76.39,60,2755,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,-2.97
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q05,question,A,Mức học phí,76.7,60,2755,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,-2.66
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q05,question,A,Mức học phí,76.98,60,2755,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,-2.38
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,84.96,60,2757,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,0.24
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,84.99,60,2757,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,0.27
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,83.64,60,2757,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,-1.08
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,83.55,60,2757,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,-1.17
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,83.02,60,2757,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,-1.7
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q07,question,B,Điều kiện phòng học,84.65,60,2760,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,-0.32
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q07,question,B,Điều kiện phòng học,85.46,60,2760,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,0.49
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q07,question,B,Điều kiện phòng học,84.13,60,2760,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,-0.84
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q07,question,B,Điều kiện phòng học,84.06,60,2760,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,-0.91
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q07,question,B,Điều kiện phòng học,83.13,60,2760,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,-1.84
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q08,question,B,Hạ tầng CNTT,82.64,60,2761,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,0.88
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q08,question,B,Hạ tầng CNTT,82.17,60,2761,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,0.41
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q08,question,B,Hạ tầng CNTT,80.41,60,2761,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,-1.35
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q08,question,B,Hạ tầng CNTT,79.56,60,2761,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,-2.2
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q08,question,B,Hạ tầng CNTT,79.8,60,2761,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,-1.96
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q09,question,B,Hệ thống đại học điện tử,83.05,60,2762,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,0.11
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q09,question,B,Hệ thống đại học điện tử,82.98,60,2762,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,0.04
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q09,question,B,Hệ thống đại học điện tử,81.63,60,2762,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,-1.31
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q09,question,B,Hệ thống đại học điện tử,81.64,60,2762,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,-1.3
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q09,question,B,Hệ thống đại học điện tử,80.93,60,2762,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,-2.01
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,83.1,60,2763,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,-0.07
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,82.93,60,2763,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,-0.24
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,82.38,60,2763,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,-0.79
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,81.93,60,2763,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,-1.24
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,81.25,60,2763,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,-1.92
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q11,question,B,Thiết bị thực hành,83.61,60,2764,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,0.08
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q11,question,B,Thiết bị thực hành,84.12,60,2764,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,0.59
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q11,question,B,Thiết bị thực hành,82.51,60,2764,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,-1.02
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q11,question,B,Thiết bị thực hành,82.12,60,2764,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,-1.41
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q11,question,B,Thiết bị thực hành,82.19,60,2764,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,-1.34
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q12,question,B,Tài liệu thư viện,83.63,60,2765,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,-0.3
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q12,question,B,Tài liệu thư viện,83.7,60,2765,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,-0.23
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q12,question,B,Tài liệu thư viện,82.96,60,2765,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,-0.97
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q12,question,B,Tài liệu thư viện,82.5,60,2765,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,-1.43
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q12,question,B,Tài liệu thư viện,82.4,60,2765,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,-1.53
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q13,question,B,Điều kiện ký túc xá,83.33,60,2767,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,0.23
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q13,question,B,Điều kiện ký túc xá,83.93,60,2767,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,0.83
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q13,question,B,Điều kiện ký túc xá,82.27,60,2767,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,-0.83
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q13,question,B,Điều kiện ký túc xá,81.8,60,2767,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,-1.3
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q13,question,B,Điều kiện ký túc xá,81.1,60,2767,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,-2
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q14,question,B,Dịch vụ nhà ăn,82.95,60,2768,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,0.88
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q14,question,B,Dịch vụ nhà ăn,82.78,60,2768,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,0.71
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q14,question,B,Dịch vụ nhà ăn,80.6,60,2768,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,-1.47
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q14,question,B,Dịch vụ nhà ăn,80.6,60,2768,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,-1.47
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q14,question,B,Dịch vụ nhà ăn,80.35,60,2768,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,-1.72
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q15,question,C,Tiếp nhận phản hồi,85.34,61,2785,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,1.09
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q15,question,C,Tiếp nhận phản hồi,84.76,61,2785,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,0.51
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q15,question,C,Tiếp nhận phản hồi,83.06,61,2785,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,-1.19
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q15,question,C,Tiếp nhận phản hồi,82.6,61,2785,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,-1.65
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q15,question,C,Tiếp nhận phản hồi,82,61,2785,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,-2.25
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q16,question,C,Xử lý yêu cầu người học,84.52,61,2788,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,0.99
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q16,question,C,Xử lý yêu cầu người học,84.04,61,2788,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,0.51
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q16,question,C,Xử lý yêu cầu người học,81.99,61,2788,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,-1.54
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q16,question,C,Xử lý yêu cầu người học,81.43,61,2788,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,-2.1
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q16,question,C,Xử lý yêu cầu người học,81.06,61,2788,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,-2.47
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q17,question,C,Quan hệ giữa người học,85.9,61,2790,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,0.46
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q17,question,C,Quan hệ giữa người học,85.46,61,2790,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,0.02
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q17,question,C,Quan hệ giữa người học,84.67,61,2790,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,-0.77
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q17,question,C,Quan hệ giữa người học,84.14,61,2790,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,-1.3
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q17,question,C,Quan hệ giữa người học,84.12,61,2790,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,-1.32
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q18,question,C,Quan hệ giảng viên và người học,85.41,61,2793,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,0.07
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q18,question,C,Quan hệ giảng viên và người học,86.27,61,2793,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,0.93
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q18,question,C,Quan hệ giảng viên và người học,84.99,61,2793,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,-0.35
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q18,question,C,Quan hệ giảng viên và người học,84.09,61,2793,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,-1.25
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q18,question,C,Quan hệ giảng viên và người học,84.78,61,2793,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,-0.56
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q19,question,C,Phục vụ tại thư viện,85.62,61,2794,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,0.24
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q19,question,C,Phục vụ tại thư viện,85.53,61,2794,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,0.15
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q19,question,C,Phục vụ tại thư viện,84.44,61,2794,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,-0.94
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q19,question,C,Phục vụ tại thư viện,84.16,61,2794,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,-1.22
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q19,question,C,Phục vụ tại thư viện,83.51,61,2794,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,-1.87
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q20,question,C,Phục vụ tại khoa,85.36,61,2796,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,0.4
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q20,question,C,Phục vụ tại khoa,85.84,61,2796,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,0.88
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q20,question,C,Phục vụ tại khoa,84.15,61,2796,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,-0.81
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q20,question,C,Phục vụ tại khoa,83.74,61,2796,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,-1.22
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q20,question,C,Phục vụ tại khoa,83.46,61,2796,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,-1.5
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q21,question,C,Phục vụ tại phòng chức năng,85.92,61,2799,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,0.54
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q21,question,C,Phục vụ tại phòng chức năng,85.99,61,2799,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,0.61
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q21,question,C,Phục vụ tại phòng chức năng,84.73,61,2799,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,-0.65
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q21,question,C,Phục vụ tại phòng chức năng,84.13,61,2799,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,-1.25
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q21,question,C,Phục vụ tại phòng chức năng,83.76,61,2799,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,-1.62
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q22,question,C,Tư vấn của cố vấn học tập,86.66,61,2801,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,1.27
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q22,question,C,Tư vấn của cố vấn học tập,85.84,61,2801,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,0.45
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q22,question,C,Tư vấn của cố vấn học tập,83.79,61,2801,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,-1.6
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q22,question,C,Tư vấn của cố vấn học tập,83.81,61,2801,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,-1.58
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q22,question,C,Tư vấn của cố vấn học tập,82.77,61,2801,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,-2.62
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q23,question,C,Môi trường tự nhiên,86.05,61,2802,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,0.43
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q23,question,C,Môi trường tự nhiên,86.72,61,2802,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,1.1
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q23,question,C,Môi trường tự nhiên,85.42,61,2802,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,-0.2
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q23,question,C,Môi trường tự nhiên,84.55,61,2802,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,-1.07
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q23,question,C,Môi trường tự nhiên,83.99,61,2802,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,-1.63
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q24,question,C,An ninh và môi trường xung quanh,85.16,61,2804,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,0.3
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q24,question,C,An ninh và môi trường xung quanh,85.38,61,2804,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,0.52
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q24,question,C,An ninh và môi trường xung quanh,84.18,61,2804,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,-0.68
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q24,question,C,An ninh và môi trường xung quanh,83.71,61,2804,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,-1.15
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q24,question,C,An ninh và môi trường xung quanh,83.03,61,2804,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,-1.83
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q25,question,D,Đào tạo theo tín chỉ,82.11,61,2806,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,0.54
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q25,question,D,Đào tạo theo tín chỉ,83.49,61,2806,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,1.92
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q25,question,D,Đào tạo theo tín chỉ,79.79,61,2806,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,-1.78
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q25,question,D,Đào tạo theo tín chỉ,79.78,61,2806,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,-1.79
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q25,question,D,Đào tạo theo tín chỉ,78.85,61,2806,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,-2.72
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q26,question,D,Phương pháp giảng dạy,86.51,61,2809,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,0.78
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q26,question,D,Phương pháp giảng dạy,85.72,61,2809,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,-0.01
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q26,question,D,Phương pháp giảng dạy,84.65,61,2809,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,-1.08
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q26,question,D,Phương pháp giảng dạy,84.15,61,2809,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,-1.58
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q26,question,D,Phương pháp giảng dạy,84.88,61,2809,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,-0.85
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q27,question,D,Tính công bằng của đánh giá,81.58,61,2811,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,0.26
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q27,question,D,Tính công bằng của đánh giá,82.42,61,2811,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,1.1
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q27,question,D,Tính công bằng của đánh giá,80.29,61,2811,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,-1.03
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q27,question,D,Tính công bằng của đánh giá,79.42,61,2811,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,-1.9
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q27,question,D,Tính công bằng của đánh giá,79.15,61,2811,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,-2.17
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q28,question,D,Đánh giá đúng năng lực,81.35,61,2814,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,0.1
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q28,question,D,Đánh giá đúng năng lực,83.1,61,2814,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,1.85
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q28,question,D,Đánh giá đúng năng lực,80.09,61,2814,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,-1.16
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q28,question,D,Đánh giá đúng năng lực,79.37,61,2814,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,-1.88
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q28,question,D,Đánh giá đúng năng lực,79.25,61,2814,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,-2
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q29,question,E,Hướng nghiệp,85.67,61,2817,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,0.75
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q29,question,E,Hướng nghiệp,85.42,61,2817,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,0.5
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q29,question,E,Hướng nghiệp,83.44,61,2817,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,-1.48
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q29,question,E,Hướng nghiệp,82.83,61,2817,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,-2.09
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q29,question,E,Hướng nghiệp,83.34,61,2817,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,-1.58
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,85.69,62,2835,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,0.65
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,85.99,62,2835,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,0.95
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,83.62,62,2835,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,-1.42
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,82.97,62,2835,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,-2.07
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,83.65,62,2835,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,-1.39
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q31,question,E,Hoạt động Đoàn Hội,85.39,62,2838,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,0.69
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q31,question,E,Hoạt động Đoàn Hội,85.14,62,2838,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,0.44
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q31,question,E,Hoạt động Đoàn Hội,83.06,62,2838,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,-1.64
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q31,question,E,Hoạt động Đoàn Hội,82.86,62,2838,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,-1.84
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q31,question,E,Hoạt động Đoàn Hội,83.23,62,2838,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,-1.47
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,83.74,62,2842,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,0.65
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,83.66,62,2842,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,0.57
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,80.94,62,2842,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,-2.15
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,80.84,62,2842,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,-2.25
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,81.98,62,2842,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,-1.11
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,84.9,62,2845,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,0.28
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,85.19,62,2845,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,0.57
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,83.41,62,2845,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,-1.21
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,83.26,62,2845,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,-1.36
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,82.95,62,2845,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,-1.67
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q34,question,F,Kỹ năng tự học,84.68,62,2846,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,0.37
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q34,question,F,Kỹ năng tự học,84.53,62,2846,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,0.22
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q34,question,F,Kỹ năng tự học,83.09,62,2846,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,-1.22
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q34,question,F,Kỹ năng tự học,82.91,62,2846,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,-1.4
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q34,question,F,Kỹ năng tự học,82.42,62,2846,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,-1.89
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q35,question,F,Khả năng giải quyết vấn đề,84.75,62,2847,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,0.52
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q35,question,F,Khả năng giải quyết vấn đề,84.68,62,2847,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,0.45
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q35,question,F,Khả năng giải quyết vấn đề,82.92,62,2847,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,-1.31
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q35,question,F,Khả năng giải quyết vấn đề,82.69,62,2847,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,-1.54
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q35,question,F,Khả năng giải quyết vấn đề,82.44,62,2847,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,-1.79
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q36,question,F,Giao tiếp và làm việc nhóm,84.7,62,2849,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,0.53
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q36,question,F,Giao tiếp và làm việc nhóm,84.8,62,2849,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,0.63
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q36,question,F,Giao tiếp và làm việc nhóm,83.04,62,2849,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,-1.13
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q36,question,F,Giao tiếp và làm việc nhóm,82.47,62,2849,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,-1.7
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q36,question,F,Giao tiếp và làm việc nhóm,82.54,62,2849,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,-1.63
+haui_satisfaction_2023,HAUI,MAY_TKTT,Khoa Công nghệ May - TKTT,2023,Q37,question,F,Trách nhiệm gia đình và công dân,85.39,62,2851,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,0.32
+haui_satisfaction_2023,HAUI,HOA,Khoa Công nghệ Hóa,2023,Q37,question,F,Trách nhiệm gia đình và công dân,85.99,62,2851,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,0.92
+haui_satisfaction_2023,HAUI,KTKT,Khoa Kế toán Kiểm toán,2023,Q37,question,F,Trách nhiệm gia đình và công dân,84.17,62,2851,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,-0.9
+haui_satisfaction_2023,HAUI,QLKD,Khoa Quản lý kinh doanh,2023,Q37,question,F,Trách nhiệm gia đình và công dân,83.65,62,2851,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,-1.42
+haui_satisfaction_2023,HAUI,NN_DL,Trường Ngoại ngữ - Du lịch,2023,Q37,question,F,Trách nhiệm gia đình và công dân,83.56,62,2851,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,-1.51
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q01,question,A,Thông tin tuyển sinh,86.94,63,2865,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,1.36
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q01,question,A,Thông tin tuyển sinh,85.35,63,2865,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,-0.23
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q01,question,A,Thông tin tuyển sinh,85.1,63,2865,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,-0.48
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q01,question,A,Thông tin tuyển sinh,86.25,63,2865,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,0.67
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q01,question,A,Thông tin tuyển sinh,90.8,63,2865,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,5.22
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q01,question,A,Thông tin tuyển sinh,91.87,63,2865,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.58,6.29
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q02,question,A,Thủ tục nhập học,86.64,63,2868,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,1.73
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q02,question,A,Thủ tục nhập học,84.73,63,2868,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,-0.18
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q02,question,A,Thủ tục nhập học,84.77,63,2868,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,-0.14
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q02,question,A,Thủ tục nhập học,85.61,63,2868,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,0.7
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q02,question,A,Thủ tục nhập học,90.35,63,2868,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,5.44
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q02,question,A,Thủ tục nhập học,91.62,63,2868,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.91,6.71
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q03,question,A,Thông tin kế hoạch đào tạo,86.42,63,2872,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,1.54
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q03,question,A,Thông tin kế hoạch đào tạo,84.5,63,2872,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,-0.38
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q03,question,A,Thông tin kế hoạch đào tạo,84.45,63,2872,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,-0.43
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q03,question,A,Thông tin kế hoạch đào tạo,85.57,63,2872,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,0.69
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q03,question,A,Thông tin kế hoạch đào tạo,90.6,63,2872,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,5.72
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q03,question,A,Thông tin kế hoạch đào tạo,92.02,63,2872,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.88,7.14
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q04,question,A,Đăng ký học phần,83.15,63,2875,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,2.17
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q04,question,A,Đăng ký học phần,80.73,63,2875,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,-0.25
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q04,question,A,Đăng ký học phần,81.62,63,2875,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,0.64
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q04,question,A,Đăng ký học phần,82.12,63,2875,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,1.14
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q04,question,A,Đăng ký học phần,87.18,63,2875,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,6.2
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q04,question,A,Đăng ký học phần,89.88,63,2875,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,80.98,8.9
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q05,question,A,Mức học phí,81.78,63,2878,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,2.42
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q05,question,A,Mức học phí,79.46,63,2878,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,0.1
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q05,question,A,Mức học phí,79.93,63,2878,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,0.57
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q05,question,A,Mức học phí,80.13,63,2878,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,0.77
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q05,question,A,Mức học phí,86.6,63,2878,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,7.24
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q05,question,A,Mức học phí,89.38,63,2878,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,79.36,10.02
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,86.4,63,2882,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,1.68
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,84.61,63,2882,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,-0.11
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,84.29,63,2882,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,-0.43
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,85.55,63,2882,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,0.83
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,88.29,63,2882,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,3.57
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q06,question,A,Hỗ trợ đối tượng chính sách,89.63,63,2882,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.72,4.91
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q07,question,B,Điều kiện phòng học,86.46,63,2885,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,1.49
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q07,question,B,Điều kiện phòng học,85.27,63,2885,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,0.3
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q07,question,B,Điều kiện phòng học,84,63,2885,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,-0.97
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q07,question,B,Điều kiện phòng học,85.16,63,2885,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,0.19
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q07,question,B,Điều kiện phòng học,91.46,63,2885,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,6.49
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q07,question,B,Điều kiện phòng học,90.22,63,2885,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.97,5.25
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q08,question,B,Hạ tầng CNTT,83.63,63,2887,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,1.87
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q08,question,B,Hạ tầng CNTT,81.58,63,2887,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,-0.18
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q08,question,B,Hạ tầng CNTT,81.62,63,2887,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,-0.14
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q08,question,B,Hạ tầng CNTT,82.18,63,2887,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,0.42
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q08,question,B,Hạ tầng CNTT,90.43,63,2887,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,8.67
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q08,question,B,Hạ tầng CNTT,89.93,63,2887,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.76,8.17
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q09,question,B,Hệ thống đại học điện tử,84.48,63,2888,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,1.54
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q09,question,B,Hệ thống đại học điện tử,82.76,63,2888,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,-0.18
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q09,question,B,Hệ thống đại học điện tử,82.57,63,2888,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,-0.37
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q09,question,B,Hệ thống đại học điện tử,83.65,63,2888,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,0.71
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q09,question,B,Hệ thống đại học điện tử,91.13,63,2888,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,8.19
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q09,question,B,Hệ thống đại học điện tử,90.07,63,2888,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.94,7.13
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,84.7,63,2889,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,1.53
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,82.88,63,2889,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,-0.29
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,82.62,63,2889,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,-0.55
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,83.77,63,2889,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,0.6
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,91.05,63,2889,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,7.88
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q10,question,B,Học liệu và đào tạo trực tuyến,90.17,63,2889,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.17,7
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q11,question,B,Thiết bị thực hành,85.35,63,2892,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,1.82
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q11,question,B,Thiết bị thực hành,83.64,63,2892,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,0.11
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q11,question,B,Thiết bị thực hành,82.05,63,2892,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,-1.48
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q11,question,B,Thiết bị thực hành,83.88,63,2892,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,0.35
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q11,question,B,Thiết bị thực hành,91.05,63,2892,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,7.52
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q11,question,B,Thiết bị thực hành,89.68,63,2892,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,6.15
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q12,question,B,Tài liệu thư viện,85.46,63,2895,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,1.53
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q12,question,B,Tài liệu thư viện,83.81,63,2895,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,-0.12
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q12,question,B,Tài liệu thư viện,83.49,63,2895,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,-0.44
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q12,question,B,Tài liệu thư viện,84.36,63,2895,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,0.43
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q12,question,B,Tài liệu thư viện,91.34,63,2895,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,7.41
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q12,question,B,Tài liệu thư viện,90.42,63,2895,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.93,6.49
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q13,question,B,Điều kiện ký túc xá,84.57,64,2905,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,1.47
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q13,question,B,Điều kiện ký túc xá,82.87,64,2905,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,-0.23
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q13,question,B,Điều kiện ký túc xá,82.81,64,2905,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,-0.29
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q13,question,B,Điều kiện ký túc xá,83.13,64,2905,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,0.03
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q13,question,B,Điều kiện ký túc xá,90.93,64,2905,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,7.83
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q13,question,B,Điều kiện ký túc xá,89.83,64,2905,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.1,6.73
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q14,question,B,Dịch vụ nhà ăn,83.64,64,2906,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,1.57
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q14,question,B,Dịch vụ nhà ăn,81.78,64,2906,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,-0.29
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q14,question,B,Dịch vụ nhà ăn,82.07,64,2906,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,0
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q14,question,B,Dịch vụ nhà ăn,81.93,64,2906,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,-0.14
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q14,question,B,Dịch vụ nhà ăn,90.47,64,2906,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,8.4
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q14,question,B,Dịch vụ nhà ăn,89.33,64,2906,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,82.07,7.26
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q15,question,C,Tiếp nhận phản hồi,86.17,64,2910,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,1.92
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q15,question,C,Tiếp nhận phản hồi,83.94,64,2910,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,-0.31
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q15,question,C,Tiếp nhận phản hồi,84.58,64,2910,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,0.33
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q15,question,C,Tiếp nhận phản hồi,84.84,64,2910,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,0.59
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q15,question,C,Tiếp nhận phản hồi,88.91,64,2910,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,4.66
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q15,question,C,Tiếp nhận phản hồi,88.28,64,2910,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.25,4.03
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q16,question,C,Xử lý yêu cầu người học,85.57,64,2913,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,2.04
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q16,question,C,Xử lý yêu cầu người học,83.41,64,2913,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,-0.12
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q16,question,C,Xử lý yêu cầu người học,84.12,64,2913,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,0.59
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q16,question,C,Xử lý yêu cầu người học,84.43,64,2913,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,0.9
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q16,question,C,Xử lý yêu cầu người học,88.62,64,2913,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,5.09
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q16,question,C,Xử lý yêu cầu người học,88.53,64,2913,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.53,5
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q17,question,C,Quan hệ giữa người học,87.13,64,2915,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,1.69
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q17,question,C,Quan hệ giữa người học,85.15,64,2915,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,-0.29
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q17,question,C,Quan hệ giữa người học,85.31,64,2915,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,-0.13
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q17,question,C,Quan hệ giữa người học,85.89,64,2915,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,0.45
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q17,question,C,Quan hệ giữa người học,88.62,64,2915,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,3.18
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q17,question,C,Quan hệ giữa người học,88.33,64,2915,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.44,2.89
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q18,question,C,Quan hệ giảng viên và người học,86.85,64,2918,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,1.51
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q18,question,C,Quan hệ giảng viên và người học,84.66,64,2918,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,-0.68
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q18,question,C,Quan hệ giảng viên và người học,84.66,64,2918,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,-0.68
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q18,question,C,Quan hệ giảng viên và người học,85.72,64,2918,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,0.38
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q18,question,C,Quan hệ giảng viên và người học,88.29,64,2918,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,2.95
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q18,question,C,Quan hệ giảng viên và người học,88.58,64,2918,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.34,3.24
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q19,question,C,Phục vụ tại thư viện,87.16,64,2919,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,1.78
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q19,question,C,Phục vụ tại thư viện,85.22,64,2919,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,-0.16
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q19,question,C,Phục vụ tại thư viện,85.43,64,2919,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,0.05
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q19,question,C,Phục vụ tại thư viện,85.89,64,2919,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,0.51
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q19,question,C,Phục vụ tại thư viện,88.74,64,2919,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,3.36
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q19,question,C,Phục vụ tại thư viện,88.48,64,2919,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,3.1
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q20,question,C,Phục vụ tại khoa,86.55,64,2921,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,1.59
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q20,question,C,Phục vụ tại khoa,84.74,64,2921,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,-0.22
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q20,question,C,Phục vụ tại khoa,84.54,64,2921,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,-0.42
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q20,question,C,Phục vụ tại khoa,85.56,64,2921,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,0.6
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q20,question,C,Phục vụ tại khoa,88.58,64,2921,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,3.62
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q20,question,C,Phục vụ tại khoa,88.38,64,2921,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.96,3.42
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q21,question,C,Phục vụ tại phòng chức năng,87.14,64,2924,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,1.76
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q21,question,C,Phục vụ tại phòng chức năng,85.21,64,2924,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,-0.17
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q21,question,C,Phục vụ tại phòng chức năng,84.96,64,2924,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,-0.42
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q21,question,C,Phục vụ tại phòng chức năng,85.74,64,2924,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,0.36
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q21,question,C,Phục vụ tại phòng chức năng,88.45,64,2924,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,3.07
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q21,question,C,Phục vụ tại phòng chức năng,88.43,64,2924,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.38,3.05
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q22,question,C,Tư vấn của cố vấn học tập,87.41,64,2926,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,2.02
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q22,question,C,Tư vấn của cố vấn học tập,85.27,64,2926,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,-0.12
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q22,question,C,Tư vấn của cố vấn học tập,85.49,64,2926,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,0.1
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q22,question,C,Tư vấn của cố vấn học tập,85.88,64,2926,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,0.49
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q22,question,C,Tư vấn của cố vấn học tập,91.46,64,2926,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,6.07
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q22,question,C,Tư vấn của cố vấn học tập,92.72,64,2926,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.39,7.33
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q23,question,C,Môi trường tự nhiên,87.24,64,2928,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,1.62
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q23,question,C,Môi trường tự nhiên,85.17,64,2928,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,-0.45
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q23,question,C,Môi trường tự nhiên,85.14,64,2928,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,-0.48
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q23,question,C,Môi trường tự nhiên,85.9,64,2928,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,0.28
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q23,question,C,Môi trường tự nhiên,88.62,64,2928,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,3
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q23,question,C,Môi trường tự nhiên,88.13,64,2928,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.62,2.51
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q24,question,C,An ninh và môi trường xung quanh,86.54,64,2930,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,1.68
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q24,question,C,An ninh và môi trường xung quanh,84.68,64,2930,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,-0.18
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q24,question,C,An ninh và môi trường xung quanh,84.58,64,2930,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,-0.28
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q24,question,C,An ninh và môi trường xung quanh,85.27,64,2930,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,0.41
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q24,question,C,An ninh và môi trường xung quanh,88.78,64,2930,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,3.92
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q24,question,C,An ninh và môi trường xung quanh,88.18,64,2930,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.86,3.32
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q25,question,D,Đào tạo theo tín chỉ,84.21,64,2934,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,2.64
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q25,question,D,Đào tạo theo tín chỉ,82.24,64,2934,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,0.67
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q25,question,D,Đào tạo theo tín chỉ,82.56,64,2934,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,0.99
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q25,question,D,Đào tạo theo tín chỉ,82.17,64,2934,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,0.6
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q25,question,D,Đào tạo theo tín chỉ,79.3,64,2934,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,-2.27
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q25,question,D,Đào tạo theo tín chỉ,78.85,64,2934,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.57,-2.72
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q26,question,D,Phương pháp giảng dạy,87.22,64,2938,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,1.49
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q26,question,D,Phương pháp giảng dạy,85.04,64,2938,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,-0.69
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q26,question,D,Phương pháp giảng dạy,84.95,64,2938,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,-0.78
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q26,question,D,Phương pháp giảng dạy,86.04,64,2938,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,0.31
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q26,question,D,Phương pháp giảng dạy,94.23,64,2938,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,8.5
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q26,question,D,Phương pháp giảng dạy,94.46,64,2938,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.73,8.73
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q27,question,D,Tính công bằng của đánh giá,83.74,65,2948,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,2.42
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q27,question,D,Tính công bằng của đánh giá,81.86,65,2948,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,0.54
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q27,question,D,Tính công bằng của đánh giá,81.93,65,2948,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,0.61
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q27,question,D,Tính công bằng của đánh giá,81.99,65,2948,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,0.67
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q27,question,D,Tính công bằng của đánh giá,78.97,65,2948,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,-2.35
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q27,question,D,Tính công bằng của đánh giá,78.9,65,2948,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.32,-2.42
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q28,question,D,Đánh giá đúng năng lực,83.52,65,2951,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,2.27
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q28,question,D,Đánh giá đúng năng lực,81.84,65,2951,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,0.59
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q28,question,D,Đánh giá đúng năng lực,81.65,65,2951,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,0.4
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q28,question,D,Đánh giá đúng năng lực,82.06,65,2951,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,0.81
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q28,question,D,Đánh giá đúng năng lực,79.26,65,2951,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,-1.99
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q28,question,D,Đánh giá đúng năng lực,79,65,2951,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,81.25,-2.25
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q29,question,E,Hướng nghiệp,86.7,65,2956,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,1.78
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q29,question,E,Hướng nghiệp,84.53,65,2956,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,-0.39
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q29,question,E,Hướng nghiệp,85.25,65,2956,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,0.33
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q29,question,E,Hướng nghiệp,85.28,65,2956,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,0.36
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q29,question,E,Hướng nghiệp,91.3,65,2956,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,6.38
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q29,question,E,Hướng nghiệp,93.07,65,2956,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.92,8.15
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,86.75,65,2962,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,1.71
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,84.69,65,2962,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,-0.35
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,85.09,65,2962,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,0.05
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,85.4,65,2962,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,0.36
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,91.05,65,2962,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,6.01
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q30,question,E,Hỗ trợ học tập và hoạt động sinh viên,93.07,65,2962,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.04,8.03
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q31,question,E,Hoạt động Đoàn Hội,86.43,65,2966,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,1.73
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q31,question,E,Hoạt động Đoàn Hội,84.53,65,2966,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,-0.17
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q31,question,E,Hoạt động Đoàn Hội,84.69,65,2966,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,-0.01
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q31,question,E,Hoạt động Đoàn Hội,84.92,65,2966,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,0.22
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q31,question,E,Hoạt động Đoàn Hội,90.97,65,2966,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,6.27
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q31,question,E,Hoạt động Đoàn Hội,93.07,65,2966,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.7,8.37
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,84.85,65,2970,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,1.76
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,83.37,65,2970,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,0.28
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,83.53,65,2970,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,0.44
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,83.51,65,2970,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,0.42
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,86.76,65,2970,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,3.67
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q32,question,E,Chính sách xã hội và hoạt động giao lưu,90.12,65,2970,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,83.09,7.03
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,86.01,65,2975,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,1.39
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,84.35,65,2975,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,-0.27
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,84.57,65,2975,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,-0.05
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,85.13,65,2975,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,0.51
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,91.88,65,2975,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,7.26
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q33,question,F,Kiến thức và kỹ năng nghề nghiệp,90.12,65,2975,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.62,5.5
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q34,question,F,Kỹ năng tự học,85.75,65,2977,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,1.44
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q34,question,F,Kỹ năng tự học,84.35,65,2977,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,0.04
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q34,question,F,Kỹ năng tự học,84.21,65,2977,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,-0.1
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q34,question,F,Kỹ năng tự học,84.69,65,2977,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,0.38
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q34,question,F,Kỹ năng tự học,91.51,65,2977,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,7.2
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q34,question,F,Kỹ năng tự học,90.07,65,2977,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.31,5.76
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q35,question,F,Khả năng giải quyết vấn đề,85.78,65,2979,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,1.55
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q35,question,F,Khả năng giải quyết vấn đề,84.12,65,2979,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,-0.11
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q35,question,F,Khả năng giải quyết vấn đề,84.26,65,2979,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,0.03
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q35,question,F,Khả năng giải quyết vấn đề,84.53,65,2979,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,0.3
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q35,question,F,Khả năng giải quyết vấn đề,91.55,65,2979,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,7.32
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q35,question,F,Khả năng giải quyết vấn đề,90.12,65,2979,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.23,5.89
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q36,question,F,Giao tiếp và làm việc nhóm,85.53,65,2981,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,1.36
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q36,question,F,Giao tiếp và làm việc nhóm,84.03,65,2981,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,-0.14
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q36,question,F,Giao tiếp và làm việc nhóm,84.12,65,2981,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,-0.05
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q36,question,F,Giao tiếp và làm việc nhóm,84.68,65,2981,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,0.51
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q36,question,F,Giao tiếp và làm việc nhóm,91.46,65,2981,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,7.29
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q36,question,F,Giao tiếp và làm việc nhóm,90.07,65,2981,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,84.17,5.9
+haui_satisfaction_2023,HAUI,CK_OTO,Trường Cơ khí - Ô tô,2023,Q37,question,F,Trách nhiệm gia đình và công dân,86.34,66,2993,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,1.27
+haui_satisfaction_2023,HAUI,CNTT,Khoa Công nghệ thông tin,2023,Q37,question,F,Trách nhiệm gia đình và công dân,84.84,66,2993,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,-0.23
+haui_satisfaction_2023,HAUI,DIEN,Khoa Điện,2023,Q37,question,F,Trách nhiệm gia đình và công dân,84.84,66,2993,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,-0.23
+haui_satisfaction_2023,HAUI,DIENTU,Khoa Điện tử,2023,Q37,question,F,Trách nhiệm gia đình và công dân,85.54,66,2993,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,0.47
+haui_satisfaction_2023,HAUI,VIETNHAT,Trung tâm Việt Nhật,2023,Q37,question,F,Trách nhiệm gia đình và công dân,91.79,66,2993,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,6.72
+haui_satisfaction_2023,HAUI,OTO_DTLX,Trung tâm CN Ô tô và ĐTLX,2023,Q37,question,F,Trách nhiệm gia đình và công dân,89.88,66,2993,https://www.haui.edu.vn/media/29/uffile-upload-no-title29818.pdf,85.07,4.81

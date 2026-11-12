@@ -1,0 +1,6 @@
+﻿question_id,question_code,question_text,question_category,scale_min,scale_max,question_version,equivalence_group_id
+Q01,Q1,"Nội dung môn học được trình bày rõ ràng, có cấu trúc logic.",Course Design,1,5,v1.0,EQ_Q1_V1
+Q02,Q2,Giảng viên truyền đạt kiến thức hiệu quả và dễ hiểu.,Teaching Effectiveness,1,5,v1.0,EQ_Q2_V1
+Q03,Q3,Phương pháp giảng dạy khuyến khích sự tham gia và tạo hứng thú.,Engagement,1,5,v1.0,EQ_Q3_V1
+Q04,Q4,Tài liệu học tập và học liệu hỗ trợ tốt cho việc học.,Learning Resources,1,5,v1.0,EQ_Q4_V1
+Q05,Q5,"Hoạt động kiểm tra, đánh giá phản ánh đúng kết quả học tập.",Assessment,1,5,v1.0,EQ_Q5_V1

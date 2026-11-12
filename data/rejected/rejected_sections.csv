@@ -1,0 +1,3 @@
+﻿section_id,course_id,instructor_id,semester_id,room_capacity,section_status,rejection_reason
+SECBAD1,CRS001,INS001,2022-2023-S1,-10,Active,INVALID_ROOM_CAPACITY
+SECBAD2,CRS001,INS001,2099-2100-S9,40,Active,FK_MISSING_SEMESTER

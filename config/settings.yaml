@@ -1,0 +1,145 @@
+# ==============================================================================
+# Configuration for University Teaching Analytics ETL Pipeline
+# Data Classification: SYNTHETIC DEMO DATA (Reproducible via fixed seed)
+# ==============================================================================
+
+project:
+  name: "University Teaching & Course Evaluation Data Pipeline"
+  version: "1.0.0"
+  data_classification: "SYNTHETIC_DEMO"
+  institution_id: "INST01"
+  institution_name: "Trường Đại học Mô phỏng Công nghệ & Kinh tế (Demo)"
+  default_seed: 42
+
+paths:
+  raw: "data/raw"
+  clean: "data/clean"
+  warehouse: "data/warehouse"
+  aggregates: "data/aggregates"
+  bi_ready: "data/bi_ready"
+  rejected: "data/rejected"
+  docs: "docs"
+  sql: "sql"
+  final_delivery: "outputs/final_delivery"
+  duckdb_file: "data/warehouse/university_teaching.duckdb"
+  sqlite_file: "data/warehouse/university_teaching.sqlite"
+
+synthetic_generation:
+  seed: 42
+  num_students: 1200
+  academic_years:
+    - "2022-2023"
+    - "2023-2024"
+    - "2024-2025"
+  semesters_per_year: 2
+  dirty_injection:
+    enabled: true
+    missing_rate: 0.012
+    duplicate_rate: 0.015
+    format_noise_rate: 0.06
+    invalid_likert_rate: 0.015
+    integrity_violation_rate: 0.008
+    business_violation_rate: 0.008
+
+cleaning_rules:
+  likert_min: 1
+  likert_max: 5
+  grade_min: 0.0
+  grade_max: 10.0
+  pass_threshold: 4.0
+  valid_credits: [1, 2, 3, 4, 5, 6]
+  min_room_capacity: 1
+  max_room_capacity: 300
+  # Standard 10-point to letter grade mapping (Demo assumption aligned with VN higher-ed convention)
+  grade_scale:
+    - category: "A"
+      min_inclusive: 8.5
+      max_inclusive: 10.0
+      is_pass: true
+    - category: "B"
+      min_inclusive: 7.0
+      max_exclusive: 8.5
+      is_pass: true
+    - category: "C"
+      min_inclusive: 5.5
+      max_exclusive: 7.0
+      is_pass: true
+    - category: "D"
+      min_inclusive: 4.0
+      max_exclusive: 5.5
+      is_pass: true
+    - category: "F"
+      min_inclusive: 0.0
+      max_exclusive: 4.0
+      is_pass: false
+
+  allowed_section_statuses: ["Active", "Cancelled"]
+  active_section_statuses: ["Active"]
+  allowed_semester_statuses: ["Completed", "Ongoing"]
+  completed_semester_statuses: ["Completed"]
+  allowed_enrollment_statuses: ["Enrolled", "Withdrawn"]
+  valid_enrollment_statuses: ["Enrolled"]
+  allowed_completion_statuses: ["Completed", "Incomplete", "Withdrawn", "In_Progress"]
+  allowed_response_statuses: ["Valid", "Invalid"]
+
+kpi_rules:
+  # Overall evaluation uses equal weight across valid ratings for Q1..Q5;
+  # Partial responses are retained per-question and counted once in Response Rate.
+  question_weights:
+    Q1: 1.0
+    Q2: 1.0
+    Q3: 1.0
+    Q4: 1.0
+    Q5: 1.0
+  capacity_warning_threshold_pct: 90.0
+  over_capacity_threshold_pct: 100.0
+  low_response_rate_threshold_pct: 40.0
+  # Chapter 2 (The Big Book of Dashboards, p. 42) Teaching Excellence eligibility criterion
+  min_excellence_response_rate_pct: 50.0
+  # Chapter 2 (p. 44) highlights the 2 most recent rating periods in Blue
+  recent_rating_periods_count: 2
+  enrollment_drop_alert_pct: -15.0
+  include_exclude_self_benchmark: true
+
+survey_questions:
+  - question_id: "Q01"
+    question_code: "Q1"
+    question_text: "Nội dung môn học được trình bày rõ ràng, có cấu trúc logic."
+    question_category: "Course Design"
+    scale_min: 1
+    scale_max: 5
+    question_version: "v1.0"
+    equivalence_group_id: "EQ_Q1_V1"
+  - question_id: "Q02"
+    question_code: "Q2"
+    question_text: "Giảng viên truyền đạt kiến thức hiệu quả và dễ hiểu."
+    question_category: "Teaching Effectiveness"
+    scale_min: 1
+    scale_max: 5
+    question_version: "v1.0"
+    equivalence_group_id: "EQ_Q2_V1"
+  - question_id: "Q03"
+    question_code: "Q3"
+    question_text: "Phương pháp giảng dạy khuyến khích sự tham gia và tạo hứng thú."
+    question_category: "Engagement"
+    scale_min: 1
+    scale_max: 5
+    question_version: "v1.0"
+    equivalence_group_id: "EQ_Q3_V1"
+  - question_id: "Q04"
+    question_code: "Q4"
+    question_text: "Tài liệu học tập và học liệu hỗ trợ tốt cho việc học."
+    question_category: "Learning Resources"
+    scale_min: 1
+    scale_max: 5
+    question_version: "v1.0"
+    equivalence_group_id: "EQ_Q4_V1"
+  - question_id: "Q05"
+    question_code: "Q5"
+    question_text: "Hoạt động kiểm tra, đánh giá phản ánh đúng kết quả học tập."
+    question_category: "Assessment"
+    scale_min: 1
+    scale_max: 5
+    question_version: "v1.0"
+    equivalence_group_id: "EQ_Q5_V1"
+

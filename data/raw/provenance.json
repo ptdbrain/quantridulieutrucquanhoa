@@ -1,0 +1,42 @@
+{
+  "data_classification": "SYNTHETIC_DEMO",
+  "disclaimer": "100% synthetic university teaching & course evaluation dataset generated for BI/Analytics Engineering demonstration. Not real institutional data.",
+  "generated_at_utc": "2026-11-09T10:22:06Z",
+  "seed": 42,
+  "dirty_injection_enabled": true,
+  "raw_row_counts": {
+    "faculties": 3,
+    "instructors": 18,
+    "courses": 22,
+    "semesters": 6,
+    "students": 1200,
+    "sections": 271,
+    "survey_questions": 5,
+    "enrollments": 11407,
+    "survey_responses": 7983,
+    "survey_ratings": 39560
+  },
+  "injected_anomalies_summary": {
+    "format_noise_course_codes": 3,
+    "format_noise_semesters": 2,
+    "format_noise_sections": 21,
+    "format_noise_enrollments": 284,
+    "format_noise_survey_dates": 239,
+    "format_noise_ratings": 30,
+    "bad_courses_injected": 2,
+    "bad_sections_injected": 2,
+    "duplicate_enrollments_injected": 25,
+    "bad_enrollments_injected": 8,
+    "duplicate_responses_injected": 10,
+    "bad_responses_injected": 4,
+    "duplicate_ratings_injected": 15,
+    "bad_ratings_injected": 8
+  },
+  "intentional_scenarios": {
+    "scenario_1_declining_enrollment": "Course CS204 (CRS004) declines from ~118 to ~25 enrollments over 6 semesters.",
+    "scenario_2_below_benchmark_course": "Course EC305 (CRS013) scores ~3.0-3.3 vs ~4.05 faculty/institution benchmark.",
+    "scenario_3_low_response_rate": "EN102 (2023-2024-S2, 2024-2025-S1) and CS301 (2024-2025-S2) have ~20-26% survey response rate.",
+    "scenario_4_near_and_over_capacity": "CS101 and EC101 have near-max (94-98%) and slight over-capacity (>100%) sections.",
+    "scenario_5_distinct_grade_distribution": "EN203 has harsher grades (higher D/F & withdrawals); CS401 has concentrated A/B capstone grades."
+  }
+}

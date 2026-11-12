@@ -1,0 +1,1031 @@
+{
+  "generated_at_utc": "2026-11-11T18:12:39.647235+00:00",
+  "classification": "HUST public aggregates; independent comparison datasets; clearly labelled synthetic method demo",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 2375,
+      "sha256": "829fed1665bac64659cffbc35f1debc0b42187edab3692d06e7e937750fd4969"
+    },
+    {
+      "path": "artifact_validation.json",
+      "bytes": 2368,
+      "sha256": "885499060cbeb94e66496f262b55c899476edcac5ee0d1fafea6804be598a259"
+    },
+    {
+      "path": "browser_qa.json",
+      "bytes": 387,
+      "sha256": "3cfc1fff138f677a55afa8388661171dac63bde90e15e2a87e34223590bf720c"
+    },
+    {
+      "path": "charts/demo_0.png",
+      "bytes": 6203,
+      "sha256": "8e876a09435bf8259ecab135c6cde3826a0b93ac2dc79e5d15de9822024ae1d9"
+    },
+    {
+      "path": "charts/demo_0.svg",
+      "bytes": 1126,
+      "sha256": "9bedad3229064f1d339ab6d1750b71ff0bcecea243f4d98901d593806cd6cd8f"
+    },
+    {
+      "path": "charts/demo_1.png",
+      "bytes": 6405,
+      "sha256": "69f6927f4e74fed64994f3ab9e7b0771092fa08aa2b464a373821c2f29de4bf9"
+    },
+    {
+      "path": "charts/demo_1.svg",
+      "bytes": 1130,
+      "sha256": "93fce4d8cd34988bae347859eba5d03eda25acab11b9bc59041aa750665534d7"
+    },
+    {
+      "path": "charts/demo_2.png",
+      "bytes": 72396,
+      "sha256": "9de841437b34c087f155a8cda2d03f5ef3d71e61868e0fa858053ece9391e6b7"
+    },
+    {
+      "path": "charts/demo_2.svg",
+      "bytes": 5242,
+      "sha256": "91fbc711a461a97710d8f62fc2e02974eb3a9582292edfd0c9aaeda997a32a82"
+    },
+    {
+      "path": "charts/demo_3.png",
+      "bytes": 31297,
+      "sha256": "69a398d4c051407924cb29f95de93bcf1d1861bb1a3fd70871cf500039aa32af"
+    },
+    {
+      "path": "charts/demo_3.svg",
+      "bytes": 2504,
+      "sha256": "7a35f9d1423b9439cc749ee11bb48a4739d8083c337e8ee7854d0c87205a640f"
+    },
+    {
+      "path": "charts/demo_4.png",
+      "bytes": 11605,
+      "sha256": "3f8e745f6f1e7178cd13e3d49df74443d15cda4867e725e9f55efd98cc31ea4e"
+    },
+    {
+      "path": "charts/demo_4.svg",
+      "bytes": 2138,
+      "sha256": "c98ecea8b3bca38c630e58088a825cd0602a10b0c0b722f6c5e638fbb4632457"
+    },
+    {
+      "path": "charts/demo_5.png",
+      "bytes": 16399,
+      "sha256": "068cfa711535a864b495f46290d435af8e07ac3723bb9b9b4e1a07c58713d140"
+    },
+    {
+      "path": "charts/demo_5.svg",
+      "bytes": 1453,
+      "sha256": "44dc7fd2847b128d2d9e121ac9f0474d03d1c2fa729ea09f00f0ba5c13b31f7b"
+    },
+    {
+      "path": "charts/demo_all_0.png",
+      "bytes": 39178,
+      "sha256": "3ce13da15f19c6a6955e827470c9c1eb7b660b016ce0a9123f8d0dc81a53df5c"
+    },
+    {
+      "path": "charts/demo_all_0.svg",
+      "bytes": 3594,
+      "sha256": "4cbd0108ea9455d49adb1cda2a4c9cb86304f08ab932c4b760bc231351508819"
+    },
+    {
+      "path": "charts/demo_all_1.png",
+      "bytes": 32845,
+      "sha256": "ed844fea54f591fb9d5ab10e3c49534d96555c211f51bc1eb16bb77f4c6c706b"
+    },
+    {
+      "path": "charts/demo_all_1.svg",
+      "bytes": 3307,
+      "sha256": "e349c03f8c89b223ded2175efe7cb51dd4aba1b3ce970cf6b083a18f1756fab1"
+    },
+    {
+      "path": "charts/demo_all_2.png",
+      "bytes": 69563,
+      "sha256": "812e2b662eeb91fa8d1e588bf7218cad7e980bcac57f3926119c083248e17544"
+    },
+    {
+      "path": "charts/demo_all_2.svg",
+      "bytes": 5258,
+      "sha256": "499711f4ee2087e8c50d3346c555641544a95f5f161b7e967c69039e4bdb838c"
+    },
+    {
+      "path": "charts/demo_all_3.png",
+      "bytes": 39496,
+      "sha256": "7bbfc8dcf8c9494febd47e1a508d8929df9226481ed9d7926cd10b2cb5d1cda3"
+    },
+    {
+      "path": "charts/demo_all_3.svg",
+      "bytes": 2544,
+      "sha256": "51035e314c3294b9159feeb7546608e6fb4e3573f3678da2633d9ca618a63445"
+    },
+    {
+      "path": "charts/demo_all_4.png",
+      "bytes": 17701,
+      "sha256": "17d89b4735b7977f37c58179bb58fd1f641ef7bb51f8547e4449091850d5d68f"
+    },
+    {
+      "path": "charts/demo_all_4.svg",
+      "bytes": 2214,
+      "sha256": "20fcc83194e1446d6ad5b43d92889241612d0318bd99b12c6cd2ad8a1b83ccde"
+    },
+    {
+      "path": "charts/demo_all_5.png",
+      "bytes": 68391,
+      "sha256": "d816cd36f4f5d86e4db6ebb76f0088ac1a48b828d1728343d05cc4bd4c833178"
+    },
+    {
+      "path": "charts/demo_all_5.svg",
+      "bytes": 3850,
+      "sha256": "83f45412dc420b4d3d60f267f3bbd961a377b38a09f788fdc45a31d39da64e2a"
+    },
+    {
+      "path": "charts/graduates_0.png",
+      "bytes": 23705,
+      "sha256": "ec7df5e8a44c8c2948a33083cc428dedb0a8827277550ca5d1b982508dc6c174"
+    },
+    {
+      "path": "charts/graduates_0.svg",
+      "bytes": 2089,
+      "sha256": "d3da3bf7076b404bb380b0ec11faaeb6dbff2b5712cf2bb91416f04222f552cc"
+    },
+    {
+      "path": "charts/graduates_1.png",
+      "bytes": 11813,
+      "sha256": "fc4a51869a96a4e2289cd7d2c562e54acd7d71751358689948db4286c7bdd6b1"
+    },
+    {
+      "path": "charts/graduates_1.svg",
+      "bytes": 1434,
+      "sha256": "c0d3a6c3e7bec8abb68865d5a0829ee67e754f248fb95b39500ddc1b978b80f8"
+    },
+    {
+      "path": "charts/graduates_income_0.png",
+      "bytes": 30318,
+      "sha256": "a0c3ee079fe69cbe97f37e9fed053e61007b6471652ecc08cb5e97d7008354ab"
+    },
+    {
+      "path": "charts/graduates_income_0.svg",
+      "bytes": 2754,
+      "sha256": "f1f33607bb9e911f72d316ce466168ecc3c3b62aedc56ff29f4c774768fc94d0"
+    },
+    {
+      "path": "charts/graduates_income_1.png",
+      "bytes": 11813,
+      "sha256": "fc4a51869a96a4e2289cd7d2c562e54acd7d71751358689948db4286c7bdd6b1"
+    },
+    {
+      "path": "charts/graduates_income_1.svg",
+      "bytes": 1434,
+      "sha256": "c0d3a6c3e7bec8abb68865d5a0829ee67e754f248fb95b39500ddc1b978b80f8"
+    },
+    {
+      "path": "charts/overview_0.png",
+      "bytes": 75507,
+      "sha256": "fef3a0121f052bfe1bce8a428956e06448033ec9f9625c2fbae5b8ce420c752e"
+    },
+    {
+      "path": "charts/overview_0.svg",
+      "bytes": 3132,
+      "sha256": "cebd63c96cd6f7c90d9e38688580f088c33a360b25b49b579ff4a25660c7f6c5"
+    },
+    {
+      "path": "charts/presentation/demo_2.png",
+      "bytes": 97404,
+      "sha256": "893dfdb6e5790965d0acaeadbdd811a9c845a246b68d440e5f2558a483f7aab6"
+    },
+    {
+      "path": "charts/presentation/demo_2.svg",
+      "bytes": 6209,
+      "sha256": "7507cfae8e33992d0894b3e089f048c8d6fccce7e497f121905458c3bdaa1641"
+    },
+    {
+      "path": "charts/presentation/demo_4.png",
+      "bytes": 15915,
+      "sha256": "b91f049667c498ee4634f795365815211b4032d0232748458e8c8c6e92c6abdd"
+    },
+    {
+      "path": "charts/presentation/demo_4.svg",
+      "bytes": 2837,
+      "sha256": "df92e13e71b871cb6546668ef2cbe65d1b0c181eba9eacca4c00ba5feac08b5c"
+    },
+    {
+      "path": "charts/presentation/graduates_0.png",
+      "bytes": 36528,
+      "sha256": "06339518492c0664d31a0fda071629c4ebcc7d35523ad8c764ad02045bcf8855"
+    },
+    {
+      "path": "charts/presentation/graduates_0.svg",
+      "bytes": 2701,
+      "sha256": "4ba83069e677598fefe0e5876b435994db850369175c1d68dd35a9614d8387b9"
+    },
+    {
+      "path": "charts/presentation/graduates_income_0.png",
+      "bytes": 47446,
+      "sha256": "d599da09e3903ffd55bd08fea0ed0b06573c3c925e0337dfb8ab7f2542c56667"
+    },
+    {
+      "path": "charts/presentation/graduates_income_0.svg",
+      "bytes": 3627,
+      "sha256": "07fcf0e890eb288ee63624e2fd097c1ee3095ff7b42c067837311b81c8ec1dcf"
+    },
+    {
+      "path": "charts/presentation/overview_0.png",
+      "bytes": 110212,
+      "sha256": "216dda7cdda0130c253830c775f9cf090db9e09c8605733d90f077afe6856484"
+    },
+    {
+      "path": "charts/presentation/overview_0.svg",
+      "bytes": 3865,
+      "sha256": "75f7a394eb2c77e6f8308b720b295cfb452a1115b4793ce085178fa1ab93b22b"
+    },
+    {
+      "path": "charts/presentation/reference_haui_0.png",
+      "bytes": 161562,
+      "sha256": "587162ccedcbd057c8f69c57d37dfe192d1254d3419fb1f1e92ffefee2469ac4"
+    },
+    {
+      "path": "charts/presentation/reference_haui_0.svg",
+      "bytes": 7898,
+      "sha256": "fb3894a0c986ef13aaa195eb212931546f38e91a20d91580b26e7ffd71bae703"
+    },
+    {
+      "path": "charts/presentation/reference_uit_0.png",
+      "bytes": 30712,
+      "sha256": "847b5e738efc86f830d1f4c91ad4fcc5966dcbe2ce40388bd317b68f8f914dee"
+    },
+    {
+      "path": "charts/presentation/reference_uit_0.svg",
+      "bytes": 2301,
+      "sha256": "51777391fefd61faf8dfe40c3044d0cb1f3767da46b0015327b129f77d810d1c"
+    },
+    {
+      "path": "charts/presentation/reference_uit_1.png",
+      "bytes": 25828,
+      "sha256": "8c7086e3ded22b87d6a463187786ebfef0b5afc7f28e028ab1fe897e90a82e37"
+    },
+    {
+      "path": "charts/presentation/reference_uit_1.svg",
+      "bytes": 2259,
+      "sha256": "e6f0ce382147569524d7120709553228c315c71b3b70c03ef5839064e6d71994"
+    },
+    {
+      "path": "charts/reference_haui_0.png",
+      "bytes": 106613,
+      "sha256": "c259675fa79f8ee130e7f4a9b26adc06f94358f1be499bc48e2a7ecb17768166"
+    },
+    {
+      "path": "charts/reference_haui_0.svg",
+      "bytes": 6360,
+      "sha256": "3fffc89519b1960e0460864db4444293cdc65cd5d125ed271f3fbd689800634e"
+    },
+    {
+      "path": "charts/reference_haui_1.png",
+      "bytes": 26085,
+      "sha256": "31d9824fe9bf222457009b7d030939813439a8b0b331379eb56468a86854e22b"
+    },
+    {
+      "path": "charts/reference_haui_1.svg",
+      "bytes": 1514,
+      "sha256": "369497d68a2fd1a6b560b6f919b35aa670b18666c48e21613b52005e61078400"
+    },
+    {
+      "path": "charts/reference_uit_0.png",
+      "bytes": 19436,
+      "sha256": "ef1258deb788df9c4eca5106e9f69adf0aa870b484bece43f3d0b79bec2d4a17"
+    },
+    {
+      "path": "charts/reference_uit_0.svg",
+      "bytes": 1776,
+      "sha256": "1fd4c6a6df7c5df8a92913a9bfbb86224c8c74eb07860faeb10b3c9caad9bb26"
+    },
+    {
+      "path": "charts/reference_uit_1.png",
+      "bytes": 16920,
+      "sha256": "f3ef2f020dd6ef95d5d318d3b22e7f6f9dd3f9797ffc9ce2691532761a330702"
+    },
+    {
+      "path": "charts/reference_uit_1.svg",
+      "bytes": 1734,
+      "sha256": "4259fc2bc200cd1b74dfbc7e9bd8470ef627eba4f122a12087eb41d08c077d88"
+    },
+    {
+      "path": "charts/reference_uit_2.png",
+      "bytes": 46206,
+      "sha256": "adedf46e6f9b23eeb2c3d2bc7cf5d9ff249bad8fc902d8a59503b9dd11dfe4aa"
+    },
+    {
+      "path": "charts/reference_uit_2.svg",
+      "bytes": 3392,
+      "sha256": "d84eafb906fed640f246744fffc94c02af65645dfbd1c840cee27ef4de1fe05a"
+    },
+    {
+      "path": "charts/standards_0.png",
+      "bytes": 154684,
+      "sha256": "e679bdcd5a7b936a9a39e2de59ba7f944d5df5f0a24010cfa668f2c834839cd4"
+    },
+    {
+      "path": "charts/standards_0.svg",
+      "bytes": 6709,
+      "sha256": "1e6d3d4726129f8b1e9a4234f7648279a504054e3575059537dadcc4882e9536"
+    },
+    {
+      "path": "charts/standards_dropout_0.png",
+      "bytes": 35602,
+      "sha256": "7276c99e223b7ebc32fd6ce0b81fe594fdff8e7da9c51045f68a3411cb3685ab"
+    },
+    {
+      "path": "charts/standards_dropout_0.svg",
+      "bytes": 1705,
+      "sha256": "979331308d8ebf68a5f04a121b436a5dd16d9b6822172a21662d25fba0efb1ea"
+    },
+    {
+      "path": "dashboard/analytics.js",
+      "bytes": 3711,
+      "sha256": "7754ac9219ff814ee412c968fb860eb08a607b4265dec1bce1ed944d2cf9a8b5"
+    },
+    {
+      "path": "dashboard/app.js",
+      "bytes": 48186,
+      "sha256": "637bbd70b7a9d79dd75ca717c2ff38a13ec28dd26ebe4cc5b885a0de4d17d9f1"
+    },
+    {
+      "path": "dashboard/charts/demo_2.png",
+      "bytes": 97404,
+      "sha256": "893dfdb6e5790965d0acaeadbdd811a9c845a246b68d440e5f2558a483f7aab6"
+    },
+    {
+      "path": "dashboard/charts/demo_4.png",
+      "bytes": 15915,
+      "sha256": "b91f049667c498ee4634f795365815211b4032d0232748458e8c8c6e92c6abdd"
+    },
+    {
+      "path": "dashboard/charts/graduates_0.png",
+      "bytes": 36528,
+      "sha256": "06339518492c0664d31a0fda071629c4ebcc7d35523ad8c764ad02045bcf8855"
+    },
+    {
+      "path": "dashboard/charts/graduates_income_0.png",
+      "bytes": 47446,
+      "sha256": "d599da09e3903ffd55bd08fea0ed0b06573c3c925e0337dfb8ab7f2542c56667"
+    },
+    {
+      "path": "dashboard/charts/overview_0.png",
+      "bytes": 110212,
+      "sha256": "216dda7cdda0130c253830c775f9cf090db9e09c8605733d90f077afe6856484"
+    },
+    {
+      "path": "dashboard/charts/reference_haui_0.png",
+      "bytes": 161562,
+      "sha256": "587162ccedcbd057c8f69c57d37dfe192d1254d3419fb1f1e92ffefee2469ac4"
+    },
+    {
+      "path": "dashboard/charts/reference_uit_0.png",
+      "bytes": 30712,
+      "sha256": "847b5e738efc86f830d1f4c91ad4fcc5966dcbe2ce40388bd317b68f8f914dee"
+    },
+    {
+      "path": "dashboard/charts/reference_uit_1.png",
+      "bytes": 25828,
+      "sha256": "8c7086e3ded22b87d6a463187786ebfef0b5afc7f28e028ab1fe897e90a82e37"
+    },
+    {
+      "path": "dashboard/charts/standards_0.png",
+      "bytes": 154684,
+      "sha256": "e679bdcd5a7b936a9a39e2de59ba7f944d5df5f0a24010cfa668f2c834839cd4"
+    },
+    {
+      "path": "dashboard/data.js",
+      "bytes": 3324990,
+      "sha256": "3da54e4e9c32de4cffe6c78bb0ac936d5e6044393119a615fa8401bc24918ee9"
+    },
+    {
+      "path": "dashboard/downloads/hust_data_request_templates.zip",
+      "bytes": 4772,
+      "sha256": "c5b9fa12bdbb5813ffb6eeb24f241cf28d4564de7fb9c67eef7a56daa7900f4f"
+    },
+    {
+      "path": "dashboard/downloads/hust_public_data.sqlite",
+      "bytes": 475136,
+      "sha256": "38eca7e9ad171036cd3f97cc9e81806501e8567fc137d7fd3a9beb977253c749"
+    },
+    {
+      "path": "dashboard/downloads/hust_public_data.xlsx",
+      "bytes": 125724,
+      "sha256": "93bc60d6965929e27217e346d17227be24e388d7f5b6977a07aac17d7b57a208"
+    },
+    {
+      "path": "dashboard/downloads/hust_teaching_insights.pdf",
+      "bytes": 1078657,
+      "sha256": "b93825d2eb6f530bc272f1fc798b281c58efed9a947743507833ccee52a5a8de"
+    },
+    {
+      "path": "dashboard/downloads/hust_teaching_insights.pptx",
+      "bytes": 570858,
+      "sha256": "4891b7287e1bc379f1f59938063050df3cd640178675c38010420fe143268576"
+    },
+    {
+      "path": "dashboard/index.html",
+      "bytes": 2263,
+      "sha256": "dd0c91a43ecace04ff6ed4e2f4c7aea046b9b61e3633f1d7400f37d9a3149a67"
+    },
+    {
+      "path": "dashboard/presentation.css",
+      "bytes": 4200,
+      "sha256": "0d9f8fea2c2768c3f93275122726cb74e2f73987e3be7509eb51923b872d95d9"
+    },
+    {
+      "path": "dashboard/presentation.html",
+      "bytes": 1098,
+      "sha256": "388d20b73a5590461320a40caf1cfba10933119d497f104173af768a4fb3394b"
+    },
+    {
+      "path": "dashboard/presentation.js",
+      "bytes": 3204,
+      "sha256": "dc5d7c28b1fa35c967025822a0cb02d7c3fe68d4d586b8a5922999cfb9816956"
+    },
+    {
+      "path": "dashboard/slides.js",
+      "bytes": 16990,
+      "sha256": "25518fa829d072a606368f1e7700727c09c13b464639e87672f02d4080ba3e23"
+    },
+    {
+      "path": "dashboard/styles.css",
+      "bytes": 13062,
+      "sha256": "abb87935b3dfe71409c860722493d37846264714e5e8778117df8d15a8692105"
+    },
+    {
+      "path": "dashboard_data.json",
+      "bytes": 4484703,
+      "sha256": "41489afdc6fb3eca732a076281e7c0cd1d2468258739209594e460356e84e08a"
+    },
+    {
+      "path": "data/haui_institution_metrics.csv",
+      "bytes": 7987,
+      "sha256": "791337bf7beb5a0f293fea47f93b8e524f64bf040158550b444e9cf1632ef842"
+    },
+    {
+      "path": "data/haui_unit_comparison.csv",
+      "bytes": 83160,
+      "sha256": "f3390185b052f7136a90a80c21a2a6d1882d8dca3d3e44ae11bb59dfe957b4bc"
+    },
+    {
+      "path": "data/haui_unit_year_metrics.csv",
+      "bytes": 269748,
+      "sha256": "323ed8a1f8afdeee2ef5a22f997837c6af10e7270a82e17938ac222f366bc5cc"
+    },
+    {
+      "path": "data/hust_graduate_distribution.csv",
+      "bytes": 8826,
+      "sha256": "b95fc0bb903dccb4af47fa5c39f3e19b69dce33f444c0b9d21b117dcabccc3f5"
+    },
+    {
+      "path": "data/hust_legacy_metrics.csv",
+      "bytes": 1937,
+      "sha256": "3ed4f462a935851cabdaff55e8029ea24fefcd85814f408d05c0e36c05629446"
+    },
+    {
+      "path": "data/hust_verified_metrics.csv",
+      "bytes": 9667,
+      "sha256": "78f8513f9e478392d0182853cf1d59a2a37345f9bdba65c2e721117e649c7bc2"
+    },
+    {
+      "path": "data/source_catalog.csv",
+      "bytes": 12753,
+      "sha256": "c70583b643d61b7c4ab0fc29e3ab9f997ef17dfbfe996ffbf654ad88042c0709"
+    },
+    {
+      "path": "data/uit_participation_by_type.csv",
+      "bytes": 1157,
+      "sha256": "56f33ec8e65da22f9f1c77e138140c12005840d59c52696ebc8216a04023f734"
+    },
+    {
+      "path": "data/uit_participation_by_unit.csv",
+      "bytes": 2308,
+      "sha256": "dbeea9bb17eab5318fe5047e8d21b2050a59d958387cbf512e3c4a5762876d18"
+    },
+    {
+      "path": "data/uit_student_participation.csv",
+      "bytes": 443,
+      "sha256": "0d2e4491e2f06ad71d83471812b0b9109a6ce443c1280b4962cfd7c9ad9e14f6"
+    },
+    {
+      "path": "data_audit.json",
+      "bytes": 1718,
+      "sha256": "452c497ba6ae814717c4d130899e1dd652c31f38fc54a422085d31133c21d311"
+    },
+    {
+      "path": "data_request_templates/README.md",
+      "bytes": 830,
+      "sha256": "eb9d327e352141b97c937227185ac1fa1c7ef9de8a76e5bea53b70ff8bf7f423"
+    },
+    {
+      "path": "data_request_templates/aggregate_survey_alternative.csv",
+      "bytes": 209,
+      "sha256": "7cbe2b046c804aff05b81e3013d29367cb4f6776ccabd1f66b040ac86868b186"
+    },
+    {
+      "path": "data_request_templates/courses.csv",
+      "bytes": 57,
+      "sha256": "11583978cecf9664500ec8a83b6065c059c07ba111167eb46f87200ac38526eb"
+    },
+    {
+      "path": "data_request_templates/enrollments.csv",
+      "bytes": 103,
+      "sha256": "04e9a21728829d97d5668d9a8b8b958b17284fff7a0a8aca59c6e1ce61251b50"
+    },
+    {
+      "path": "data_request_templates/faculties.csv",
+      "bytes": 43,
+      "sha256": "fa05908f201b45dfb170b0292e82c17f5c76db6925ae4a2771370a5633a03f46"
+    },
+    {
+      "path": "data_request_templates/instructors.csv",
+      "bytes": 45,
+      "sha256": "ff427948164c86665d4b1f8ec3e4c505f41f06e5a4692d0ea262aea43c983129"
+    },
+    {
+      "path": "data_request_templates/request_letter_draft.md",
+      "bytes": 3184,
+      "sha256": "904ddec1661830f3c56eae7a7f7cf61c3074917e97c6bbe14437259fbebfd13c"
+    },
+    {
+      "path": "data_request_templates/sections.csv",
+      "bytes": 80,
+      "sha256": "21ed72d38071763317eb452c7c99de53cc26131066b0d5bb4ae8b82725c8c135"
+    },
+    {
+      "path": "data_request_templates/semesters.csv",
+      "bytes": 97,
+      "sha256": "26cb3b1f55a911647bb975be3e45ab9eebd8d7989bf40341b993844a9282e2ae"
+    },
+    {
+      "path": "data_request_templates/students.csv",
+      "bytes": 59,
+      "sha256": "1db26f90774ccc1e983c3df11a3188760c9e8bd997e5913b35b19c56ba37c980"
+    },
+    {
+      "path": "data_request_templates/survey_questions.csv",
+      "bytes": 99,
+      "sha256": "c8487965545ace358b497e283b33267612171cb6e2641f5eea5ead96d9d63081"
+    },
+    {
+      "path": "data_request_templates/survey_ratings.csv",
+      "bytes": 35,
+      "sha256": "19d44334f82f1d36ccc56f5faac97dee76a2191cd1daa4619a2d7d4951ff2e48"
+    },
+    {
+      "path": "data_request_templates/survey_responses.csv",
+      "bytes": 67,
+      "sha256": "5a9e711943ef1c2fca9c761e0be56b6e7c2f680ecd17f1717d737560c720c939"
+    },
+    {
+      "path": "deployment_status.json",
+      "bytes": 566,
+      "sha256": "3ec29a93d7c48b25ade8e7d204fe18d9076968201aa677c57daf8f61ab36d96c"
+    },
+    {
+      "path": "docs/data_dictionary_and_kpis.md",
+      "bytes": 3798,
+      "sha256": "cb0e2415858bf860d74ecdb28d3fe7a175d7abe35a6c4800151b8e578585cd58"
+    },
+    {
+      "path": "docs/hust_data_request.md",
+      "bytes": 3184,
+      "sha256": "904ddec1661830f3c56eae7a7f7cf61c3074917e97c6bbe14437259fbebfd13c"
+    },
+    {
+      "path": "docs/member2_design_and_usage.md",
+      "bytes": 5699,
+      "sha256": "c63f1a9989404af915e622121e7fd1f1fe342a33ea12581a7c882e72c63e0ad7"
+    },
+    {
+      "path": "docs/member3_analyst_briefing.md",
+      "bytes": 4845,
+      "sha256": "c60b7c39b5d58934286a8cd29140afa986cf7895f7db49ec7b03491e7e34ef47"
+    },
+    {
+      "path": "docs/qa_answers.md",
+      "bytes": 4485,
+      "sha256": "275ed9a3ad49977323544aacfe4551a8d1e0075db03a59a9710a6e02e3a706e7"
+    },
+    {
+      "path": "docs/speaking_notes_three_members.md",
+      "bytes": 10062,
+      "sha256": "4e24a4f22419bbf8f0f0d4904eb2cd853b38a3850e3b4bff3a30692d446777d7"
+    },
+    {
+      "path": "hust_public_data.sqlite",
+      "bytes": 475136,
+      "sha256": "38eca7e9ad171036cd3f97cc9e81806501e8567fc137d7fd3a9beb977253c749"
+    },
+    {
+      "path": "hust_public_data.xlsx",
+      "bytes": 125724,
+      "sha256": "93bc60d6965929e27217e346d17227be24e388d7f5b6977a07aac17d7b57a208"
+    },
+    {
+      "path": "previews/demo.html",
+      "bytes": 32938,
+      "sha256": "a5ddfb199e87afe758081a22dd1e37ace2abe0c2610ba4568f809dce72d8bd39"
+    },
+    {
+      "path": "previews/demo_all.html",
+      "bytes": 41227,
+      "sha256": "a11a10926763fcf76973f384fbebdc2936955cb80d992456023e52d87157d077"
+    },
+    {
+      "path": "previews/graduates.html",
+      "bytes": 22314,
+      "sha256": "99d1e7528162fb63655ec29a2c7fc52cf5d604dfef6f730e51a8d35e79e9163e"
+    },
+    {
+      "path": "previews/graduates_income.html",
+      "bytes": 23261,
+      "sha256": "407b8f38cbf29b7137366306f109e39bb0a4a832a4508cdcec815108b94f8568"
+    },
+    {
+      "path": "previews/overview.html",
+      "bytes": 23581,
+      "sha256": "d15b94ac9009a8215e11458db95240cff5e6a43964177a774ddc61c8f951141a"
+    },
+    {
+      "path": "previews/reference_haui.html",
+      "bytes": 31026,
+      "sha256": "f5be8bad02713af7fa1a73fb08360c144b4a0f6eade8cefecf9158c3af731a16"
+    },
+    {
+      "path": "previews/reference_uit.html",
+      "bytes": 25833,
+      "sha256": "d1d17ac54b95a984a0d4e409ac9987a060a17a33e1234b3a654f9f53f748f409"
+    },
+    {
+      "path": "previews/sources.html",
+      "bytes": 32103,
+      "sha256": "0c46d1fc91f61d8a020a20ab069118214907910ab4526bde80118af0641bd551"
+    },
+    {
+      "path": "previews/sources_hust.html",
+      "bytes": 21931,
+      "sha256": "a41807bbcb70bea3d74451b2c58c9e5f10394029fe582274386b207f8702d583"
+    },
+    {
+      "path": "previews/standards.html",
+      "bytes": 24935,
+      "sha256": "11bbe205501d95639480ab1ef5c915aa460abebcea56df6aee45b9b07dcd291f"
+    },
+    {
+      "path": "previews/standards_dropout.html",
+      "bytes": 18275,
+      "sha256": "a3fd3b9e5489ff195063cd43ccef4f21cb812a913d49c41b6081196fcf1793fb"
+    },
+    {
+      "path": "render_qa.json",
+      "bytes": 1556,
+      "sha256": "735007ab164af9f4321f4fa2a84dc8f75ec3a89fc784ad0f43649e112095149a"
+    },
+    {
+      "path": "reproducibility/README.md",
+      "bytes": 527,
+      "sha256": "21ac34a33847c14c22c70f6b21740a240fe1f5692a512ce7f069f6f1154bb2ac"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/bi_ready/bi_section_grade_distribution.csv",
+      "bytes": 229396,
+      "sha256": "78b8e49e052a04305bb1963c29d53106dda86cefe291ed9d261a5c84307ced0a"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/bi_ready/bi_section_performance.csv",
+      "bytes": 90100,
+      "sha256": "b66fcc8b7f5e8910624f84f4809c5e69e99a495ba51f87ea9572a1ee286af14d"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/bi_ready/bi_section_survey_comparison.csv",
+      "bytes": 549292,
+      "sha256": "89208ae6443aec924e5985039184a051bff7fd0739ad203505f1c6b4eba71bb7"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/source_catalog.json",
+      "bytes": 27292,
+      "sha256": "d09dc30a7ff084409cb833fd73ca82d9ba4d0c0354aa816f237a8a2f66aa4655"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/README.md",
+      "bytes": 6166,
+      "sha256": "69414fec8339fac0b95c0b9ec9148b6d4f3915487b4b1c1033bae7d38363d023"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/collection_validation.json",
+      "bytes": 3475,
+      "sha256": "454616fff2aefbd0e5deda09c7071d463dd24aec91ea3613f448cef586f69acb"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/haui/bi_ready/bi_haui_2023_unit_comparison.csv",
+      "bytes": 94992,
+      "sha256": "0c1d30c2a3ddb838fec7ca0766a89934a68cab004ffa1643d37a7a2fe799b738"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/haui/processed/haui_2021_2023_unit_metrics.csv",
+      "bytes": 304973,
+      "sha256": "d106fbd88a3861ab3633ac4f851925d6bc120fc7d7f7cecfffda37fa5d91d0b7"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/haui/processed/haui_2023_institution_metrics.csv",
+      "bytes": 9202,
+      "sha256": "c4d6e393bee53b224e77ac0cbf4437358be639c1d3b2a619bcc0a44df42c6431"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/haui/source_numeric_tables.json",
+      "bytes": 38743,
+      "sha256": "707d8a32533667d274938f1adb0473a4d7aa8730028e41e62bbf85c681fea337"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/hcmus/processed/hcmus_2023_support_satisfaction.csv",
+      "bytes": 2082,
+      "sha256": "b32b769e69e684802c95aa5405e7d553b20bca005714f52bfe68d327f47867e5"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/hlu/processed/hlu_2025_library_distributions.csv",
+      "bytes": 5233,
+      "sha256": "4c3c6f554c7b4324aca765aeb2b77c4754a6c921b2d9d0bdb4a4ce9c150ec02e"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/hust/processed/hust_2017_graduate_distributions.csv",
+      "bytes": 9723,
+      "sha256": "a5146b2a4a1bb44b96de6a5ee8727aab2fd714e402c7da039381dd0596bf9edc"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/hust/processed/hust_2020_2024_public_metrics.csv",
+      "bytes": 2063,
+      "sha256": "cb05baac568fd190d7077f1ece9d260dfbe1c2f151a2a566c9399487ce528bf6"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/hust/research_extension/RESEARCH_MEMO.md",
+      "bytes": 4203,
+      "sha256": "868d857f6a8771c7d726e8f4bf38b2b4f0f6fcae126f7c8c5f601c838110a678"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/hust/research_extension/hust_2023_published_standard_thresholds.csv",
+      "bytes": 4092,
+      "sha256": "6fa72e3baab72e9f0cf9c8bef53c018f9378c9ed957360d6e3f6d0313959fabc"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/hust/research_extension/hust_2024_2025_operating_metrics.csv",
+      "bytes": 5575,
+      "sha256": "c0190498756bfd2c4d66b7c76bca2132eaaee64b29f6c24f0120d84e90a99234"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/hust/research_extension/hust_verified_metrics_unified.csv",
+      "bytes": 9667,
+      "sha256": "78f8513f9e478392d0182853cf1d59a2a37345f9bdba65c2e721117e649c7bc2"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/hust/research_extension/provenance.json",
+      "bytes": 1815,
+      "sha256": "6a957aa8fa8ab5b797db290b86ee329b457a538a47f51f31281bd22d0cd5e25c"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/provenance.json",
+      "bytes": 3063,
+      "sha256": "4c63da468614fb42d9ef82256dc93e02fe714534380b2fe813a396168a9b20f3"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/source_catalog.csv",
+      "bytes": 10790,
+      "sha256": "7ae5b4573d8e3095debb9610f8b37aa43bfb3970381a4c013e18a0024d63efec"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/source_catalog.json",
+      "bytes": 26071,
+      "sha256": "f061f3d457908c9bde7ff1faa3143052d4bbc4f89a16af0434ea5ba4314b0752"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/uit/processed/uit_2017_2018_s1_participation_by_type.csv",
+      "bytes": 1305,
+      "sha256": "c10cbed0229cb184595a8020683279282ae0eb745d903c75a637eeb6679e0579"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/uit/processed/uit_2017_2018_s1_participation_by_unit.csv",
+      "bytes": 2558,
+      "sha256": "f97762f08a10f0184c49fb7e6be5333ca16e317e3a8ead576247aa9e971e8adf"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/data/real/vietnam/uit/processed/uit_2017_2018_s1_student_participation.csv",
+      "bytes": 489,
+      "sha256": "b01a30e5400567b7a8a8747e06fe9e244abf63bdfd36c37dc8a4a73a8f96c020"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/docs/hust_delivery/data_dictionary_and_kpis.md",
+      "bytes": 3798,
+      "sha256": "cb0e2415858bf860d74ecdb28d3fe7a175d7abe35a6c4800151b8e578585cd58"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/docs/hust_delivery/hust_data_request.md",
+      "bytes": 3184,
+      "sha256": "904ddec1661830f3c56eae7a7f7cf61c3074917e97c6bbe14437259fbebfd13c"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/docs/hust_delivery/member2_design_and_usage.md",
+      "bytes": 5699,
+      "sha256": "c63f1a9989404af915e622121e7fd1f1fe342a33ea12581a7c882e72c63e0ad7"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/docs/hust_delivery/member3_analyst_briefing.md",
+      "bytes": 4845,
+      "sha256": "c60b7c39b5d58934286a8cd29140afa986cf7895f7db49ec7b03491e7e34ef47"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/docs/hust_delivery/qa_answers.md",
+      "bytes": 4485,
+      "sha256": "275ed9a3ad49977323544aacfe4551a8d1e0075db03a59a9710a6e02e3a706e7"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/hust-dashboard/scripts/qa-dashboard.mjs",
+      "bytes": 9508,
+      "sha256": "2e51ca7c904191f74427f100841c79ae2ef5a14ef37466437540ba421101cde0"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/hust-dashboard/scripts/render-check.mjs",
+      "bytes": 4937,
+      "sha256": "30a9be06ec1f3e0f0b8183db63cc4f7cfb62e562b5951d0a59d3a9c72eeb5a5d"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/hust-dashboard/site/analytics.js",
+      "bytes": 3711,
+      "sha256": "7754ac9219ff814ee412c968fb860eb08a607b4265dec1bce1ed944d2cf9a8b5"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/hust-dashboard/site/app.js",
+      "bytes": 48186,
+      "sha256": "637bbd70b7a9d79dd75ca717c2ff38a13ec28dd26ebe4cc5b885a0de4d17d9f1"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/hust-dashboard/site/index.html",
+      "bytes": 2263,
+      "sha256": "dd0c91a43ecace04ff6ed4e2f4c7aea046b9b61e3633f1d7400f37d9a3149a67"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/hust-dashboard/site/presentation.css",
+      "bytes": 4200,
+      "sha256": "0d9f8fea2c2768c3f93275122726cb74e2f73987e3be7509eb51923b872d95d9"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/hust-dashboard/site/presentation.html",
+      "bytes": 1098,
+      "sha256": "388d20b73a5590461320a40caf1cfba10933119d497f104173af768a4fb3394b"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/hust-dashboard/site/presentation.js",
+      "bytes": 3204,
+      "sha256": "dc5d7c28b1fa35c967025822a0cb02d7c3fe68d4d586b8a5922999cfb9816956"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/hust-dashboard/site/styles.css",
+      "bytes": 13062,
+      "sha256": "abb87935b3dfe71409c860722493d37846264714e5e8778117df8d15a8692105"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/hust-dashboard/tests/analytics.test.cjs",
+      "bytes": 3355,
+      "sha256": "0a42c23dbde80862a03ef33108016358daf6d7beb1ed5fcdcde10d29f6560b1f"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/requirements-hust.txt",
+      "bytes": 34,
+      "sha256": "3f39482326b4885ab7241d3209fb6fdc861b8fb5d80aef3cb0e35b55d82683a7"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/src/__init__.py",
+      "bytes": 92,
+      "sha256": "ce25299298a50b4320081f0ff413d27bd5ebc3c9709e25f110589e2d6020ff77"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/src/build_hust_delivery.py",
+      "bytes": 12622,
+      "sha256": "320c8573f8e9a12521ef131a6b963e02917935cf210f004fcf68fba796110335"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/src/build_hust_presentation.py",
+      "bytes": 31626,
+      "sha256": "bd2ab7e5476959964ef7bb6a51b875a7c23e691001f71faaac4bcf212012d9d1"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/src/extract.py",
+      "bytes": 6227,
+      "sha256": "57eece7866f7be470676caad586f3630e9a5d8e5066c5d3a113e2d419d94e8b7"
+    },
+    {
+      "path": "reproducibility/university-teaching-data/src/package_hust_delivery.py",
+      "bytes": 13350,
+      "sha256": "5c41e0b28bf8ba95c14bac4728219a66c65f950241f173ddcad85fa182065a06"
+    },
+    {
+      "path": "slides/contact_sheet.png",
+      "bytes": 330384,
+      "sha256": "4a5844d0a3b3239adc45048f4d4c6db041452af09ab6de00dfc11b07e03d9f24"
+    },
+    {
+      "path": "slides/hust_teaching_insights.pdf",
+      "bytes": 1078657,
+      "sha256": "b93825d2eb6f530bc272f1fc798b281c58efed9a947743507833ccee52a5a8de"
+    },
+    {
+      "path": "slides/hust_teaching_insights.pptx",
+      "bytes": 570858,
+      "sha256": "4891b7287e1bc379f1f59938063050df3cd640178675c38010420fe143268576"
+    },
+    {
+      "path": "slides/presentation_audit.json",
+      "bytes": 337,
+      "sha256": "cfc47d4d40ed8b613df23657e0a3e4b072e7eafc7defee446c92ebefc0bb0028"
+    },
+    {
+      "path": "slides/slide_01.png",
+      "bytes": 105135,
+      "sha256": "626e870026a298b7f2dbe8ec782b89be292725c84f0a96fa3f0054bb969ee35e"
+    },
+    {
+      "path": "slides/slide_02.png",
+      "bytes": 60895,
+      "sha256": "f01259bd2777bec923dcc3945f295d2766161ab775166596fa0a593f62c66320"
+    },
+    {
+      "path": "slides/slide_03.png",
+      "bytes": 77599,
+      "sha256": "ea7a25d43f9c65c712d93b27c81c82672a711378c5a6e5241e041849cd00a96b"
+    },
+    {
+      "path": "slides/slide_04.png",
+      "bytes": 79377,
+      "sha256": "26d1182bba759aac81e1fc9c6564262391345a45626763c48d4745b9b9d19aa1"
+    },
+    {
+      "path": "slides/slide_05.png",
+      "bytes": 75973,
+      "sha256": "b35fc21a5c6854a74885a94ce10a005456b64432995185c9da269c6a91e1c0dd"
+    },
+    {
+      "path": "slides/slide_06.png",
+      "bytes": 145059,
+      "sha256": "7b5941c534c531867a8ba7b498cb54a86c4f895edc94923ae9692bb55526189f"
+    },
+    {
+      "path": "slides/slide_07.png",
+      "bytes": 108278,
+      "sha256": "75efe98a0d8b746294fd5a853c1a1c22d3e17b5d417cecbc695435ffcb417e79"
+    },
+    {
+      "path": "slides/slide_08.png",
+      "bytes": 159183,
+      "sha256": "7ab1f6d70ccaf7dbf035a1f2f6ee4e44b5b42cebdf2c1cb37ef5200aa6e1b733"
+    },
+    {
+      "path": "slides/slide_09.png",
+      "bytes": 92553,
+      "sha256": "8612af0ba6cf0c531e2d23dbb278e58819305eae5f1a6778aa3be1f9ce43a52a"
+    },
+    {
+      "path": "slides/slide_10.png",
+      "bytes": 120339,
+      "sha256": "ea8b4600f6273f904fe4c8e2146d36a18f080372f2d33a075804cc19d24ad001"
+    },
+    {
+      "path": "slides/slide_11.png",
+      "bytes": 83268,
+      "sha256": "8162927b6a0a3a5833b60b1f1c276640b6ed410871f893a04e2cf26ebd654a9a"
+    },
+    {
+      "path": "slides/slide_12.png",
+      "bytes": 79396,
+      "sha256": "c0aaf9ee83f796206631d00ceff378d17cf36cc416b78b3d2bbbf2cb46fa7a3e"
+    },
+    {
+      "path": "slides/slides.json",
+      "bytes": 16810,
+      "sha256": "dc25e257e2b7b5dc9e35cc0d4862dc6f0179d95d766d582974beb9b9866454d2"
+    },
+    {
+      "path": "source_evidence/hust_extension/RESEARCH_MEMO.md",
+      "bytes": 4203,
+      "sha256": "868d857f6a8771c7d726e8f4bf38b2b4f0f6fcae126f7c8c5f601c838110a678"
+    },
+    {
+      "path": "source_evidence/hust_extension/hust_2023_published_standard_thresholds.csv",
+      "bytes": 4092,
+      "sha256": "6fa72e3baab72e9f0cf9c8bef53c018f9378c9ed957360d6e3f6d0313959fabc"
+    },
+    {
+      "path": "source_evidence/hust_extension/hust_2024_2025_operating_metrics.csv",
+      "bytes": 5575,
+      "sha256": "c0190498756bfd2c4d66b7c76bca2132eaaee64b29f6c24f0120d84e90a99234"
+    },
+    {
+      "path": "source_evidence/hust_extension/hust_verified_metrics_unified.csv",
+      "bytes": 9667,
+      "sha256": "78f8513f9e478392d0182853cf1d59a2a37345f9bdba65c2e721117e649c7bc2"
+    },
+    {
+      "path": "source_evidence/hust_extension/provenance.json",
+      "bytes": 1815,
+      "sha256": "6a957aa8fa8ab5b797db290b86ee329b457a538a47f51f31281bd22d0cd5e25c"
+    }
+  ]
+}

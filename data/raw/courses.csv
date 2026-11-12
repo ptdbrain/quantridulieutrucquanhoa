@@ -1,0 +1,23 @@
+﻿course_id,course_code,course_name,credits,faculty_id
+CRS001, cs-101 ,Nhập môn Lập trình,3,FAC01
+CRS002,CS102,Cấu trúc Dữ liệu & Giải thuật,4,FAC01
+CRS003,CS201,Cơ sở Dữ liệu,3,FAC01
+CRS004,CS204,Kiến trúc Máy tính & Hệ nhúng,3,FAC01
+CRS005,CS301,Mạng Máy tính,3,FAC01
+CRS006,CS305,Học máy Ứng dụng,3,FAC01
+CRS007,CS401,Đồ án Chuyên ngành CNTT,4,FAC01
+CRS008,ec 101,Kinh tế học Vi mô,3,FAC02
+CRS009,EC102,Nguyên lý Quản trị Kinh doanh,3,FAC02
+CRS010,EC201,Tài chính Doanh nghiệp,3,FAC02
+CRS011,EC205,Quản trị Vận hành,3,FAC02
+CRS012,EC301,Marketing Số,3,FAC02
+CRS013,EC305,Kinh tế Lượng Ứng dụng,3,FAC02
+CRS014,EC402,Phân tích Dữ liệu Kinh doanh,3,FAC02
+CRS015,EN101,Vật lý Kỹ thuật,3,FAC03
+CRS016,EN102,Kỹ thuật Điện - Điện tử,3,FAC03
+CRS017,EN201,Tự động hóa Công nghiệp,4,FAC03
+CRS018,en-203,Cơ học Kỹ thuật,3,FAC03
+CRS019,EN302,Thiết kế Hệ thống CAD/CAM,3,FAC03
+CRS020,EN401,Quản lý Dự án Kỹ thuật,3,FAC03
+CRS_BAD1,BAD000,Môn lỗi tín chỉ,0,FAC01
+CRS_BAD2,BAD999,Môn lỗi khoa không tồn tại,3,FAC99

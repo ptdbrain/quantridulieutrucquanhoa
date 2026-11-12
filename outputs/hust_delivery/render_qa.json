@@ -1,0 +1,30 @@
+{
+  "status": "passed",
+  "test_type": "Static VM rendering and aggregation integration, not browser layout/interaction",
+  "checks": [
+    "Page overview renders without invalid numeric content",
+    "Observed headcount and strict lower bound appear in overview",
+    "Page standards renders without invalid numeric content",
+    "Nine published standards are available",
+    "Page standards_dropout renders without invalid numeric content",
+    "Dropout filter narrows to two opposite-direction thresholds",
+    "Page graduates renders without invalid numeric content",
+    "Graduate alignment denominator is 220",
+    "Page graduates_income renders without invalid numeric content",
+    "Income denominator is independently 212",
+    "Page reference_haui renders without invalid numeric content",
+    "HaUI selected unit has 37 item comparisons",
+    "Page reference_uit renders without invalid numeric content",
+    "UIT denominator remains course-registration opportunities",
+    "Page demo renders without invalid numeric content",
+    "Demo default has matching, explicitly classified synthetic sections",
+    "Page demo_all renders without invalid numeric content",
+    "Unfiltered demo has exactly 267 active class sections",
+    "Demo source totals reconcile to 10,674 enrollments and 7,969 responses",
+    "Page sources renders without invalid numeric content",
+    "Source catalog renders all known records",
+    "Page sources_hust renders without invalid numeric content",
+    "Source search narrows the catalog"
+  ],
+  "chart_svg_count": 24
+}
