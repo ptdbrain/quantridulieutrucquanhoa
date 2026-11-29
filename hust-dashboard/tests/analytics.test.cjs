@@ -46,3 +46,72 @@ test('published thresholds preserve opposite directions and negative thresholds'
     assert.equal(A.compareThreshold(4.3,1,'<='), false);
     assert.equal(A.compareThreshold(null,70,'>='), null);
 });
+test('peer benchmarks can leave the target course out', () => {
+    const ratings = [{section_id:'A',course_id:'C1',faculty_id:'F1',semester_id:'T1',question_id:'Q1',question_text:'Example',section_rating_sum:8,section_valid_rating_count:2,section_valid_response_count:2},
+        {section_id:'B',course_id:'C2',faculty_id:'F1',semester_id:'T1',question_id:'Q1',section_rating_sum:3,section_valid_rating_count:1,section_valid_response_count:1},
+        {section_id:'C',course_id:'C3',faculty_id:'F2',semester_id:'T1',question_id:'Q1',section_rating_sum:20,section_valid_rating_count:4,section_valid_response_count:4}];
+    const result = A.surveyComparison(ratings, [{section_id:'A',faculty_id:'F1',semester_id:'T1'}], {excludeCourseIds:['C1']})[0];
+    assert.equal(result.target, 4);
+    assert.equal(result.faculty, 3);
+    assert.equal(result.institution, 23/5);
+    assert.equal(result.response_count, 2);
+});
+test('course trend pools sections per semester and compares with the previous taught semester', () => {
+    const base = {faculty_id:'F1',academic_year:'Y1',is_recent_rating_period:false,survey_eligible_count:10,valid_response_count:5,completed_count:0,completion_eligible_count:0};
+    const sections = [
+        {...base,section_id:'A',course_id:'C1',instructor_id:'I1',semester_id:'T1',semester_label:'T1',semester_order:1,valid_enrollment_count:40,room_capacity:50,rating_sum:40,valid_rating_count:10},
+        {...base,section_id:'B',course_id:'C1',instructor_id:'I2',semester_id:'T2',semester_label:'T2',semester_order:2,valid_enrollment_count:20,room_capacity:20,rating_sum:30,valid_rating_count:10},
+        {...base,section_id:'C',course_id:'C1',instructor_id:'I1',semester_id:'T2',semester_label:'T2',semester_order:2,valid_enrollment_count:10,room_capacity:20,rating_sum:50,valid_rating_count:10},
+        {...base,section_id:'D',course_id:'C2',instructor_id:'I3',semester_id:'T2',semester_label:'T2',semester_order:2,valid_enrollment_count:60,room_capacity:60,rating_sum:0,valid_rating_count:0}];
+    const ratings = [{section_id:'D',course_id:'C2',faculty_id:'F1',semester_id:'T2',question_id:'OVERALL',section_rating_sum:9,section_valid_rating_count:3}];
+    const trend = A.courseTrend(sections, ratings, {course_id:'C1',instructor_id:'all'});
+    assert.equal(trend[1].enrollments, 30);
+    assert.equal(trend[1].classes, 2);
+    assert.equal(trend[1].utilization, 75);
+    assert.equal(trend[1].rating, 4);
+    assert.equal(trend[1].pct_change_vs_previous, -25);
+    assert.equal(trend[1].faculty_peer_rating, 3);
+    assert.equal(trend[1].faculty_avg_enrollment_per_course, 45);
+    const one = A.courseTrend(sections, ratings, {course_id:'C1',instructor_id:'I2'});
+    assert.equal(one[0].classes, 0);
+    assert.equal(one[1].pct_change_vs_previous, null);
+});
+test('expansion signal follows its published thresholds', () => {
+    const trend = [{academic_year:'Y1',classes:1,enrollments:100},{academic_year:'Y2',classes:1,enrollments:80}];
+    const full = [{valid_enrollment_count:48,room_capacity:50,capacity_utilization_pct:96,rating_sum:30,valid_rating_count:10,valid_response_count:20,survey_eligible_count:48}];
+    assert.equal(A.expansionSignal(trend, full).code, 'shrink');
+    assert.equal(A.expansionSignal([trend[0], {...trend[1], enrollments: 100}], full).code, 'expand');
+    const signal = A.expansionSignal([trend[0], {...trend[1], enrollments: 95}], [{...full[0], valid_enrollment_count:35, capacity_utilization_pct:70}], 3.5);
+    assert.equal(signal.code, 'hold');
+    assert.deepEqual(signal.flags, ['low_response', 'below_peers']);
+});
+test('instructor load counts classes, students and distinct courses per instructor', () => {
+    const rows = [{faculty_id:'F1',semester_id:'T1',instructor_id:'I1',instructor_name:'A',course_id:'C1',valid_enrollment_count:10},
+        {faculty_id:'F1',semester_id:'T1',instructor_id:'I1',instructor_name:'A',course_id:'C2',valid_enrollment_count:5},
+        {faculty_id:'F1',semester_id:'T1',instructor_id:'I2',instructor_name:'B',course_id:'C2',valid_enrollment_count:30},
+        {faculty_id:'F2',semester_id:'T1',instructor_id:'I3',instructor_name:'C',course_id:'C9',valid_enrollment_count:99}];
+    assert.deepEqual(A.instructorLoad(rows, 'F1', ['T1'], 'C1'), [
+        {instructor_id:'I1',instructor_name:'A',classes:2,enrollments:15,courses:2,teaches_course:true,course_classes:1},
+        {instructor_id:'I2',instructor_name:'B',classes:1,enrollments:30,courses:1,teaches_course:false,course_classes:0}]);
+});
+test('section weighting gives every class the same weight, response weighting pools rating points', () => {
+    const rows = [{section_id:'S1',rating_sum:450,valid_rating_count:100},{section_id:'S2',rating_sum:30,valid_rating_count:10}];
+    assert.equal(A.courseRating(rows, 'response'), 480/110);
+    assert.equal(A.courseRating(rows, 'section'), (4.5 + 3) / 2);
+    const ratings = [{section_id:'A',course_id:'C1',faculty_id:'F1',semester_id:'T1',question_id:'Q1',question_text:'x',section_rating_sum:45,section_valid_rating_count:10,section_valid_response_count:10},
+        {section_id:'B',course_id:'C2',faculty_id:'F1',semester_id:'T1',question_id:'Q1',section_rating_sum:400,section_valid_rating_count:100,section_valid_response_count:100},
+        {section_id:'C',course_id:'C3',faculty_id:'F1',semester_id:'T1',question_id:'Q1',section_rating_sum:20,section_valid_rating_count:10,section_valid_response_count:10}];
+    const pooledPeers = A.surveyComparison(ratings, [{section_id:'A',faculty_id:'F1',semester_id:'T1'}], {excludeCourseIds:['C1']})[0];
+    const sectionPeers = A.surveyComparison(ratings, [{section_id:'A',faculty_id:'F1',semester_id:'T1'}], {excludeCourseIds:['C1'], weight:'section'})[0];
+    assert.equal(pooledPeers.faculty, 420/110);
+    assert.equal(sectionPeers.faculty, (4 + 2) / 2);
+});
+test('course trend keeps every section of a semester, whatever the section count', () => {
+    const mk = (id, sem, order, enr, total, cnt) => ({section_id:id,course_id:'C1',faculty_id:'F1',instructor_id:'I'+id,instructor_name:'N'+id,semester_id:sem,semester_label:sem,semester_order:order,academic_year:'Y',valid_enrollment_count:enr,room_capacity:50,rating_sum:total,valid_rating_count:cnt,valid_response_count:cnt,survey_eligible_count:enr,capacity_utilization_pct:enr*2,response_rate_pct:100});
+    const sections = [mk('A','T1',1,40,160,40), mk('B','T2',2,10,50,10), mk('C','T2',2,40,120,40), mk('D','T2',2,20,80,20)];
+    const trend = A.courseTrend(sections, [], {course_id:'C1',instructor_id:'all'}, {weight:'section'});
+    assert.equal(trend[0].sections.length, 1);
+    assert.deepEqual(trend[1].sections.map(r => r.section_id), ['B','C','D']);
+    assert.equal(trend[1].rating, (5 + 3 + 4) / 3);
+    assert.equal(trend[1].rating_pooled, 250/70);
+});

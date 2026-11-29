@@ -16,15 +16,19 @@
     "HaUI selected unit has 37 item comparisons",
     "Page reference_uit renders without invalid numeric content",
     "UIT denominator remains course-registration opportunities",
-    "Page demo renders without invalid numeric content",
-    "Demo default has matching, explicitly classified synthetic sections",
-    "Page demo_all renders without invalid numeric content",
-    "Unfiltered demo has exactly 267 active class sections",
+    "Page course renders without invalid numeric content",
+    "Course Metrics default exports six classified semester rows",
+    "EC305 keeps size but is flagged below department peers",
+    "Page course_cs204 renders without invalid numeric content",
+    "CS204 sustained decline produces a shrink signal",
+    "Page course_cs101 renders without invalid numeric content",
+    "CS101 in 2024-2025 HK2 (94% full, demand not falling) produces an expand signal",
+    "All 20 courses draw every section in enrollment segments, rating dots and capacity meters, whatever the section count per semester",
     "Demo source totals reconcile to 10,674 enrollments and 7,969 responses",
     "Page sources renders without invalid numeric content",
     "Source catalog renders all known records",
     "Page sources_hust renders without invalid numeric content",
     "Source search narrows the catalog"
   ],
-  "chart_svg_count": 24
+  "chart_svg_count": 45
 }

@@ -15,20 +15,115 @@
       completion: ratio(sum(rows, 'completed_count'), sum(rows, 'completion_eligible_count'), 100),
       capacity: ratio(sum(rows, 'valid_enrollment_count'), sum(rows, 'room_capacity'), 100)};
   }
-  function surveyComparison(allRatings, selectedSections) {
+  /* Two honest ways to average ratings when sections differ in size:
+     'response' pools every rating point (each student counts once, big sections weigh more);
+     'section' gives every section the same weight (each class counts once). */
+  const pooled = (rows, sumKey, countKey) => ratio(sum(rows, sumKey), sum(rows, countKey));
+  const perSection = (rows, sumKey, countKey) => {
+    const means = rows.filter(r => number(r[countKey]) > 0).map(r => number(r[sumKey]) / number(r[countKey]));
+    return means.length ? means.reduce((t, v) => t + v, 0) / means.length : null;
+  };
+  const averageBy = (weight, rows, sumKey, countKey) => (weight === 'section' ? perSection : pooled)(rows, sumKey, countKey);
+  const ratingMean = (rows, weight = 'response') => averageBy(weight, rows, 'section_rating_sum', 'section_valid_rating_count');
+  /* Course rating from section-performance rows. */
+  const courseRating = (rows, weight = 'response') => averageBy(weight, rows, 'rating_sum', 'valid_rating_count');
+  /* options.excludeCourseIds: peer benchmarks leave the target course out so a large course cannot pull its own benchmark.
+     options.weight: 'response' (default) or 'section'; peers use the same rule as the target. */
+  function surveyComparison(allRatings, selectedSections, options = {}) {
+    const weight = options.weight || 'response';
     const sections = new Set(selectedSections.map(r => r.section_id));
     const semesters = new Set(selectedSections.map(r => r.semester_id));
     const faculties = new Set(selectedSections.map(r => r.faculty_id));
+    const excluded = new Set(options.excludeCourseIds || []);
     const eligible = allRatings.filter(r => semesters.has(r.semester_id));
+    const peers = eligible.filter(r => !excluded.has(r.course_id));
     const selected = eligible.filter(r => sections.has(r.section_id));
     const questionIds = [...new Set(selected.map(r => r.question_id))].sort((a, b) => a === 'OVERALL' ? 1 : b === 'OVERALL' ? -1 : a.localeCompare(b));
     return questionIds.map(question_id => {
       const target = selected.filter(r => r.question_id === question_id);
-      const faculty = eligible.filter(r => r.question_id === question_id && faculties.has(r.faculty_id));
-      const institution = eligible.filter(r => r.question_id === question_id);
-      const mean = rows => ratio(sum(rows, 'section_rating_sum'), sum(rows, 'section_valid_rating_count'));
-      return {question_id, question_text: target[0].question_text, target: mean(target), faculty: mean(faculty), institution: mean(institution), rating_sum: sum(target, 'section_rating_sum'), rating_count: sum(target, 'section_valid_rating_count')};
+      const faculty = peers.filter(r => r.question_id === question_id && faculties.has(r.faculty_id));
+      const institution = peers.filter(r => r.question_id === question_id);
+      return {question_id, question_text: target[0].question_text, target: ratingMean(target, weight), faculty: ratingMean(faculty, weight), institution: ratingMean(institution, weight),
+        rating_sum: sum(target, 'section_rating_sum'), rating_count: sum(target, 'section_valid_rating_count'), response_count: sum(target, 'section_valid_response_count'), section_count: target.length};
     });
+  }
+  /* One row per semester for a course (optionally one instructor): demand, classes, seats, rating, leave-one-out peers
+     and the individual sections, so a semester with many sections is never reduced to an unexplained average. */
+  function courseTrend(sections, ratings, filters, options = {}) {
+    const weight = options.weight || 'response';
+    const semesters = [...new Map(sections.map(r => [r.semester_id, r])).values()].sort((a, b) => a.semester_order - b.semester_order);
+    const course = sections.find(r => r.course_id === filters.course_id);
+    if (!course) return [];
+    let previous = null;
+    return semesters.map(semester => {
+      const rows = sections.filter(r => r.semester_id === semester.semester_id && r.course_id === filters.course_id && (!filters.instructor_id || filters.instructor_id === 'all' || r.instructor_id === filters.instructor_id))
+        .sort((a, b) => String(a.section_id).localeCompare(String(b.section_id)));
+      const facultyRows = sections.filter(r => r.semester_id === semester.semester_id && r.faculty_id === course.faculty_id);
+      const overall = ratings.filter(r => r.semester_id === semester.semester_id && r.question_id === 'OVERALL' && r.course_id !== filters.course_id);
+      const enrollments = sum(rows, 'valid_enrollment_count');
+      const facultyCourses = new Set(facultyRows.map(r => r.course_id)).size;
+      const pooledRating = courseRating(rows, 'response'), sectionRating = courseRating(rows, 'section');
+      const row = {semester_id: semester.semester_id, semester_label: semester.semester_label, semester_order: semester.semester_order,
+        academic_year: semester.academic_year, is_recent_rating_period: rows.length ? rows.some(r => r.is_recent_rating_period === true || r.is_recent_rating_period === 'True') : semester.is_recent_rating_period === true,
+        enrollments, classes: rows.length, capacity: sum(rows, 'room_capacity'), utilization: ratio(enrollments, sum(rows, 'room_capacity'), 100),
+        responses: sum(rows, 'valid_response_count'), eligible: sum(rows, 'survey_eligible_count'),
+        response_rate: ratio(sum(rows, 'valid_response_count'), sum(rows, 'survey_eligible_count'), 100),
+        rating: weight === 'section' ? sectionRating : pooledRating, rating_pooled: pooledRating, rating_per_section: sectionRating,
+        faculty_peer_rating: ratingMean(overall.filter(r => r.faculty_id === course.faculty_id), weight), institution_peer_rating: ratingMean(overall, weight),
+        faculty_avg_enrollment_per_course: ratio(sum(facultyRows, 'valid_enrollment_count'), facultyCourses),
+        pct_change_vs_previous: previous && previous.enrollments > 0 && rows.length ? (enrollments - previous.enrollments) / previous.enrollments * 100 : null,
+        sections: rows.map(r => ({section_id: r.section_id, instructor_id: r.instructor_id, instructor_name: r.instructor_name, enrollments: number(r.valid_enrollment_count),
+          capacity: number(r.room_capacity), utilization: number(r.capacity_utilization_pct), responses: number(r.valid_response_count), eligible: number(r.survey_eligible_count),
+          response_rate: number(r.response_rate_pct), rating: ratio(number(r.rating_sum), number(r.valid_rating_count))}))};
+      if (rows.length) previous = row;
+      return row;
+    });
+  }
+  /* Course load per instructor in one faculty and period: classes, students and distinct courses. */
+  function instructorLoad(sections, facultyId, semesterIds, courseId) {
+    const periods = new Set(semesterIds);
+    const rows = sections.filter(r => r.faculty_id === facultyId && periods.has(r.semester_id));
+    const ids = [...new Set(rows.map(r => r.instructor_id))];
+    return ids.map(id => {
+      const own = rows.filter(r => r.instructor_id === id);
+      return {instructor_id: id, instructor_name: own[0].instructor_name, classes: own.length, enrollments: sum(own, 'valid_enrollment_count'),
+        courses: new Set(own.map(r => r.course_id)).size, teaches_course: own.some(r => r.course_id === courseId), course_classes: own.filter(r => r.course_id === courseId).length};
+    }).sort((a, b) => b.classes - a.classes || b.enrollments - a.enrollments || String(a.instructor_name).localeCompare(String(b.instructor_name)));
+  }
+  /* Grade shares for the course against faculty peers (other courses), completed enrolments only. */
+  function gradeComparison(allGrades, courseSectionIds, facultyId, semesterIds, courseId) {
+    const ids = new Set(courseSectionIds), periods = new Set(semesterIds);
+    const target = allGrades.filter(r => ids.has(r.section_id));
+    const peers = allGrades.filter(r => r.faculty_id === facultyId && periods.has(r.semester_id) && r.course_id !== courseId);
+    const total = rows => sum(rows, 'student_count');
+    return ['A', 'B', 'C', 'D', 'F'].map(grade => {
+      const t = target.filter(r => r.grade_category === grade), p = peers.filter(r => r.grade_category === grade);
+      return {grade, course_count: total(t), course_share: ratio(total(t), total(target), 100), peer_share: ratio(total(p), total(peers), 100)};
+    });
+  }
+  /* Transparent rule of thumb for the department-head question "open more sections or not". Thresholds are returned with the result. */
+  const SIGNAL_RULES = {fullUtilization: 90, lowUtilization: 60, declinePct: -15, ratingGap: -0.3, minResponseRate: 50};
+  function expansionSignal(trend, comparisonRows, peerRating = null, weight = 'response') {
+    const taught = trend.filter(r => r.classes > 0);
+    const latest = taught[taught.length - 1];
+    if (!latest) return null;
+    const yearOf = row => row.academic_year;
+    const years = [...new Set(taught.map(yearOf))];
+    const yearSum = year => taught.filter(r => yearOf(r) === year).reduce((s, r) => s + r.enrollments, 0);
+    const lastYear = years[years.length - 1], priorYear = years[years.length - 2];
+    const yoy = priorYear && yearSum(priorYear) > 0 ? (yearSum(lastYear) - yearSum(priorYear)) / yearSum(priorYear) * 100 : null;
+    const enrolled = sum(comparisonRows, 'valid_enrollment_count'), seats = sum(comparisonRows, 'room_capacity');
+    const utilization = ratio(enrolled, seats, 100);
+    const fullSections = comparisonRows.filter(r => Number(r.capacity_utilization_pct) >= SIGNAL_RULES.fullUtilization).length;
+    const rating = courseRating(comparisonRows, weight);
+    const responseRate = ratio(sum(comparisonRows, 'valid_response_count'), sum(comparisonRows, 'survey_eligible_count'), 100);
+    const flags = [];
+    let code = 'hold';
+    if (utilization !== null && utilization >= SIGNAL_RULES.fullUtilization && (yoy === null || yoy >= 0)) code = 'expand';
+    else if ((yoy !== null && yoy <= SIGNAL_RULES.declinePct) || (utilization !== null && utilization < SIGNAL_RULES.lowUtilization)) code = 'shrink';
+    if (responseRate !== null && responseRate < SIGNAL_RULES.minResponseRate) flags.push('low_response');
+    if (rating !== null && peerRating !== null && rating - peerRating <= SIGNAL_RULES.ratingGap) flags.push('below_peers');
+    return {code, yoy_pct: yoy, last_year: lastYear, prior_year: priorYear || null, utilization, full_sections: fullSections, sections: comparisonRows.length, rating, peer_rating: peerRating, response_rate: responseRate, flags, rules: SIGNAL_RULES};
   }
   function gradeDistribution(allGrades, selectedSections) {
     const ids = new Set(selectedSections.map(r => r.section_id));
@@ -43,7 +138,7 @@
     if (operator === '>') return Number(value) > Number(threshold);
     return null;
   }
-  const api = {number, sum, ratio, filterSections, summarize, surveyComparison, gradeDistribution, compareThreshold};
+  const api = {number, sum, ratio, filterSections, summarize, courseRating, surveyComparison, courseTrend, instructorLoad, gradeComparison, expansionSignal, SIGNAL_RULES, gradeDistribution, compareThreshold};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.HUSTAnalytics = api;
 })(typeof window === 'undefined' ? globalThis : window);

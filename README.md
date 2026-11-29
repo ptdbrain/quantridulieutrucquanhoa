@@ -4,12 +4,14 @@
 > **Original pipeline data:** **SYNTHETIC DEMO DATA** (100% simulated via reproducible seed `42`; not real university records)
 
 **HUST delivery for all three members:** [Open the complete handoff](outputs/hust_delivery/README.md),
-[local dashboard](hust-dashboard/dist/index.html), [PowerPoint](outputs/hust_delivery/slides/hust_teaching_insights.pptx),
+[dashboard](outputs/hust_delivery/dashboard/index.html) (opens on the **Course Metrics** page, Big Book of Dashboards Chapter 2; HUST public-data pages are an appendix), [PowerPoint](outputs/hust_delivery/slides/hust_teaching_insights.pptx),
 and [PDF slides](outputs/hust_delivery/slides/hust_teaching_insights.pdf).
 The new public-data workflow adds 22 verified HUST indicators, interactive BI,
 12 slides with notes for three speakers, an analyst briefing and Q&A.
 See [design and usage](docs/hust_delivery/member2_design_and_usage.md) and
 [business analysis](docs/hust_delivery/member3_analyst_briefing.md).
+
+After editing `hust-dashboard/site/`, run `node hust-dashboard/scripts/sync-site.mjs` to refresh both dashboard copies.
 
 Rebuild from the project directory:
 

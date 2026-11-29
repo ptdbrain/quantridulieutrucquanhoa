@@ -2,12 +2,15 @@
     'use strict';
     const D = window.HUST_DATA, A = window.HUSTAnalytics;
     const main = document.getElementById('main');
+    /* Course Metrics answers the assignment (Chapter 2); the HUST public-data pages are kept as an appendix. */
     const routes = [
+        ['course', '▦', 'Course Metrics'],
         ['overview', '◫', 'Tổng quan HUST'], ['standards', '◎', 'Chất lượng & chuẩn'],
         ['graduates', '▤', 'Khảo sát tốt nghiệp'], ['reference', '◈', 'Tham chiếu Việt Nam'],
-        ['demo', '⌁', 'Mô phỏng phương pháp'], ['sources', '⊞', 'Nguồn & độ phủ']
+        ['sources', '⊞', 'Nguồn & độ phủ']
     ];
-    const state = {view: 'overview', standardGroup: 'all', graduateGroup: 'job_alignment', reference: 'haui', referenceUnit: 'CNTT', referenceDomain: 'all', sourceSearch: '', demo: {academic_year: 'all', semester_id: '2024-2025-S2', faculty_id: 'FAC02', course_id: 'CRS013', instructor_id: 'all'}};
+    const COURSE_DEFAULT = {faculty_id: 'FAC02', course_id: 'CRS013', instructor_id: 'all', period: 'recent', weight: 'response'};
+    const state = {view: 'course', standardGroup: 'all', graduateGroup: 'job_alignment', reference: 'haui', referenceUnit: 'CNTT', referenceDomain: 'all', sourceSearch: '', course: {...COURSE_DEFAULT}};
     let currentExport = [], currentExportName = 'hust_public_metrics';
     const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const fmt = (value, digits = 0) => value === null || value === undefined || Number.isNaN(Number(value)) ? '—' : Number(value).toLocaleString('vi-VN', {maximumFractionDigits: digits, minimumFractionDigits: digits});
@@ -121,33 +124,259 @@
         return hero('THAM CHIẾU / HAI NGUỒN VIỆT NAM ĐỘC LẬP', 'Đối chiếu phương pháp,<br>giữ riêng từng trường.', 'HaUI hỗ trợ so sánh chỉ số theo đơn vị; UIT hỗ trợ đăng ký, số lớp và tỷ lệ phản hồi. Các bảng ở đây không được gán cho HUST hoặc nối thành dữ liệu một trường.', 'Dữ liệu thực HaUI / UIT', state.reference === 'haui' ? '2021–2023' : 'HKI 2017–2018') +
         `<div class="segmented" aria-label="Chọn nguồn tham chiếu"><button data-reference="haui" class="${state.reference === 'haui' ? 'active' : ''}" aria-pressed="${state.reference === 'haui'}">HaUI · chỉ số hài lòng</button><button data-reference="uit" class="${state.reference === 'uit' ? 'active' : ''}" aria-pressed="${state.reference === 'uit'}">UIT · phản hồi & đăng ký</button></div>` + (state.reference === 'haui' ? hauiReference() : uitReference());
     }
-    function demoSelect(key, label, options, allLabel) {
-        return `<div class="filter"><label for="demo-${key}">${label}</label><select data-demo-filter="${key}" id="demo-${key}"><option value="all">${allLabel}</option>${options.map(([id, text]) => `<option value="${esc(id)}"${String(state.demo[key]) === String(id) ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select></div>`;
+    /* ---------- Course Metrics (Big Book of Dashboards, Chapter 2) ---------- */
+    /* Emphasis palette from Chapter 2 (p. 44): blue = the course / recent periods, dark gray = department, mid gray = college.
+       Status colours (amber, red, green) only mark operational flags and always come with a symbol or a word. */
+    const C = {blue: '#0070c0', blueOld: '#9dc3e6', track: '#e6eff8', dept: '#595959', college: '#a6a6a6', grid: '#eceef0', axis: '#7d8590', text: '#2f3640', muted: '#69717e', alert: '#b3261e', warn: '#b86e00', good: '#2e7d5b', other: '#c9ced6'};
+    /* Grades are ordered good -> bad: a diverging scale (blue arm A-B, neutral C, orange arm D-F), each arm validated as a one-hue ramp. */
+    const GRADE = {A: ['#1f5f99', '#fff', '8,5–10'], B: ['#8db8e2', '#14202c', '7,0–8,4'], C: ['#c9c9c9', '#14202c', '5,5–6,9'], D: ['#f0a372', '#14202c', '4,0–5,4'], F: ['#b4441c', '#fff', '< 4 · trượt']};
+    const WEIGHT_TEXT = {response: 'theo phiếu', section: 'mỗi lớp như nhau'};
+    const shortSem = label => String(label).replace(/^20(\d\d)-20(\d\d) (HK\d)$/, '$3 · $1–$2');
+    const signed = (v, d = 2) => v === null || v === undefined || Number.isNaN(Number(v)) ? '—' : (v > 0 ? '+' : v < 0 ? '−' : '±') + fmt(Math.abs(v), d);
+    const legend = items => `<div class="legend">${items.map(([kind, color, text]) => `<span><i class="lg-${kind}" style="--c:${color}"></i>${text}</span>`).join('')}</div>`;
+    const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+    /* Charts are drawn at the card's real pixel width, so SVG text renders at its nominal size instead of being scaled by the viewBox. */
+    const chartWidth = () => {
+        try {const cs = getComputedStyle(main), w = main.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 46; return w > 0 ? Math.round(Math.max(560, Math.min(1200, w))) : 900;} catch (e) {return 900;}
+    };
+    /* Word wrap for SVG labels (SVG has no automatic wrapping). */
+    const wrapWords = (text, maxChars, maxLines = 3) => {
+        const lines = [];
+        let line = '';
+        for (const word of String(text).split(/\s+/)) {
+            if (line && (line + ' ' + word).length > maxChars) {lines.push(line); line = word;} else line = line ? line + ' ' + word : word;
+        }
+        if (line) lines.push(line);
+        if (lines.length > maxLines) {lines.length = maxLines; lines[maxLines - 1] = lines[maxLines - 1].replace(/\s*\S*$/, '') + '…';}
+        return lines;
+    };
+    const axisFloor = values => Math.max(1, Math.floor(Math.min(...values.filter(v => v !== null && v !== undefined)) * 2 - 0.5) / 2);
+    /* Column with a 4px rounded data end and a square baseline. */
+    const roundTop = (x, y, w, h, r = 4) => {r = Math.max(0, Math.min(r, h, w / 2)); return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;};
+    /* Stat-tile sparkline: the whole series in gray, the semesters in the comparison window in blue. */
+    function sparkline(values, highlight, digits = 0) {
+        const pts = values.map((v, i) => [i, v]).filter(p => p[1] !== null && p[1] !== undefined);
+        if (pts.length < 2) return '';
+        const w = 128, h = 36, pad = 5, lo = Math.min(...pts.map(p => p[1])), hi = Math.max(...pts.map(p => p[1])), span = hi - lo || 1;
+        const x = i => pad + i / (values.length - 1) * (w - pad * 2), y = v => h - pad - (v - lo) / span * (h - pad * 2);
+        return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="Xu hướng 6 học kỳ: ${pts.map(p => fmt(p[1], digits)).join(', ')}"><polyline points="${pts.map(p => x(p[0]) + ',' + y(p[1])).join(' ')}" fill="none" stroke="${C.college}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>${pts.map(p => highlight.includes(p[0]) ? `<circle cx="${x(p[0])}" cy="${y(p[1])}" r="4" fill="${C.blue}" stroke="#fff" stroke-width="2"/>` : '').join('')}</svg>`;
     }
-    function demo() {
-        const s = D.demo.sections, f = state.demo;
-        if (f.course_id !== 'all' && !s.some(r => r.course_id === f.course_id && (f.faculty_id === 'all' || r.faculty_id === f.faculty_id))) f.course_id = 'all';
-        if (f.semester_id !== 'all' && !s.some(r => r.semester_id === f.semester_id && (f.academic_year === 'all' || r.academic_year === f.academic_year))) f.semester_id = 'all';
-        const unique = (rows, id, label) => [...new Map(rows.map(r => [r[id], r[label]])).entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1])));
-        const facultyScope = s.filter(r => f.faculty_id === 'all' || r.faculty_id === f.faculty_id);
-        const courses = unique(facultyScope, 'course_id', 'course_code');
-        const instructorScope = facultyScope.filter(r => f.course_id === 'all' || r.course_id === f.course_id);
-        if (f.instructor_id !== 'all' && !instructorScope.some(r => r.instructor_id === f.instructor_id)) f.instructor_id = 'all';
-        const selected = A.filterSections(s, f), summary = A.summarize(selected);
-        const trendSource = A.filterSections(s, f, true);
-        const semesters = unique(trendSource, 'semester_id', 'semester_label');
-        const trend = semesters.map(([id, label]) => ({label: label.replace('202', '2').replace('202', '2'), value: A.sum(trendSource.filter(r => r.semester_id === id), 'valid_enrollment_count')}));
-        const survey = A.surveyComparison(D.demo.survey, selected);
-        const grades = A.gradeDistribution(D.demo.grades, selected);
-        const enrollmentByCourse = unique(selected, 'course_id', 'course_code').map(([id, label]) => ({label, value: A.sum(selected.filter(r => r.course_id === id), 'valid_enrollment_count')})).sort((a, b) => b.value - a.value).slice(0, 10);
-        const classesByCourse = unique(selected, 'course_id', 'course_code').map(([id, label]) => ({label, value: selected.filter(r => r.course_id === id).length})).sort((a, b) => b.value - a.value).slice(0, 10);
-        const capacity = [...selected].sort((a, b) => b.capacity_utilization_pct - a.capacity_utilization_pct).slice(0, 10);
-        currentExport = selected.map(r => ({data_classification: 'SYNTHETIC_DEMO_NOT_HUST', ...r})); currentExportName = 'synthetic_demo_sections';
-        return hero('MÔ PHỎNG / KIỂM CHỨNG PHƯƠNG PHÁP', 'Toàn bộ cấu trúc<br>Course Metrics Dashboard.', 'Góc nhìn trình diễn đầy đủ biểu đồ và phép tính theo đề bài. Dữ liệu do chương trình sinh với seed 42, thuộc một trường mô phỏng; tên, lớp và kết quả không phải dữ liệu HUST.', 'SYNTHETIC DEMO', '2022–2025 · 6 học kỳ') +
-        '<div class="synthetic-banner"><strong>DỮ LIỆU MÔ PHỎNG · KHÔNG PHẢI HUST.</strong> Các phát hiện dưới đây chỉ minh họa cách dashboard hoạt động.</div>' +
-        `<div class="filters">${demoSelect('academic_year', 'NĂM HỌC', unique(s, 'academic_year', 'academic_year'), 'Tất cả năm')}${demoSelect('semester_id', 'HỌC KỲ', unique(s.filter(r => f.academic_year === 'all' || r.academic_year === f.academic_year), 'semester_id', 'semester_label'), 'Tất cả kỳ')}${demoSelect('faculty_id', 'KHOA', unique(s, 'faculty_id', 'faculty_name'), 'Tất cả khoa')}${demoSelect('course_id', 'MÔN HỌC', courses, 'Tất cả môn')}${demoSelect('instructor_id', 'GIẢNG VIÊN', unique(instructorScope, 'instructor_id', 'instructor_name'), 'Tất cả giảng viên')}<button class="button button-light" id="reset-demo">Đặt lại</button></div>` +
-        `<div class="kpi-grid">${kpi('Lượt đăng ký hợp lệ', fmt(summary.enrollments), 'lượt', 'Các lớp khớp bộ lọc')}${kpi('Lớp học phần', fmt(summary.classes), 'lớp', 'Đếm mã lớp duy nhất')}${kpi('Điểm đánh giá trung bình', fmt(summary.rating, 2), '/5', 'Tổng điểm / số điểm hợp lệ')}${kpi('Tỷ lệ phản hồi', fmt(summary.responseRate, 2), '%', fmt(summary.responses) + ' / ' + fmt(summary.eligible))}</div>` +
-        (selected.length ? `<div class="grid equal">${card('Enrollment theo môn', 'Top 10 môn trong phạm vi lọc · lượt đăng ký', barChart(enrollmentByCourse, {labelWidth: 110, title: 'Mô phỏng: enrollment theo môn'}))}${card('Số lớp học phần theo môn', 'Đếm các mã lớp đang hoạt động · không phải người học', barChart(classesByCourse, {labelWidth: 110, title: 'Mô phỏng: số lớp theo môn', color: '#8b96a6'}))}</div><div class="grid equal">${card('Đánh giá so với benchmark', 'Tính lại từ tổng điểm và số điểm; giữ benchmark trong cùng các học kỳ', '<div class="legend"><span><i></i>Nhóm đang chọn</span><span><i class="square"></i>Phạm vi khoa</span><span><i class="tick"></i>Toàn trường mô phỏng</span></div>' + dotPlot(survey.map(r => ({label: r.question_id === 'OVERALL' ? 'Tổng thể' : r.question_id + ' · ' + r.question_text, actual: r.target, benchmark: r.faculty, second: r.institution})), {min: 1, max: 5, labelWidth: 300, title: 'Mô phỏng: điểm và benchmark'}) + '<p class="muted" style="font-size:10px">Benchmark khoa gồm các khoa có lớp trong nhóm đang chọn, toàn bộ môn và giảng viên của các khoa đó. Benchmark có bao gồm nhóm mục tiêu.</p>')}${card('Xu hướng lượt đăng ký', 'Giữ năm, khoa, môn, giảng viên; bỏ lọc học kỳ để thấy chuỗi', lineChart(trend, 'Mô phỏng: xu hướng enrollment'))}</div><div class="grid equal">${card('Phân phối điểm học tập', 'Điểm chữ A–F · chỉ các đăng ký đã hoàn thành', barChart(grades, {labelWidth: 60, title: 'Mô phỏng: phân phối điểm học tập'}) + `<p class="muted" style="font-size:10px">Hoàn thành môn: ${fmt(summary.completion, 2)}%. Hoàn thành gồm cả điểm F; không đồng nghĩa đậu.</p>`)}${card('Lấp đầy phòng học', '10 lớp có tỷ lệ cao nhất trong phạm vi · không cắt giá trị trên 100%', barChart(capacity.map(r => ({label: r.section_id + ' · ' + r.course_code, value: Number(r.capacity_utilization_pct), digits: 1, color: r.capacity_utilization_pct > 100 ? '#a71930' : '#8c98a8'})), {unit: '%', labelWidth: 180, title: 'Mô phỏng: lấp đầy phòng học'}) + `<p class="muted" style="font-size:10px">Tổng lấp đầy: ${fmt(summary.capacity, 2)}% = tổng đăng ký / tổng sức chứa.</p>`)}</div>` : '<div class="card empty">Không có lớp khớp bộ lọc. Chọn lại môn, giảng viên hoặc học kỳ.</div>');
+    function statTile(label, value, unit, note, spark = '') {
+        return `<article class="kpi"><div class="kpi-label">${esc(label)}</div><div class="kpi-row"><div class="kpi-value">${esc(value)}<small>${esc(unit)}</small></div>${spark}</div><div class="kpi-note">${note}</div></article>`;
+    }
+    /* Fig. 2.2 + 2.3 in one chart: one column per semester, split into one segment per section, so the number of classes
+       and the students in each are both visible whatever the section count; % change and the department reference. */
+    function enrollmentChart(trend) {
+        const width = chartWidth(), height = 312, left = 48, right = 132, top = 50, bottom = 236, n = trend.length;
+        const band = (width - left - right) / n, colW = Math.min(30, band * .5);
+        const max = Math.max(1, ...trend.map(r => Math.max(r.enrollments, r.faculty_avg_enrollment_per_course || 0))) * 1.12;
+        const scale = v => v / max * (bottom - top), cx = i => left + band * i + band / 2;
+        const step = max > 200 ? 50 : max > 100 ? 25 : max > 40 ? 10 : 5;
+        const ticks = []; for (let v = 0; v <= max; v += step) ticks.push(v);
+        const grid = ticks.map(v => `<line x1="${left}" x2="${width - right}" y1="${bottom - scale(v)}" y2="${bottom - scale(v)}" stroke="${C.grid}"/><text x="${left - 8}" y="${bottom - scale(v) + 4}" text-anchor="end" fill="${C.axis}" font-size="11">${fmt(v)}</text>`).join('');
+        const cols = trend.map((r, i) => {
+            const color = r.is_recent_rating_period ? C.blue : C.blueOld, x = cx(i) - colW / 2;
+            let cursor = bottom;
+            const segs = r.sections.map((sec, k) => {
+                const h = scale(sec.enrollments), last = k === r.sections.length - 1, y = cursor - h, gap = k ? 2 : 0;
+                cursor = y;
+                const shape = last ? `<path d="${roundTop(x, y, colW, Math.max(0, h - gap))}" fill="${color}"/>` : `<rect x="${x}" y="${y}" width="${colW}" height="${Math.max(0, h - gap)}" fill="${color}"/>`;
+                return `<g><title>${esc(r.semester_label)} · ${esc(sec.section_id)} · ${esc(sec.instructor_name)}: ${fmt(sec.enrollments)} SV / ${fmt(sec.capacity)} chỗ</title>${shape}</g>`;
+            }).join('');
+            const xl = `<text x="${cx(i)}" y="${bottom + 19}" text-anchor="middle" fill="${C.text}" font-size="12">${esc(shortSem(r.semester_label))}</text><text x="${cx(i)}" y="${bottom + 36}" text-anchor="middle" fill="${C.muted}" font-size="11">${r.classes ? r.classes + ' lớp' : 'không mở lớp'}</text>`;
+            return segs + xl;
+        }).join('');
+        const dept = trend.map((r, i) => [cx(i), bottom - scale(r.faculty_avg_enrollment_per_course || 0)]);
+        const deptLine = `<polyline points="${dept.map(p => p.join(',')).join(' ')}" fill="none" stroke="${C.dept}" stroke-width="1.5" stroke-linejoin="round"/>${dept.map(([px, py]) => `<circle cx="${px}" cy="${py}" r="3" fill="${C.dept}" stroke="#fff" stroke-width="1.5"/>`).join('')}<text x="${dept[n - 1][0] + colW / 2 + 8}" y="${dept[n - 1][1] + 4}" fill="${C.text}" font-size="11.5">TB 1 môn của khoa</text>`;
+        const labels = trend.map((r, i) => {
+            if (!r.classes) return '';
+            const pct = r.pct_change_vs_previous, yTop = bottom - scale(r.enrollments);
+            const pctColor = pct === null ? C.muted : pct <= A.SIGNAL_RULES.declinePct ? C.alert : pct < 0 ? C.text : C.good;
+            return `<text class="halo" x="${cx(i)}" y="${yTop - 22}" text-anchor="middle" fill="${C.text}" font-size="13" font-weight="650">${fmt(r.enrollments)}</text>${pct === null ? '' : `<text class="halo" x="${cx(i)}" y="${yTop - 7}" text-anchor="middle" fill="${pctColor}" font-size="11.5" font-weight="600">${(pct >= 0 ? '▲ ' : '▼ ') + fmt(Math.abs(pct), 0)}%</text>`}`;
+        }).join('');
+        return legend([['bar', C.blue, '2 kỳ khảo sát gần nhất'], ['bar', C.blueOld, 'Các kỳ trước'], ['line', C.dept, 'Lượt đăng ký TB của một môn trong khoa']]) +
+            `<p class="chart-hint">Mỗi đoạn trong cột là một lớp học phần; rê chuột lên đoạn để xem lớp, giảng viên và sĩ số. ▲▼ là % so với kỳ trước, màu đỏ khi giảm từ 15%.</p>` +
+            `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Lượt đăng ký theo học kỳ, chia theo lớp học phần" xmlns="http://www.w3.org/2000/svg"><title>Lượt đăng ký theo học kỳ, chia theo lớp học phần</title>${grid}${cols}${deptLine}${labels}<line x1="${left}" x2="${width - right}" y1="${bottom}" y2="${bottom}" stroke="#9aa2ad"/></svg>`;
+    }
+    /* Fig. 2.4 rebuilt: every section is a dot (area grows with responses) around the course average, with department and
+       college lines. Variable section counts per semester simply mean more or fewer dots; nothing is hidden in an average. */
+    function ratingChart(trend, weight) {
+        if (!trend.some(r => r.rating !== null)) return '<div class="empty">Chưa có điểm đánh giá.</div>';
+        const width = chartWidth(), height = 318, left = 44, right = 150, top = 30, bottom = 230, n = trend.length;
+        const all = trend.flatMap(r => [r.rating, r.faculty_peer_rating, r.institution_peer_rating, ...r.sections.map(s => s.rating)]);
+        const min = axisFloor(all), max = 5;
+        const band = (width - left - right) / n, cx = i => left + band * i + band / 2, y = v => bottom - (v - min) / (max - min) * (bottom - top);
+        const ticks = []; for (let v = min; v <= max + 1e-9; v += .5) ticks.push(v);
+        const grid = ticks.map(v => `<line x1="${left}" x2="${width - right}" y1="${y(v)}" y2="${y(v)}" stroke="${C.grid}"/><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end" fill="${C.axis}" font-size="11">${fmt(v, 1)}</text>`).join('');
+        const path = key => {let d = '', pen = false; trend.forEach((r, i) => {if (r[key] === null || r[key] === undefined) {pen = false; return;} d += (pen ? 'L' : 'M') + cx(i) + ',' + y(r[key]) + ' '; pen = true;}); return d;};
+        const maxResp = Math.max(1, ...trend.flatMap(r => r.sections.map(s => s.responses || 0)));
+        const dots = trend.map((r, i) => {
+            const k = r.sections.length, spacing = Math.min(18, band * .6 / Math.max(1, k - 1));
+            return r.sections.map((s, j) => s.rating === null ? '' : `<circle cx="${cx(i) + (j - (k - 1) / 2) * spacing}" cy="${y(s.rating)}" r="${clamp(3 + 8 * Math.sqrt((s.responses || 0) / maxResp), 4, 11)}" fill="${C.blueOld}" fill-opacity=".85" stroke="#fff" stroke-width="2"><title>${esc(r.semester_label)} · ${esc(s.section_id)} · ${esc(s.instructor_name)}: ${fmt(s.rating, 2)} điểm · ${fmt(s.responses)} phiếu / ${fmt(s.eligible)} SV (${fmt(s.response_rate, 0)}%)</title></circle>`).join('');
+        }).join('');
+        const avg = trend.map((r, i) => r.rating === null ? '' : `<g><title>${esc(r.semester_label)}: môn ${fmt(r.rating, 2)} (${WEIGHT_TEXT[weight]}) · khoa ${fmt(r.faculty_peer_rating, 2)} · toàn trường ${fmt(r.institution_peer_rating, 2)} · ${r.classes} lớp · phản hồi ${fmt(r.response_rate, 1)}%</title><circle cx="${cx(i)}" cy="${y(r.rating)}" r="6.5" fill="${r.response_rate !== null && r.response_rate < A.SIGNAL_RULES.minResponseRate ? '#fff' : C.blue}" stroke="${C.blue}" stroke-width="2.5"/><text class="halo" x="${cx(i)}" y="${Math.min(y(r.rating), ...r.sections.filter(s => s.rating !== null).map(s => y(s.rating) - clamp(3 + 8 * Math.sqrt((s.responses || 0) / maxResp), 4, 11))) - 9}" text-anchor="middle" fill="${C.text}" font-size="12.5" font-weight="700">${fmt(r.rating, 1)}</text></g>`).join('');
+        const xl = trend.map((r, i) => `<text x="${cx(i)}" y="${bottom + 19}" text-anchor="middle" fill="${C.text}" font-size="12">${esc(shortSem(r.semester_label))}</text><text x="${cx(i)}" y="${bottom + 36}" text-anchor="middle" fill="${r.response_rate !== null && r.response_rate < A.SIGNAL_RULES.minResponseRate ? C.warn : C.muted}" font-size="11">${r.classes ? 'phản hồi ' + fmt(r.response_rate, 0) + '%' : ''}</text><text x="${cx(i)}" y="${bottom + 52}" text-anchor="middle" fill="${C.muted}" font-size="11">${r.classes ? r.classes + ' lớp' : 'không mở lớp'}</text>`).join('');
+        const lastPoint = key => {for (let i = n - 1; i >= 0; i--) if (trend[i][key] !== null && trend[i][key] !== undefined) return y(trend[i][key]); return null;};
+        const tags = [['rating', 'Môn đang xem'], ['faculty_peer_rating', 'Khoa (môn khác)'], ['institution_peer_rating', 'Toàn trường']].map(([k, t]) => ({t, y: lastPoint(k), k})).filter(t => t.y !== null).sort((a, b) => a.y - b.y);
+        tags.forEach((t, i) => {t.ly = i && t.y - tags[i - 1].ly < 15 ? tags[i - 1].ly + 15 : t.y;});
+        const endX = cx(n - 1) + 24;
+        const tagSvg = tags.map(t => `<line x1="${endX}" x2="${endX + 10}" y1="${t.y}" y2="${t.ly}" stroke="${C.college}"/><text x="${endX + 14}" y="${t.ly + 4}" fill="${C.text}" font-size="11.5" font-weight="${t.k === 'rating' ? 700 : 400}">${t.t}</text>`).join('');
+        const spread = trend.filter(r => r.sections.filter(s => s.rating !== null).length > 1).map(r => {const v = r.sections.map(s => s.rating).filter(x => x !== null); return {r, gap: Math.max(...v) - Math.min(...v)};}).filter(o => o.gap >= .5);
+        return legend([['dot', C.blueOld, 'Từng lớp · chấm càng to càng nhiều phiếu'], ['dot', C.blue, 'Trung bình môn (' + WEIGHT_TEXT[weight] + ')'], ['hollow', C.blue, 'Phản hồi < 50%: đọc thận trọng'], ['line', C.dept, 'Khoa: các môn khác'], ['line', C.college, 'Toàn trường: các môn khác']]) +
+            `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Điểm đánh giá từng lớp và trung bình môn theo học kỳ, so với khoa và toàn trường" xmlns="http://www.w3.org/2000/svg"><title>Điểm đánh giá theo học kỳ</title>${grid}<path d="${path('institution_peer_rating')}" fill="none" stroke="${C.college}" stroke-width="3" stroke-linejoin="round"/><path d="${path('faculty_peer_rating')}" fill="none" stroke="${C.dept}" stroke-width="2" stroke-linejoin="round"/>${dots}<path d="${path('rating')}" fill="none" stroke="${C.blue}" stroke-width="2" stroke-linejoin="round"/>${avg}${xl}${tagSvg}</svg>` +
+            `<p class="chart-hint">Thang 1–5; trục bắt đầu từ ${fmt(min, 1)} vì điểm được đọc theo vị trí. ${spread.length ? '<b>Các lớp chênh nhau nhiều:</b> ' + spread.map(o => esc(shortSem(o.r.semester_label)) + ' (' + fmt(o.gap, 1) + ' điểm)').join(', ') + '. Rê chuột lên từng chấm để xem lớp và giảng viên.' : 'Các lớp trong cùng kỳ không chênh nhau quá 0,5 điểm.'}</p>`;
+    }
+    /* Fig. 2.5: one row per question; dot = course, dark dot = department (other courses), bar = college (other courses). */
+    function questionDotPlot(rows) {
+        if (!rows.length) return '<div class="empty">Chưa có điểm đánh giá trong kỳ đã chọn.</div>';
+        const width = chartWidth(), labelW = Math.round(Math.min(380, Math.max(240, width * .36))), plotL = labelW + 16;
+        const colN = width - 28, colGap = colN - 74, colVal = colGap - 70, plotR = colVal - 44, top = 34;
+        const charsPerLine = Math.floor(labelW / 6.6);
+        const items = rows.map(r => {const isAll = r.question_id === 'OVERALL'; const lines = wrapWords(isAll ? 'Tổng thể (cả 5 câu)' : r.question_id + ' · ' + r.question_text, charsPerLine); return {r, isAll, lines, h: Math.max(44, lines.length * 16 + 16)};});
+        let cursor = top;
+        items.forEach(it => {it.y = cursor + it.h / 2; cursor += it.h;});
+        const height = cursor + 30, min = axisFloor(rows.flatMap(r => [r.target, r.faculty, r.institution])), max = 5;
+        const x = v => plotL + (v - min) / (max - min) * (plotR - plotL);
+        const ticks = []; for (let v = min; v <= max + 1e-9; v += .5) ticks.push(v);
+        const head = `<text x="${colVal}" y="16" text-anchor="middle" fill="${C.text}" font-size="11.5" font-weight="600">Điểm môn</text><text x="${colGap}" y="16" text-anchor="middle" fill="${C.text}" font-size="11.5" font-weight="600">So với khoa</text><text x="${colN}" y="16" text-anchor="middle" fill="${C.text}" font-size="11.5" font-weight="600">Số phiếu</text>` +
+            ticks.map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="${top - 6}" y2="${height - 26}" stroke="${C.grid}"/><text x="${x(v)}" y="${height - 9}" text-anchor="middle" fill="${C.axis}" font-size="11">${fmt(v, 1)}</text>`).join('');
+        const body = items.map(({r, isAll, lines, h, y: yy}) => {
+            const gap = r.target - r.faculty, gapColor = gap <= A.SIGNAL_RULES.ratingGap ? C.alert : gap >= -A.SIGNAL_RULES.ratingGap ? C.good : C.text;
+            const label = `<text x="0" y="${yy - (lines.length - 1) * 8 + 4}" fill="${C.text}" font-size="12" font-weight="${isAll ? 700 : 400}">${lines.map((l, i) => `<tspan x="0" dy="${i ? 16 : 0}">${esc(l)}</tspan>`).join('')}</text>`;
+            return `${isAll ? `<line x1="0" x2="${width}" y1="${yy - h / 2}" y2="${yy - h / 2}" stroke="#d7dbe0"/>` : ''}<g><title>${esc(isAll ? 'Tổng thể' : r.question_id + ' · ' + r.question_text)}: môn ${fmt(r.target, 2)} · khoa (môn khác) ${fmt(r.faculty, 2)} · toàn trường ${fmt(r.institution, 2)} · ${fmt(r.response_count)} phiếu</title>${label}<line x1="${x(Math.min(r.target, r.faculty))}" x2="${x(Math.max(r.target, r.faculty))}" y1="${yy}" y2="${yy}" stroke="#d3d7dc" stroke-width="4" stroke-linecap="round"/><line x1="${x(r.institution)}" x2="${x(r.institution)}" y1="${yy - 9}" y2="${yy + 9}" stroke="${C.college}" stroke-width="4"/><circle cx="${x(r.faculty)}" cy="${yy}" r="6" fill="${C.dept}" stroke="#fff" stroke-width="2"/><circle cx="${x(r.target)}" cy="${yy}" r="7" fill="${C.blue}" stroke="#fff" stroke-width="2"/><text x="${colVal}" y="${yy + 4}" text-anchor="middle" fill="${C.text}" font-size="13" font-weight="700">${fmt(r.target, 1)}</text><text x="${colGap}" y="${yy + 4}" text-anchor="middle" fill="${gapColor}" font-size="12" font-weight="600">${signed(gap, 2)}</text><text x="${colN}" y="${yy + 4}" text-anchor="middle" fill="${C.muted}" font-size="12">${fmt(r.response_count)}</text></g>`;
+        }).join('');
+        return legend([['dot', C.blue, 'Môn đang xem'], ['dot', C.dept, 'Khoa: các môn khác'], ['tick', C.college, 'Toàn trường: các môn khác']]) +
+            `<p class="chart-hint">Cột "So với khoa" tô đỏ khi thấp hơn từ 0,3 điểm, xanh lá khi cao hơn từ 0,3 điểm.</p>` +
+            `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Điểm từng câu hỏi so với khoa và toàn trường" xmlns="http://www.w3.org/2000/svg"><title>Điểm từng câu hỏi so với khoa và toàn trường</title>${head}${body}</svg>`;
+    }
+    /* Fig. 2.1 as a meter list: each section is one ratio against its own limit (room capacity). Rows grow with the
+       number of sections, so a semester with 1 or 6 classes reads the same way. */
+    function capacityMeters(trendRows) {
+        const rows = trendRows.filter(r => r.classes);
+        if (!rows.length) return '<div class="empty">Không có lớp trong kỳ đã chọn.</div>';
+        const maxU = Math.max(...rows.flatMap(r => r.sections.map(s => s.utilization || 0)));
+        const scaleMax = Math.max(110, Math.ceil(maxU / 10) * 10), pos = v => clamp(v / scaleMax * 100, 0, 100);
+        const meter = (s, recent) => {
+            const u = s.utilization || 0, status = u > 100 ? ['over', C.alert, '▲ Vượt sức chứa'] : u >= A.SIGNAL_RULES.fullUtilization ? ['full', C.warn, '● Gần đầy'] : ['ok', recent ? C.blue : C.blueOld, ''];
+            return `<div class="meter-row" title="${esc(s.section_id)} · ${esc(s.instructor_name)}: ${fmt(s.enrollments)} / ${fmt(s.capacity)} chỗ (${fmt(u, 1)}%)"><div class="meter-name"><b>${esc(s.section_id)}</b><span>${esc(s.instructor_name)}</span></div><div class="meter-track" role="img" aria-label="Lấp đầy ${fmt(u, 0)}%"><span class="meter-fill" style="width:${pos(u)}%;background:${status[1]}"></span><i class="meter-mark" style="left:${pos(A.SIGNAL_RULES.fullUtilization)}%"></i><i class="meter-mark full" style="left:${pos(100)}%"></i></div><div class="meter-fig"><b>${fmt(u, 0)}%</b><span>${fmt(s.enrollments)} / ${fmt(s.capacity)} chỗ</span>${status[2] ? `<em style="color:${status[1]}">${status[2]}</em>` : ''}</div></div>`;
+        };
+        return legend([['bar', C.blue, 'Sĩ số / sức chứa (< 90%)'], ['bar', C.warn, '● Gần đầy 90–100%'], ['bar', C.alert, '▲ Vượt sức chứa > 100%'], ['tick', C.dept, 'Vạch 90% và 100%']]) +
+            `<div class="meter-scale"><span></span><div><span style="left:0">0%</span><span style="left:${pos(50)}%">50%</span><span style="left:${pos(A.SIGNAL_RULES.fullUtilization)}%">90%</span><span style="left:${pos(100)}%">100%</span></div><span></span></div>` +
+            rows.map(r => `<div class="meter-group"><h4>${esc(r.semester_label)}<span>${r.classes} lớp · ${fmt(r.enrollments)} / ${fmt(r.capacity)} chỗ · lấp đầy ${fmt(r.utilization, 0)}%</span></h4>${r.sections.map(s => meter(s, r.is_recent_rating_period)).join('')}</div>`).join('');
+    }
+    /* Course load (p. 40): one row per instructor, one block per class taught; blue blocks are classes of the selected course. */
+    function instructorBlocks(rows, selectedId) {
+        if (!rows.length) return '<div class="empty">Không có phân công trong kỳ đã chọn.</div>';
+        const max = Math.max(...rows.map(r => r.classes));
+        return legend([['bar', C.blue, 'Lớp của môn đang xem'], ['bar', C.other, 'Lớp của môn khác']]) +
+            `<div class="load-list">${rows.map(r => `<div class="load-row${r.instructor_id === selectedId ? ' selected' : ''}" title="${esc(r.instructor_name)}: ${r.classes} lớp (${r.course_classes} lớp môn này), ${fmt(r.enrollments)} lượt SV, ${r.courses} môn"><div class="load-name">${esc(r.instructor_name)}</div><div class="load-blocks" style="grid-template-columns:repeat(${max},minmax(0,1fr))">${Array.from({length: r.classes}, (_, i) => `<span style="background:${i < r.course_classes ? C.blue : C.other}"></span>`).join('')}</div><div class="load-fig"><b>${r.classes} lớp</b><span>${fmt(r.enrollments)} SV · ${r.courses} môn</span></div></div>`).join('')}</div>`;
+    }
+    /* Grade shares: 100% stacked bars (one per semester of the course, one for department peers) so whole distributions
+       compare on one axis. Shares, not counts: a 70-student course and a 1,000-student department are not comparable in counts. */
+    function gradeBars(series, peerRows) {
+        if (!series.some(sr => sr.total)) return '<div class="empty">Chưa có điểm học tập trong kỳ đã chọn.</div>';
+        const bar = (label, sub, shares, counts) => `<div class="grade-row"><div class="grade-label"><b>${esc(label)}</b><span>${esc(sub)}</span></div><div class="grade-bar">${['A', 'B', 'C', 'D', 'F'].map((g, i) => shares[i] > 0 ? `<span style="flex:${shares[i]} 1 0;background:${GRADE[g][0]};color:${GRADE[g][1]}" title="Điểm ${g}: ${fmt(shares[i], 1)}%${counts ? ' (' + counts[i] + ' SV)' : ''}">${shares[i] >= 8 ? g + ' ' + fmt(shares[i], 0) + '%' : ''}</span>` : '').join('')}</div></div>`;
+        return `<div class="legend">${['A', 'B', 'C', 'D', 'F'].map(g => `<span><i class="lg-bar" style="--c:${GRADE[g][0]}"></i>${g} (${GRADE[g][2]})</span>`).join('')}</div>` +
+            series.filter(sr => sr.total).map((sr, i, list) => bar(shortSem(sr.label), sr.total + ' SV hoàn thành', sr.rows.map(r => r.course_share || 0), sr.rows.map(r => r.course_count))).join('') +
+            bar('Các môn khác trong khoa', 'cùng ' + (series.length > 1 ? series.length + ' kỳ' : 'kỳ'), peerRows.map(r => r.peer_share || 0), null) +
+            '<p class="chart-hint">Nhãn % chỉ in trong đoạn đủ rộng; rê chuột lên từng đoạn để xem đủ tỷ lệ và số SV.</p>';
+    }
+    const SIGNAL_TEXT = {expand: ['Cân nhắc mở thêm lớp', 'green', 'Các lớp đã gần đầy và nhu cầu không giảm so với năm học trước.'],
+        shrink: ['Cân nhắc gộp hoặc giảm lớp', 'amber', 'Nhu cầu giảm mạnh so với năm học trước hoặc phòng còn trống nhiều.'],
+        hold: ['Giữ quy mô hiện tại', 'gray', 'Chưa có tín hiệu đủ mạnh về thiếu chỗ hay sụt giảm nhu cầu.']};
+    function meterInline(value, threshold, color) {
+        return `<span class="mini-meter"><span style="width:${clamp(value || 0, 0, 100)}%;background:${color}"></span><i style="left:${threshold}%"></i></span>`;
+    }
+    function decisionPanel(signal, periodLabel, weightGap) {
+        if (!signal) return '';
+        const [label, tone, reason] = SIGNAL_TEXT[signal.code], R = signal.rules;
+        const flags = (signal.flags.includes('below_peers') ? pill('▼ Điểm thấp hơn các môn khác trong khoa ≥ 0,3 · ưu tiên xem lại chất lượng', 'red') : '') +
+            (signal.flags.includes('low_response') ? pill('● Tỷ lệ phản hồi < 50% · điểm chưa đủ tin cậy', 'amber') : '') +
+            (weightGap !== null && Math.abs(weightGap) >= .1 ? pill('● Điểm đổi ' + signed(weightGap, 2) + ' khi tính "mỗi lớp như nhau" · các lớp chênh nhau nhiều', 'amber') : '');
+        const gap = signal.rating !== null && signal.peer_rating !== null ? signal.rating - signal.peer_rating : null;
+        const u = signal.utilization, uColor = u >= R.fullUtilization ? C.warn : u < R.lowUtilization ? C.warn : C.blue;
+        return `<section class="card decision"><div class="decision-main"><p class="eyebrow">GỢI Ý CHO TRƯỞNG KHOA · ${esc(periodLabel)}</p><div class="decision-label tone-${tone}">${esc(label)}</div><p class="muted">${esc(reason)}</p><div class="decision-flags">${flags}</div></div><div class="decision-facts">` +
+            `<div class="mini-stat"><span>Nhu cầu · năm học ${esc(signal.last_year)}${signal.prior_year ? ' so với ' + esc(signal.prior_year) : ''}</span><b class="${signal.yoy_pct !== null && signal.yoy_pct <= R.declinePct ? 'neg' : ''}">${signal.yoy_pct === null ? '—' : (signal.yoy_pct >= 0 ? '▲ ' : '▼ ') + signed(signal.yoy_pct, 1) + '%'}</b></div>` +
+            `<div class="mini-stat"><span>Lấp đầy phòng · ${signal.full_sections}/${signal.sections} lớp ≥ ${R.fullUtilization}%</span><b>${meterInline(u, R.fullUtilization, uColor)}${fmt(u, 1)}%</b></div>` +
+            `<div class="mini-stat"><span>Điểm môn so với các môn khác trong khoa</span><b class="${gap !== null && gap <= R.ratingGap ? 'neg' : ''}">${fmt(signal.rating, 2)} <small class="muted">vs ${fmt(signal.peer_rating, 2)} (${signed(gap, 2)})</small></b></div>` +
+            `<div class="mini-stat"><span>Tỷ lệ phản hồi khảo sát</span><b class="${signal.response_rate !== null && signal.response_rate < R.minResponseRate ? 'neg' : ''}">${meterInline(signal.response_rate, R.minResponseRate, signal.response_rate < R.minResponseRate ? C.warn : C.blue)}${fmt(signal.response_rate, 1)}%</b></div>` +
+            `<details><summary>Quy tắc gợi ý</summary><p class="rule-text">Mở thêm: lấp đầy ≥ ${R.fullUtilization}% và nhu cầu năm học không giảm. Gộp/giảm: nhu cầu giảm ≥ ${Math.abs(R.declinePct)}% so với năm học trước hoặc lấp đầy &lt; ${R.lowUtilization}%. Còn lại: giữ quy mô. Cờ chất lượng khi điểm thấp hơn các môn khác trong khoa ≥ ${fmt(Math.abs(R.ratingGap), 1)}; cờ tin cậy khi phản hồi &lt; ${R.minResponseRate}% (ngưỡng của Chapter 2); cờ trọng số khi hai cách tính điểm chênh ≥ 0,1. Dữ liệu không có danh sách chờ, nên nhu cầu thật có thể cao hơn sĩ số; đây là gợi ý mô tả, không thay quyết định.</p></details></div></section>`;
+    }
+    const CHAPTER2_CHANGES = [
+        ['Fig. 2.1 · Số SV mỗi lớp (cột + đường TB)', 'Chỉ cho biết lớp đông hay vắng, không cho biết lớp đã đầy phòng chưa; khi một kỳ có nhiều lớp, các cột chen chúc khó đọc.', 'Danh sách thanh đo (meter) từng lớp: sĩ số / sức chứa, vạch 90% và 100%, màu kèm chữ "Gần đầy", "Vượt sức chứa". Kỳ có 1 hay 6 lớp đều đọc như nhau.'],
+        ['Fig. 2.2–2.3 · Đăng ký và số lớp theo năm (2 biểu đồ cột)', 'Gộp theo năm làm mất sụt giảm giữa các kỳ; tách hai biểu đồ nên không thấy số SV của từng lớp; không có % tăng/giảm và mốc so sánh.', 'Một biểu đồ cột theo học kỳ, mỗi cột chia đoạn theo từng lớp (thấy cả tổng SV, số lớp và sĩ số mỗi lớp), nhãn ▲▼ %, đường TB một môn của khoa.'],
+        ['Fig. 2.4 · Điểm tổng thể từng lớp (cột từ 0, đích 5,0)', 'Cột bắt đầu từ 0 trên thang 1–5 làm chênh lệch gần như không thấy; không có benchmark; trung bình gộp để lớp đông che lớp vắng.', 'Chấm từng lớp (to theo số phiếu) quanh đường trung bình môn, kèm đường khoa và toàn trường; chấm rỗng khi phản hồi < 50%; cảnh báo khi các lớp chênh ≥ 0,5 điểm.'],
+        ['Fig. 2.5 · Dot plot từng câu', 'Benchmark khoa/trường gồm cả chính môn đang xét; hai sắc xám chỉ được giải thích trong lời văn; không có số phiếu.', 'Benchmark loại trừ môn đang xét, legend trên biểu đồ, cột chênh lệch tô màu theo ngưỡng ±0,3, cột số phiếu, nhãn câu hỏi xuống dòng.'],
+        ['Cách lấy trung bình (cả sách lẫn bản cũ)', 'Trung bình gộp theo phiếu: kỳ hoặc lớp đông phiếu chi phối điểm, môn nhiều lớp chi phối benchmark.', 'Bộ lọc "Cách tính điểm": theo phiếu hoặc mỗi lớp như nhau (áp cho KPI, biểu đồ và benchmark); cờ cảnh báo khi hai cách chênh ≥ 0,1.'],
+        ['Màu xanh đánh dấu kỳ gần nhất', 'Ý nghĩa màu nằm trong tiêu đề, người xem dễ bỏ sót.', 'Mọi biểu đồ có legend riêng; màu cảnh báo luôn đi kèm ký hiệu hoặc chữ.'],
+        ['Course load giảng viên (trang 40)', 'Sách nêu nhu cầu theo dõi course load nhưng không có biểu đồ so sánh giữa các giảng viên trong khoa.', 'Mỗi giảng viên một hàng, mỗi lớp một ô; ô xanh là lớp của môn đang xem, kèm số SV và số môn.'],
+        ['(Bổ sung) Kết quả học tập và quyết định mở lớp', 'Chapter 2 không có phân phối điểm hay phần tổng hợp cho câu hỏi mở thêm/giảm lớp.', 'Thanh 100% A–F theo từng kỳ so với khoa; thẻ gợi ý với quy tắc công khai.']
+    ];
+    function courseSelect(key, label, options, allLabel = null) {
+        return `<div class="filter"><label for="course-${key}">${label}</label><select data-course-filter="${key}" id="course-${key}">${allLabel ? `<option value="all">${allLabel}</option>` : ''}${options.map(([id, text]) => `<option value="${esc(id)}"${String(state.course[key]) === String(id) ? ' selected' : ''}>${esc(text)}</option>`).join('')}</select></div>`;
+    }
+    function course() {
+        const s = D.demo.sections, f = state.course, weight = f.weight === 'section' ? 'section' : 'response';
+        const pairs = (rows, id, label) => [...new Map(rows.map(r => [r[id], typeof label === 'function' ? label(r) : r[label]])).entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'vi'));
+        const faculties = pairs(s, 'faculty_id', 'faculty_name');
+        if (!faculties.some(([id]) => id === f.faculty_id)) f.faculty_id = faculties[0][0];
+        const facultyRows = s.filter(r => r.faculty_id === f.faculty_id);
+        const courses = pairs(facultyRows, 'course_id', r => r.course_code + ' · ' + r.course_name);
+        if (!courses.some(([id]) => id === f.course_id)) f.course_id = courses[0][0];
+        const courseRows = facultyRows.filter(r => r.course_id === f.course_id), info = courseRows[0];
+        const instructors = pairs(courseRows, 'instructor_id', 'instructor_name');
+        if (f.instructor_id !== 'all' && !instructors.some(([id]) => id === f.instructor_id)) f.instructor_id = 'all';
+        const scoped = courseRows.filter(r => f.instructor_id === 'all' || r.instructor_id === f.instructor_id);
+        const semesters = [...new Map(scoped.map(r => [r.semester_id, r])).values()].sort((a, b) => a.semester_order - b.semester_order);
+        if (f.period !== 'recent' && !semesters.some(r => r.semester_id === f.period)) f.period = semesters[semesters.length - 1].semester_id;
+        const periodRows = f.period === 'recent' ? semesters.slice(-2) : semesters.filter(r => r.semester_id === f.period);
+        const periodIds = periodRows.map(r => r.semester_id), periodLabel = periodRows.map(r => r.semester_label).join(' + ');
+        const comparison = scoped.filter(r => periodIds.includes(r.semester_id));
+        const trend = A.courseTrend(s, D.demo.survey, {course_id: f.course_id, instructor_id: f.instructor_id}, {weight});
+        const highlight = trend.map((r, i) => periodIds.includes(r.semester_id) ? i : -1).filter(i => i >= 0);
+        const questions = A.surveyComparison(D.demo.survey, comparison, {excludeCourseIds: [f.course_id], weight});
+        const overall = questions.find(q => q.question_id === 'OVERALL') || {};
+        /* Sensitivity to section size: how much the score moves between the two averaging rules. */
+        const pooledScore = A.courseRating(comparison, 'response'), sectionScore = A.courseRating(comparison, 'section');
+        const weightGap = pooledScore !== null && sectionScore !== null ? sectionScore - pooledScore : null;
+        /* Opening or merging sections is a course-level decision, so the signal always pools every instructor of the course. */
+        const courseTrendAll = f.instructor_id === 'all' ? trend : A.courseTrend(s, D.demo.survey, {course_id: f.course_id, instructor_id: 'all'}, {weight});
+        const courseComparison = courseRows.filter(r => periodIds.includes(r.semester_id));
+        const courseOverall = f.instructor_id === 'all' ? overall : (A.surveyComparison(D.demo.survey, courseComparison, {excludeCourseIds: [f.course_id], weight}).find(q => q.question_id === 'OVERALL') || {});
+        const signal = A.expansionSignal(courseTrendAll, courseComparison, courseOverall.faculty ?? null, weight);
+        const kpiSignal = f.instructor_id === 'all' ? signal : A.expansionSignal(trend, comparison, overall.faculty ?? null, weight);
+        const load = A.instructorLoad(s, f.faculty_id, periodIds, f.course_id);
+        const grades = A.gradeComparison(D.demo.grades, comparison.map(r => r.section_id), f.faculty_id, periodIds, f.course_id);
+        const gradeSeries = periodRows.map(sem => {const rows = A.gradeComparison(D.demo.grades, comparison.filter(r => r.semester_id === sem.semester_id).map(r => r.section_id), f.faculty_id, [sem.semester_id], f.course_id); return {label: sem.semester_label, rows, total: rows.reduce((t, r) => t + r.course_count, 0)};});
+        const summary = A.summarize(comparison), gap = overall.target !== undefined ? overall.target - overall.faculty : null;
+        const who = f.instructor_id === 'all' ? 'tất cả giảng viên' : instructors.find(([id]) => id === f.instructor_id)[1];
+        const periodTrend = trend.filter(r => periodIds.includes(r.semester_id));
+        currentExport = trend.map(({sections, ...r}) => ({data_classification: 'SYNTHETIC_DEMO_NOT_HUST', course_code: info.course_code, instructor_scope: who, rating_weight: weight, ...r}));
+        currentExportName = 'course_metrics_' + info.course_code;
+        const sectionTable = trend.flatMap(r => r.sections.map(sec => ({sem: r.semester_label, ...sec})));
+        return hero('COURSE METRICS · BIG BOOK OF DASHBOARDS, CHAPTER 2', esc(info.course_code) + ' · ' + esc(info.course_name) + '<br><span class="hero-sub">được đánh giá ra sao so với khoa và toàn trường?</span>', 'Dành cho trưởng khoa: so sánh điểm đánh giá của môn (và của từng giảng viên) với các môn khác trong khoa và toàn trường, xem khối lượng giảng dạy, số sinh viên và xu hướng tăng/giảm để quyết định mở thêm hay giảm lớp.', 'SYNTHETIC DEMO', '2022–2025 · 6 học kỳ') +
+            '<div class="synthetic-banner"><strong>DỮ LIỆU MÔ PHỎNG (seed 42), KHÔNG PHẢI DỮ LIỆU THẬT CỦA HUST.</strong> Dashboard chứng minh phương pháp; chỉ cần thay bảng nguồn bằng dữ liệu thật cùng cấu trúc.</div>' +
+            `<div class="filters">${courseSelect('faculty_id', 'KHOA', faculties)}${courseSelect('course_id', 'MÔN HỌC', courses)}${courseSelect('instructor_id', 'GIẢNG VIÊN', instructors, 'Tất cả giảng viên dạy môn này')}${courseSelect('period', 'KỲ SO SÁNH', [['recent', '2 kỳ khảo sát gần nhất'], ...semesters.slice().reverse().map(r => [r.semester_id, r.semester_label])])}${courseSelect('weight', 'CÁCH TÍNH ĐIỂM', [['response', 'Theo phiếu (mỗi SV như nhau)'], ['section', 'Mỗi lớp như nhau']])}<button class="button button-light" id="reset-course">Đặt lại</button></div>` +
+            `<div class="kpi-grid">` +
+            statTile('Điểm đánh giá tổng thể', fmt(overall.target, 1), '/ 5', `<b class="${gap !== null && gap <= A.SIGNAL_RULES.ratingGap ? 'neg' : ''}">${signed(gap, 2)}</b> so với các môn khác trong khoa (${fmt(overall.faculty, 2)}) · toàn trường ${fmt(overall.institution, 2)} · ${WEIGHT_TEXT[weight]}`, sparkline(trend.map(r => r.rating), highlight, 2)) +
+            statTile('Lượt sinh viên đăng ký', fmt(summary.enrollments), 'lượt', kpiSignal && kpiSignal.yoy_pct !== null ? `Năm học ${esc(kpiSignal.last_year)}: <b class="${kpiSignal.yoy_pct <= A.SIGNAL_RULES.declinePct ? 'neg' : ''}">${kpiSignal.yoy_pct >= 0 ? '▲' : '▼'} ${signed(kpiSignal.yoy_pct, 1)}%</b> so với ${esc(kpiSignal.prior_year)}` : 'Chưa đủ hai năm học để so sánh', sparkline(trend.map(r => r.classes ? r.enrollments : null), highlight)) +
+            statTile('Lớp học phần', fmt(summary.classes), 'lớp', `Lấp đầy ${fmt(summary.capacity, 1)}% · ${kpiSignal ? kpiSignal.full_sections : 0} lớp ≥ ${A.SIGNAL_RULES.fullUtilization}% sức chứa`, sparkline(trend.map(r => r.classes || null), highlight)) +
+            statTile('Tỷ lệ phản hồi khảo sát', fmt(summary.responseRate, 1), '%', `${fmt(summary.responses)} / ${fmt(summary.eligible)} SV · ${summary.responseRate >= A.SIGNAL_RULES.minResponseRate ? 'đạt' : '<b class="neg">dưới</b>'} ngưỡng 50% của Chapter 2`, sparkline(trend.map(r => r.response_rate), highlight, 1)) +
+            `</div>` +
+            decisionPanel(signal, periodLabel + (f.instructor_id === 'all' ? '' : ' · tính cho cả môn, mọi giảng viên'), weightGap) +
+            `<div class="section-title"><div><h2>1 · Điểm đánh giá so với khoa và toàn trường</h2><p>Benchmark luôn tính trên các môn khác cùng kỳ, không gồm chính môn đang xem · cách tính: ${WEIGHT_TEXT[weight]}.</p></div></div>` +
+            card('Điểm từng câu hỏi · ' + periodLabel, 'Fig. 2.5 cải tiến · ' + esc(who) + ' · thang 1–5', questionDotPlot(questions)) +
+            `<div class="section-break"></div>` + card('Điểm từng lớp và trung bình môn qua các học kỳ', 'Fig. 2.4 cải tiến · giữ lọc giảng viên, bỏ lọc kỳ để thấy cả chuỗi', ratingChart(trend, weight)) +
+            `<div class="section-title"><div><h2>2 · Số sinh viên, số lớp và tăng trưởng</h2><p>Biểu đồ đăng ký hiển thị cả 6 học kỳ; danh sách lấp đầy theo kỳ so sánh.</p></div></div>` +
+            card('Lượt đăng ký theo học kỳ, chia theo lớp', 'Fig. 2.2–2.3 cải tiến · tăng/giảm so với kỳ trước và so với một môn trung bình của khoa', enrollmentChart(trend)) +
+            `<div class="section-break"></div>` + card('Lấp đầy phòng từng lớp · ' + periodLabel, 'Fig. 2.1 cải tiến · mỗi lớp một thanh đo sĩ số so với sức chứa', capacityMeters(periodTrend)) +
+            `<div class="section-title"><div><h2>3 · Khối lượng giảng dạy và kết quả học tập</h2><p>Cùng kỳ so sánh: ${esc(periodLabel)}.</p></div></div>` +
+            card('Khối lượng giảng dạy trong ' + info.faculty_name + ' · ' + periodLabel, 'Course load (trang 40) · ' + (periodRows.length > 1 ? 'cộng ' + periodRows.length + ' kỳ, ' : '') + 'mỗi ô là một lớp học phần', instructorBlocks(load, f.instructor_id)) +
+            `<div class="section-break"></div>` + card('Phân phối điểm chữ A–F · ' + periodLabel, 'Tỷ lệ % trên các đăng ký đã hoàn thành, mỗi kỳ một thanh · so với các môn khác trong khoa', gradeBars(gradeSeries, grades) + `<p class="muted small-note">Tổng ${fmt(grades.reduce((t, r) => t + r.course_count, 0))} SV đã hoàn thành trong ${esc(periodLabel)}. Tỷ lệ hoàn thành môn: ${fmt(summary.completion, 1)}% (hoàn thành gồm cả điểm F).</p>`) +
+            tableDetails(trend, [{label: 'Học kỳ', render: r => esc(r.semester_label)}, {label: 'Lớp', number: true, render: r => r.classes}, {label: 'Lượt đăng ký', number: true, render: r => fmt(r.enrollments)}, {label: '% so kỳ trước', number: true, render: r => r.pct_change_vs_previous === null ? '—' : signed(r.pct_change_vs_previous, 1)}, {label: 'Lấp đầy', number: true, render: r => fmt(r.utilization, 1) + '%'}, {label: 'Phản hồi', number: true, render: r => fmt(r.response_rate, 1) + '%'}, {label: 'Điểm (theo phiếu)', number: true, render: r => fmt(r.rating_pooled, 2)}, {label: 'Điểm (mỗi lớp)', number: true, render: r => fmt(r.rating_per_section, 2)}, {label: 'Khoa (môn khác)', number: true, render: r => fmt(r.faculty_peer_rating, 2)}, {label: 'Toàn trường', number: true, render: r => fmt(r.institution_peer_rating, 2)}], 'Bảng số liệu theo học kỳ').replace('<details>', '<details class="compact-table">') +
+            tableDetails(sectionTable, [{label: 'Học kỳ', render: r => esc(r.sem)}, {label: 'Lớp', render: r => esc(r.section_id)}, {label: 'Giảng viên', render: r => esc(r.instructor_name)}, {label: 'SV / chỗ', number: true, render: r => fmt(r.enrollments) + ' / ' + fmt(r.capacity)}, {label: 'Lấp đầy', number: true, render: r => fmt(r.utilization, 1) + '%'}, {label: 'Phiếu', number: true, render: r => fmt(r.responses) + ' / ' + fmt(r.eligible)}, {label: 'Điểm lớp', number: true, render: r => fmt(r.rating, 2)}], 'Bảng từng lớp học phần').replace('<details>', '<details class="compact-table">') +
+            `<div class="section-title"><div><h2>Thay đổi so với Chapter 2</h2><p>Giữ cấu trúc và bảng màu của sách (xanh = môn/kỳ gần nhất, xám đậm = khoa, xám nhạt = toàn trường); đổi dạng biểu đồ ở những chỗ chưa phục vụ đúng câu hỏi.</p></div></div>` +
+            card('Biểu đồ gốc → hạn chế → cải tiến', 'Đối chiếu theo mô tả Chapter 2 (trang 38–46) trong docs/handoff_to_bi.md', '<div class="compact-table changes-table">' + table(CHAPTER2_CHANGES.map(([a, b, c]) => ({a, b, c})), [{key: 'a', label: 'Trong sách'}, {key: 'b', label: 'Hạn chế khi dùng cho câu hỏi của trưởng khoa'}, {key: 'c', label: 'Cải tiến trên dashboard'}]) + '</div>');
     }
     const coverage = [
         ['Quy mô, học phần & số lớp', 'Có số tổng hợp', '41.581 sinh viên bậc đại học năm 2024–2025; 124 học phần và 809 lớp blended năm 2025. Chưa có danh sách lớp.'],
@@ -175,10 +404,10 @@
     }
     function render() {
         const focusId = document.activeElement?.id;
-        document.getElementById('navigation').innerHTML = routes.map(([id, icon, label], i) => `${i === 4 ? '<div class="nav-divider"></div>' : ''}<a href="#${id}" class="${state.view === id ? 'active' : ''}"${state.view === id ? ' aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${icon}</span>${label}</a>`).join('');
-        document.getElementById('breadcrumb').textContent = routes.find(r => r[0] === state.view)?.[2] || 'Bách khoa Hà Nội';
+        document.getElementById('navigation').innerHTML = routes.map(([id, icon, label], i) => `${i === 1 ? '<div class="nav-divider"></div><p class="nav-label">PHỤ LỤC · DỮ LIỆU CÔNG KHAI</p>' : ''}<a href="#${id}" class="${state.view === id ? 'active' : ''}"${state.view === id ? ' aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${icon}</span>${label}</a>`).join('');
+        document.getElementById('breadcrumb').textContent = routes.find(r => r[0] === state.view)?.[2] || 'Course Metrics';
         document.getElementById('updated-at').textContent = D.meta.updated;
-        main.innerHTML = ({overview, standards, graduates, reference, demo, sources}[state.view] || overview)();
+        main.innerHTML = ({course, overview, standards, graduates, reference, sources}[state.view] || course)();
         bindControls();
         if (focusId) document.getElementById(focusId)?.focus({preventScroll: true});
         document.body.dataset.view = state.view;
@@ -192,8 +421,13 @@
         bind('reference-unit', event => {state.referenceUnit = event.target.value; render();});
         bind('reference-domain', event => {state.referenceDomain = event.target.value; render();});
         document.querySelectorAll('[data-reference]').forEach(el => el.addEventListener('click', () => {state.reference = el.dataset.reference; render();}));
-        document.querySelectorAll('[data-demo-filter]').forEach(el => el.addEventListener('change', () => {state.demo[el.dataset.demoFilter] = el.value; render();}));
-        document.getElementById('reset-demo')?.addEventListener('click', () => {state.demo = {academic_year: 'all', semester_id: '2024-2025-S2', faculty_id: 'FAC02', course_id: 'all', instructor_id: 'all'}; render();});
+        document.querySelectorAll('[data-course-filter]').forEach(el => el.addEventListener('change', () => {
+            state.course[el.dataset.courseFilter] = el.value;
+            if (el.dataset.courseFilter === 'faculty_id') {state.course.course_id = ''; state.course.instructor_id = 'all';}
+            if (el.dataset.courseFilter === 'course_id') state.course.instructor_id = 'all';
+            render();
+        }));
+        document.getElementById('reset-course')?.addEventListener('click', () => {state.course = {...COURSE_DEFAULT}; render();});
         document.getElementById('source-search')?.addEventListener('input', event => {const position = event.target.selectionStart; state.sourceSearch = event.target.value; render(); const input = document.getElementById('source-search'); input.focus(); input.setSelectionRange(position, position);});
     }
     function showSources(id) {
@@ -204,7 +438,7 @@
             introduction = 'Nguồn tham chiếu độc lập của ' + (state.reference === 'haui' ? 'HaUI' : 'UIT') + ', không phải dữ liệu HUST.';
         } else if (!id && state.view === 'graduates') {
             ids = ['hust_graduate_survey_2017', 'hust_political_studies_2023_2024', 'hust_scls_dialogue_2024'];
-        } else if (!id && state.view === 'demo') {
+        } else if (!id && state.view === 'course') {
             ids = [];
             introduction = 'SYNTHETIC DEMO · trường mô phỏng, seed 42. Các bảng demo do mã trong repository sinh ra, không phải số liệu HUST và không có nguồn khảo sát thực tế.';
         }
@@ -215,7 +449,7 @@
     }
     function downloadRows(rows, name) {
         if (!rows.length) {toast('Không có dữ liệu để xuất trong phạm vi này.'); return;}
-        const classification = state.view === 'demo' ? 'SYNTHETIC_DEMO_NOT_HUST' : 'PUBLIC_REAL_SOURCE_RECORDS';
+        const classification = state.view === 'course' ?'SYNTHETIC_DEMO_NOT_HUST' : 'PUBLIC_REAL_SOURCE_RECORDS';
         const output = rows.map(r => ({data_classification: classification, ...r}));
         const columns = [...new Set(output.flatMap(Object.keys))];
         const cell = v => '"' + String(v ?? '').replaceAll('"', '""') + '"';
@@ -224,8 +458,9 @@
     }
     function toast(message) {const el = document.getElementById('toast'); el.textContent = message; el.classList.add('visible'); setTimeout(() => el.classList.remove('visible'), 3000);}
     function readRoute() {
-        const hash = location.hash.slice(1), [route, query = ''] = hash.split('?');
-        state.view = routes.some(r => r[0] === route) ? route : 'overview';
+        const hash = location.hash.slice(1), [rawRoute, query = ''] = hash.split('?');
+        const route = rawRoute === 'demo' ? 'course' : rawRoute; /* old links to the synthetic demo keep working */
+        state.view = routes.some(r => r[0] === route) ? route : 'course';
         const params = new URLSearchParams(query);
         if (state.view === 'reference' && ['haui', 'uit'].includes(params.get('source'))) state.reference = params.get('source');
         render();
@@ -235,6 +470,8 @@
     document.getElementById('close-dialog').addEventListener('click', () => document.getElementById('source-dialog').close());
     document.getElementById('source-dialog').addEventListener('click', event => {if (event.target === event.currentTarget) event.currentTarget.close();});
     document.getElementById('print-button').addEventListener('click', () => window.print());
+    let resizeTimer = 0, lastWidth = main.clientWidth;
+    window.addEventListener('resize', () => {clearTimeout(resizeTimer); resizeTimer = setTimeout(() => {if (state.view === 'course' && Math.abs(main.clientWidth - lastWidth) > 30) {lastWidth = main.clientWidth; const y = window.scrollY; render(); window.scrollTo(0, y);}}, 150);});
     window.addEventListener('hashchange', readRoute);
     readRoute();
 })();
