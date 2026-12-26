@@ -138,7 +138,33 @@
     if (operator === '>') return Number(value) > Number(threshold);
     return null;
   }
-  const api = {number, sum, ratio, filterSections, summarize, courseRating, surveyComparison, courseTrend, instructorLoad, gradeComparison, expansionSignal, SIGNAL_RULES, gradeDistribution, compareThreshold};
+  /* Portfolio overview across all courses (Overview first -> click to drill down). */
+  function coursePortfolio(sections, ratings, periodIds, weight = 'response') {
+    const periods = new Set(periodIds);
+    const courseIds = [...new Set(sections.map(r => r.course_id))];
+    return courseIds.map(course_id => {
+      const allCourse = sections.filter(r => r.course_id === course_id);
+      const info = allCourse[0];
+      const periodRows = allCourse.filter(r => periods.has(r.semester_id));
+      const trend = courseTrend(sections, ratings, {course_id, instructor_id: 'all'}, {weight});
+      const overall = surveyComparison(ratings, periodRows, {excludeCourseIds: [course_id], weight}).find(q => q.question_id === 'OVERALL') || {};
+      const sig = expansionSignal(trend, periodRows, overall.faculty ?? null, weight);
+      const s = summarize(periodRows);
+      const overCap = periodRows.some(r => number(r.capacity_utilization_pct) > 100);
+      return {
+        course_id, course_code: info.course_code, course_name: info.course_name,
+        faculty_id: info.faculty_id, faculty_name: info.faculty_name,
+        enrollments: s.enrollments, classes: s.classes, utilization: s.capacity,
+        response_rate: s.responseRate, rating: overall.target ?? s.rating,
+        peer_rating: overall.faculty ?? null,
+        rating_gap: overall.target != null && overall.faculty != null ? overall.target - overall.faculty : null,
+        yoy_pct: sig ? sig.yoy_pct : null,
+        signal_code: sig ? sig.code : 'hold',
+        flags: [...(sig ? sig.flags : []), ...(overCap ? ['over_capacity'] : [])],
+      };
+    }).sort((a, b) => String(a.course_code).localeCompare(String(b.course_code)));
+  }
+  const api = {number, sum, ratio, filterSections, summarize, courseRating, surveyComparison, courseTrend, instructorLoad, gradeComparison, expansionSignal, SIGNAL_RULES, gradeDistribution, compareThreshold, coursePortfolio};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.HUSTAnalytics = api;
 })(typeof window === 'undefined' ? globalThis : window);

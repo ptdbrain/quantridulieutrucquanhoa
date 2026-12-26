@@ -106,6 +106,19 @@ test('section weighting gives every class the same weight, response weighting po
     assert.equal(pooledPeers.faculty, 420/110);
     assert.equal(sectionPeers.faculty, (4 + 2) / 2);
 });
+test('course portfolio summarizes all 20 courses with operational flags', () => {
+  const fs = require('node:fs'), path = require('node:path');
+  const data = JSON.parse(fs.readFileSync(path.join(__dirname, '../../outputs/hust_delivery/dashboard_data.json'), 'utf8'));
+  const portfolio = A.coursePortfolio(data.demo.sections, data.demo.survey, ['2024-2025-S1', '2024-2025-S2'], 'response');
+  assert.equal(portfolio.length, 20);
+  const ec305 = portfolio.find(c => c.course_code === 'EC305');
+  const cs204 = portfolio.find(c => c.course_code === 'CS204');
+  const cs101 = portfolio.find(c => c.course_code === 'CS101');
+  assert.ok(ec305.flags.includes('below_peers'));
+  assert.equal(cs204.signal_code, 'shrink');
+  assert.ok(cs101.flags.includes('over_capacity'));
+});
+
 test('course trend keeps every section of a semester, whatever the section count', () => {
     const mk = (id, sem, order, enr, total, cnt) => ({section_id:id,course_id:'C1',faculty_id:'F1',instructor_id:'I'+id,instructor_name:'N'+id,semester_id:sem,semester_label:sem,semester_order:order,academic_year:'Y',valid_enrollment_count:enr,room_capacity:50,rating_sum:total,valid_rating_count:cnt,valid_response_count:cnt,survey_eligible_count:enr,capacity_utilization_pct:enr*2,response_rate_pct:100});
     const sections = [mk('A','T1',1,40,160,40), mk('B','T2',2,10,50,10), mk('C','T2',2,40,120,40), mk('D','T2',2,20,80,20)];

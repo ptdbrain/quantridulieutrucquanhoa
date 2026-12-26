@@ -10,7 +10,7 @@
         ['sources', '⊞', 'Nguồn & độ phủ']
     ];
     const COURSE_DEFAULT = {faculty_id: 'FAC02', course_id: 'CRS013', instructor_id: 'all', period: 'recent', weight: 'response'};
-    const state = {view: 'course', standardGroup: 'all', graduateGroup: 'job_alignment', reference: 'haui', referenceUnit: 'CNTT', referenceDomain: 'all', sourceSearch: '', course: {...COURSE_DEFAULT}};
+    const state = {view: 'course', standardGroup: 'all', graduateGroup: 'job_alignment', reference: 'haui', referenceUnit: 'CNTT', referenceDomain: 'all', sourceSearch: '', portfolioOpen: true, course: {...COURSE_DEFAULT}};
     let currentExport = [], currentExportName = 'hust_public_metrics';
     const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const fmt = (value, digits = 0) => value === null || value === undefined || Number.isNaN(Number(value)) ? '—' : Number(value).toLocaleString('vi-VN', {maximumFractionDigits: digits, minimumFractionDigits: digits});
@@ -354,9 +354,45 @@
         currentExport = trend.map(({sections, ...r}) => ({data_classification: 'SYNTHETIC_DEMO_NOT_HUST', course_code: info.course_code, instructor_scope: who, rating_weight: weight, ...r}));
         currentExportName = 'course_metrics_' + info.course_code;
         const sectionTable = trend.flatMap(r => r.sections.map(sec => ({sem: r.semester_label, ...sec})));
+        const DEMO_PRESETS = [
+            {id: 'ec305', label: 'EC305 · Dưới chuẩn khoa', faculty_id: 'FAC02', course_id: 'CRS013', instructor_id: 'all', period: 'recent'},
+            {id: 'cs204', label: 'CS204 · Sụt giảm sâu (-79%)', faculty_id: 'FAC01', course_id: 'CRS004', instructor_id: 'all', period: 'recent'},
+            {id: 'cs101', label: 'CS101 · Quá tải >100%', faculty_id: 'FAC01', course_id: 'CRS001', instructor_id: 'all', period: '2024-2025-S2'},
+            {id: 'en102', label: 'EN102 · Phản hồi thấp (<40%)', faculty_id: 'FAC03', course_id: 'CRS016', instructor_id: 'all', period: '2024-2025-S1'},
+            {id: 'en203', label: 'EN203 · Phân hóa điểm D/F', faculty_id: 'FAC03', course_id: 'CRS018', instructor_id: 'all', period: 'recent'}
+        ];
+        const presetBar = `<div class="preset-bar" aria-label="Tình huống demo nhanh"><span class="preset-label">Tình huống nhanh:</span>${DEMO_PRESETS.map(p => {
+            const active = f.course_id === p.course_id && f.period === p.period && f.instructor_id === 'all';
+            return `<button type="button" class="preset-btn${active ? ' active' : ''}" data-preset="${p.id}" data-pfac="${p.faculty_id}" data-pcrs="${p.course_id}" data-pper="${p.period}">${esc(p.label)}</button>`;
+        }).join('')}</div>`;
+        const portfolio = A.coursePortfolio(s, D.demo.survey, periodIds, weight);
+        const portfolioChart = (() => {
+            const w = Math.max(520, chartWidth() - 44), h = 236, m = {l: 52, r: 28, t: 22, b: 36};
+            const pw = w - m.l - m.r, ph = h - m.t - m.b;
+            const yMin = 2.6, yMax = 4.7, xMin = -55, xMax = 25;
+            const sx = v => m.l + (Math.max(xMin, Math.min(xMax, v ?? 0)) - xMin) / (xMax - xMin) * pw;
+            const sy = v => m.t + (yMax - Math.max(yMin, Math.min(yMax, v ?? 3.5))) / (yMax - yMin) * ph;
+            const xGrid = [-50, -30, -15, 0, 15].map(v => `<line x1="${sx(v).toFixed(1)}" x2="${sx(v).toFixed(1)}" y1="${m.t}" y2="${h - m.b}" stroke="${v === -15 ? '#e8b4ae' : '#eceef1'}" stroke-dasharray="${v === 0 ? '' : '3 3'}"/><text x="${sx(v).toFixed(1)}" y="${h - 14}" text-anchor="middle" fill="${v === -15 ? '#b3261e' : '#69717e'}" font-size="11">${v > 0 ? '+' + v : v}%</text>`).join('');
+            const yGrid = [3.0, 3.5, 4.0, 4.5].map(v => `<line x1="${m.l}" x2="${w - m.r}" y1="${sy(v).toFixed(1)}" y2="${sy(v).toFixed(1)}" stroke="#eceef1"/><text x="${m.l - 8}" y="${sy(v) + 4}" text-anchor="end" fill="#69717e" font-size="11">${v.toFixed(1)}</text>`).join('');
+            const dots = portfolio.map(c => {
+                const cx = sx(c.yoy_pct), cy = sy(c.rating), selected = c.course_id === f.course_id;
+                const hasAlert = c.flags.includes('below_peers') || c.flags.includes('over_capacity') || c.flags.includes('low_response') || c.signal_code === 'shrink';
+                const fill = selected ? '#0070c0' : c.flags.includes('below_peers') || c.signal_code === 'shrink' ? '#b3261e' : c.flags.includes('over_capacity') ? '#d97706' : c.flags.includes('low_response') ? '#ffffff' : '#64748b';
+                const stroke = selected ? '#111827' : c.flags.includes('low_response') ? '#b3261e' : '#ffffff';
+                const tip = `${c.course_code} · ${c.course_name} (${c.faculty_name}) — Điểm TB: ${fmt(c.rating, 2)}/5 (so khoa ${signed(c.rating_gap, 2)}) · Biến động YoY: ${c.yoy_pct === null ? '—' : signed(c.yoy_pct, 1) + '%'} · Lấp đầy: ${fmt(c.utilization, 1)}% · Phản hồi: ${fmt(c.response_rate, 1)}% · Nhấn để xem chi tiết`;
+                const showLbl = selected || hasAlert;
+                return `<g class="portfolio-dot" data-pick-course="${esc(c.course_id)}" data-pick-faculty="${esc(c.faculty_id)}"><title>${esc(tip)}</title><circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="${selected ? 8.5 : hasAlert ? 6.8 : 5.2}" fill="${fill}" stroke="${stroke}" stroke-width="${selected ? 2.4 : 1.6}"/>${showLbl ? `<text x="${(cx + (cx > w - 85 ? -10 : 10)).toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="${cx > w - 85 ? 'end' : 'start'}" fill="${selected ? '#0070c0' : '#334155'}" font-size="11" font-weight="${selected ? 700 : 600}" class="halo">${esc(c.course_code)}</text>` : ''}</g>`;
+            }).join('');
+            return `<div class="legend"><span><i class="lg-dot" style="--c:#0070c0"></i>Môn đang xem</span><span><i class="lg-dot" style="--c:#b3261e"></i>Dưới chuẩn / Giảm cầu ≥15%</span><span><i class="lg-dot" style="--c:#d97706"></i>Quá tải >100%</span><span><i class="lg-hollow" style="--c:#b3261e"></i>Phản hồi <50%</span><span><i class="lg-dot" style="--c:#64748b"></i>Ổn định</span></div>` +
+                `<svg class="chart-svg" viewBox="0 0 ${w} ${h}" role="img" aria-label="Tổng quan 20 học phần theo điểm đánh giá và biến động đăng ký" xmlns="http://www.w3.org/2000/svg">${xGrid}${yGrid}<text x="${m.l + pw / 2}" y="${h - 2}" text-anchor="middle" fill="#69717e" font-size="10.5">Biến động lượt đăng ký năm học gần nhất (YoY %)</text><text x="14" y="${m.t + ph / 2}" text-anchor="middle" fill="#69717e" font-size="10.5" transform="rotate(-90 14 ${m.t + ph / 2})">Điểm TB (1–5)</text>${dots}</svg>` +
+                `<p class="chart-hint">Mẹo (Overview first → Details on demand): Rê chuột vào chấm để xem tóm tắt, <strong>nhấn trực tiếp vào bất kỳ học phần nào</strong> để chuyển toàn bộ dashboard sang môn đó.</p>`;
+        })();
+        const portfolioBox = `<details class="card portfolio-card" ${state.portfolioOpen ? 'open' : ''} id="portfolio-details"><summary><span>Tổng quan toàn trường · Quét nhanh 20 học phần (${esc(periodLabel)})</span><span class="muted">${portfolio.filter(c => c.flags.length || c.signal_code !== 'hold').length} môn có cờ cần chú ý · Nhấn mở/thu gọn ▾</span></summary><div class="portfolio-body">${portfolioChart}</div></details>`;
         return hero('COURSE METRICS · BIG BOOK OF DASHBOARDS, CHAPTER 2', esc(info.course_code) + ' · ' + esc(info.course_name) + '<br><span class="hero-sub">được đánh giá ra sao so với khoa và toàn trường?</span>', 'Dành cho trưởng khoa: so sánh điểm đánh giá của môn (và của từng giảng viên) với các môn khác trong khoa và toàn trường, xem khối lượng giảng dạy, số sinh viên và xu hướng tăng/giảm để quyết định mở thêm hay giảm lớp.', 'SYNTHETIC DEMO', '2022–2025 · 6 học kỳ') +
             '<div class="synthetic-banner"><strong>DỮ LIỆU MÔ PHỎNG (seed 42), KHÔNG PHẢI DỮ LIỆU THẬT CỦA HUST.</strong> Dashboard chứng minh phương pháp; chỉ cần thay bảng nguồn bằng dữ liệu thật cùng cấu trúc.</div>' +
+            presetBar +
             `<div class="filters">${courseSelect('faculty_id', 'KHOA', faculties)}${courseSelect('course_id', 'MÔN HỌC', courses)}${courseSelect('instructor_id', 'GIẢNG VIÊN', instructors, 'Tất cả giảng viên dạy môn này')}${courseSelect('period', 'KỲ SO SÁNH', [['recent', '2 kỳ khảo sát gần nhất'], ...semesters.slice().reverse().map(r => [r.semester_id, r.semester_label])])}${courseSelect('weight', 'CÁCH TÍNH ĐIỂM', [['response', 'Theo phiếu (mỗi SV như nhau)'], ['section', 'Mỗi lớp như nhau']])}<button class="button button-light" id="reset-course">Đặt lại</button></div>` +
+            portfolioBox +
             `<div class="kpi-grid">` +
             statTile('Điểm đánh giá tổng thể', fmt(overall.target, 1), '/ 5', `<b class="${gap !== null && gap <= A.SIGNAL_RULES.ratingGap ? 'neg' : ''}">${signed(gap, 2)}</b> so với các môn khác trong khoa (${fmt(overall.faculty, 2)}) · toàn trường ${fmt(overall.institution, 2)} · ${WEIGHT_TEXT[weight]}`, sparkline(trend.map(r => r.rating), highlight, 2)) +
             statTile('Lượt sinh viên đăng ký', fmt(summary.enrollments), 'lượt', kpiSignal && kpiSignal.yoy_pct !== null ? `Năm học ${esc(kpiSignal.last_year)}: <b class="${kpiSignal.yoy_pct <= A.SIGNAL_RULES.declinePct ? 'neg' : ''}">${kpiSignal.yoy_pct >= 0 ? '▲' : '▼'} ${signed(kpiSignal.yoy_pct, 1)}%</b> so với ${esc(kpiSignal.prior_year)}` : 'Chưa đủ hai năm học để so sánh', sparkline(trend.map(r => r.classes ? r.enrollments : null), highlight)) +
@@ -400,13 +436,13 @@
         `<div class="coverage-grid">${coverage.map(([title, status, description]) => `<article class="coverage-item">${pill(status, status === 'Chưa có' ? 'amber' : 'green')}<h3 style="margin-top:12px">${title}</h3><p>${description}</p></article>`).join('')}</div>` +
         `<div class="section-title"><div><h2>Danh mục nguồn</h2><p>Danh mục không đồng nghĩa tất cả file đã tải; trạng thái thể hiện ngay trong bảng.</p></div><span class="source-count">${rows.length} / ${D.sources.length} nguồn</span></div><div class="filters"><div class="filter"><label for="source-search">TÌM THEO TRƯỜNG, TIÊU ĐỀ HOẶC MÃ NGUỒN</label><input id="source-search" value="${esc(state.sourceSearch)}" placeholder="Ví dụ: HUST, HaUI, blended learning…" type="search"></div></div>` +
         card('Nguồn được sử dụng và đầu mối tìm thêm', 'Tình trạng trong đợt thu thập · xem giới hạn trước khi dùng', table(rows, [{label: 'Nguồn', render: r => `<a href="${urlSafe(r.source_url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a><div class="muted">${esc(r.institution)}</div>`}, {label: 'Trạng thái', render: r => `<span class="chip ${sourceStatus(r.status) === 'Đã thu thập bảng' ? 'ok' : 'missing'}">${sourceStatus(r.status)}</span>`}, {key: 'notes', label: 'Phạm vi / giới hạn'}])) +
-        `<div class="section-title"><h2>Tải bộ bàn giao</h2></div><div class="download-list"><a class="button" href="downloads/hust_public_data.xlsx" download>↓ Dữ liệu thực · Excel</a><a class="button button-light" href="downloads/hust_public_data.sqlite" download>↓ SQLite</a><a class="button button-light" href="downloads/hust_teaching_insights.pptx" download>↓ 12 slide · PowerPoint</a><a class="button button-light" href="downloads/hust_teaching_insights.pdf" download>↓ Slide PDF</a><a class="button button-light" href="downloads/hust_data_request_templates.zip" download>↓ Mẫu xin dữ liệu HUST</a><a class="button button-light" href="presentation.html">Mở trình chiếu →</a></div><div class="note section-break">Các bảng HUST bổ sung được kiểm tra từ văn bản báo cáo chính thức và bài công bố. Chưa tải byte PDF gốc; chưa hoàn thành đối chiếu hình ảnh PDF. Các kiểm tra số học và truy vết nguồn không thay thế bước đó.</div>`;
+        `<div class="section-title"><h2>Tải bộ bàn giao</h2></div><div class="download-list"><a class="button" href="downloads/Slide_Course_Metrics_Dashboard_IT5425.pptx" download>↓ Slide báo cáo (.pptx)</a><a class="button" href="downloads/Bao_cao_Course_Metrics_Dashboard_IT5425.docx" download>↓ Báo cáo đồ án (.docx)</a><a class="button button-light" href="downloads/hust_public_data.xlsx" download>↓ Dữ liệu thực · Excel</a><a class="button button-light" href="downloads/hust_public_data.sqlite" download>↓ SQLite</a><a class="button button-light" href="downloads/hust_data_request_templates.zip" download>↓ Mẫu xin dữ liệu HUST</a></div><div class="note section-break">Các bảng HUST bổ sung được kiểm tra từ văn bản báo cáo chính thức và bài công bố. Chưa tải byte PDF gốc; chưa hoàn thành đối chiếu hình ảnh PDF. Các kiểm tra số học và truy vết nguồn không thay thế bước đó.</div>`;
     }
     function render() {
         const focusId = document.activeElement?.id;
         document.getElementById('navigation').innerHTML = routes.map(([id, icon, label], i) => `${i === 1 ? '<div class="nav-divider"></div><p class="nav-label">PHỤ LỤC · DỮ LIỆU CÔNG KHAI</p>' : ''}<a href="#${id}" class="${state.view === id ? 'active' : ''}"${state.view === id ? ' aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${icon}</span>${label}</a>`).join('');
         document.getElementById('breadcrumb').textContent = routes.find(r => r[0] === state.view)?.[2] || 'Course Metrics';
-        document.getElementById('updated-at').textContent = D.meta.updated;
+        document.getElementById('updated-at').textContent = '12.2026';
         main.innerHTML = ({course, overview, standards, graduates, reference, sources}[state.view] || course)();
         bindControls();
         if (focusId) document.getElementById(focusId)?.focus({preventScroll: true});
@@ -427,8 +463,63 @@
             if (el.dataset.courseFilter === 'course_id') state.course.instructor_id = 'all';
             render();
         }));
+        document.querySelectorAll('[data-preset]').forEach(el => el.addEventListener('click', () => {
+            state.course = {...state.course, faculty_id: el.dataset.pfac, course_id: el.dataset.pcrs, instructor_id: 'all', period: el.dataset.pper};
+            render();
+            toast('Đã chuyển sang tình huống: ' + el.textContent);
+        }));
+        document.querySelectorAll('[data-pick-course]').forEach(el => el.addEventListener('click', () => {
+            state.course = {...state.course, faculty_id: el.dataset.pickFaculty, course_id: el.dataset.pickCourse, instructor_id: 'all'};
+            render();
+        }));
+        document.getElementById('portfolio-details')?.addEventListener('toggle', event => {state.portfolioOpen = !!event.target.open;});
         document.getElementById('reset-course')?.addEventListener('click', () => {state.course = {...COURSE_DEFAULT}; render();});
         document.getElementById('source-search')?.addEventListener('input', event => {const position = event.target.selectionStart; state.sourceSearch = event.target.value; render(); const input = document.getElementById('source-search'); input.focus(); input.setSelectionRange(position, position);});
+    }
+    /* Instant floating tooltip for all SVG charts & titled controls (browser only). */
+    const tipEl = document.getElementById('chart-tooltip');
+    if (tipEl && typeof main.addEventListener === 'function' && typeof Element !== 'undefined') {
+        const findTip = target => {
+            let cur = target;
+            while (cur && cur !== main) {
+                if (cur.dataset && cur.dataset.tip) return cur.dataset.tip;
+                const titleChild = cur.querySelector && cur.matches && cur.matches('g,circle,rect,line,span') ? Array.from(cur.children || []).find(c => c.tagName && c.tagName.toLowerCase() === 'title') : null;
+                if (titleChild && titleChild.textContent) {
+                    const text = titleChild.textContent.trim();
+                    cur.dataset.tip = text;
+                    titleChild.remove();
+                    return text;
+                }
+                if (cur.getAttribute && cur.getAttribute('title') && !cur.matches('a,button')) {
+                    const text = cur.getAttribute('title').trim();
+                    cur.dataset.tip = text;
+                    cur.removeAttribute('title');
+                    return text;
+                }
+                cur = cur.parentElement;
+            }
+            return '';
+        };
+        const moveTip = ev => {
+            const pad = 14, w = tipEl.offsetWidth || 240, h = tipEl.offsetHeight || 48;
+            const left = Math.min(window.innerWidth - w - pad, ev.clientX + pad);
+            const top = ev.clientY - h - pad > 8 ? ev.clientY - h - pad : ev.clientY + pad;
+            tipEl.style.left = Math.max(8, left) + 'px';
+            tipEl.style.top = Math.max(8, top) + 'px';
+        };
+        main.addEventListener('pointermove', ev => {
+            const text = findTip(ev.target);
+            if (text) {
+                if (tipEl.textContent !== text) tipEl.textContent = text;
+                tipEl.classList.add('visible');
+                tipEl.setAttribute('aria-hidden', 'false');
+                moveTip(ev);
+            } else {
+                tipEl.classList.remove('visible');
+                tipEl.setAttribute('aria-hidden', 'true');
+            }
+        });
+        main.addEventListener('pointerleave', () => {tipEl.classList.remove('visible'); tipEl.setAttribute('aria-hidden', 'true');});
     }
     function showSources(id) {
         let ids = ['hust_annual_report_2023_standard5', 'HUST_2025_SUPERVISION', 'HUST_2025_STAFF_CONFERENCE'];
