@@ -139,3 +139,33 @@ test('expansion signal distinguishes <40% severe low-response warning from <50% 
     assert.ok(severe.flags.includes('low_response'));
     assert.ok(severe.flags.includes('very_low_response'));
 });
+
+test('facultyRatingBoxes computes exact quartiles excluding the target course', () => {
+    const mk = (cid, sum, cnt) => ({faculty_id:'F1',course_id:cid,semester_id:'T1',semester_order:1,rating_sum:sum,valid_rating_count:cnt});
+    const sections = [mk('C0', 20, 10), mk('C1', 30, 10), mk('C2', 35, 10), mk('C3', 40, 10), mk('C4', 45, 10), mk('C5', 50, 10)];
+    const boxes = A.facultyRatingBoxes(sections, 'F1', 'C0');
+    assert.equal(boxes.length, 1);
+    assert.equal(boxes[0].n, 5);
+    assert.equal(boxes[0].min, 3);
+    assert.equal(boxes[0].q1, 3.5);
+    assert.equal(boxes[0].median, 4);
+    assert.equal(boxes[0].q3, 4.5);
+    assert.equal(boxes[0].max, 5);
+});
+
+test('courseOutcomesScatter and courseOutcomeTrend weight grades and pass/withdraw rates from numerators', () => {
+    const s = [
+        {semester_id:'T1',semester_label:'T1',semester_order:1,faculty_id:'F1',faculty_name:'Khoa A',course_id:'C1',course_code:'M1',course_name:'Mon 1',instructor_id:'I1',valid_enrollment_count:90,withdrawn_count:10,completed_count:80,passed_count:72,avg_final_grade:6.0,rating_sum:300,valid_rating_count:100},
+        {semester_id:'T1',semester_label:'T1',semester_order:1,faculty_id:'F1',faculty_name:'Khoa A',course_id:'C2',course_code:'M2',course_name:'Mon 2',instructor_id:'I2',valid_enrollment_count:95,withdrawn_count:5,completed_count:100,passed_count:98,avg_final_grade:8.0,rating_sum:420,valid_rating_count:100}
+    ];
+    const pts = A.courseOutcomesScatter(s, ['T1']);
+    assert.equal(pts.length, 2);
+    assert.equal(pts[0].avg_final_grade, 6.0);
+    assert.equal(pts[0].pass_rate, 90);
+    assert.equal(pts[0].withdraw_rate, 10);
+    const tr = A.courseOutcomeTrend(s, {course_id:'C1',instructor_id:'all'});
+    assert.equal(tr[0].pass_rate, 90);
+    assert.equal(tr[0].withdraw_rate, 10);
+    assert.equal(tr[0].faculty_pass_rate, 98);
+    assert.equal(tr[0].faculty_withdraw_rate, 5);
+});

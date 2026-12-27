@@ -8,12 +8,21 @@
     return rows.filter(row => ['faculty_id', 'course_id', 'instructor_id', 'academic_year', ...(ignoreSemester ? [] : ['semester_id'])].every(key => !filters[key] || filters[key] === 'all' || String(row[key]) === String(filters[key])));
   }
   function summarize(rows) {
-    return {enrollments: sum(rows, 'valid_enrollment_count'), classes: new Set(rows.map(r => r.section_id)).size,
+    const enrolled = sum(rows, 'valid_enrollment_count'), withdrawn = sum(rows, 'withdrawn_count');
+    const completed = sum(rows, 'completed_count'), passed = sum(rows, 'passed_count');
+    const gradeWeighted = rows.reduce((t, r) => t + (number(r.avg_final_grade) || 0) * (number(r.completed_count) || 0), 0);
+    return {enrollments: enrolled, classes: new Set(rows.map(r => r.section_id)).size,
+      totalCapacity: sum(rows, 'room_capacity'),
+      overSections: rows.filter(r => number(r.capacity_utilization_pct) > 100).length,
+      completed, passed, withdrawn,
+      passRate: ratio(passed, completed, 100),
+      withdrawRate: ratio(withdrawn, enrolled + withdrawn, 100),
+      avgFinalGrade: ratio(gradeWeighted, completed),
       responses: sum(rows, 'valid_response_count'), eligible: sum(rows, 'survey_eligible_count'),
       responseRate: ratio(sum(rows, 'valid_response_count'), sum(rows, 'survey_eligible_count'), 100),
       rating: ratio(sum(rows, 'rating_sum'), sum(rows, 'valid_rating_count')),
-      completion: ratio(sum(rows, 'completed_count'), sum(rows, 'completion_eligible_count'), 100),
-      capacity: ratio(sum(rows, 'valid_enrollment_count'), sum(rows, 'room_capacity'), 100)};
+      completion: ratio(completed, sum(rows, 'completion_eligible_count'), 100),
+      capacity: ratio(enrolled, sum(rows, 'room_capacity'), 100)};
   }
   /* Two honest ways to average ratings when sections differ in size:
      'response' pools every rating point (each student counts once, big sections weigh more);
@@ -151,11 +160,16 @@
       const overall = surveyComparison(ratings, periodRows, {excludeCourseIds: [course_id], weight}).find(q => q.question_id === 'OVERALL') || {};
       const sig = expansionSignal(trend, periodRows, overall.faculty ?? null, weight);
       const s = summarize(periodRows);
-      const overCap = periodRows.some(r => number(r.capacity_utilization_pct) > 100);
+      const overRows = periodRows.filter(r => number(r.capacity_utilization_pct) > 100);
+      const nearRows = periodRows.filter(r => number(r.capacity_utilization_pct) >= SIGNAL_RULES.fullUtilization && number(r.capacity_utilization_pct) <= 100);
+      const overCap = overRows.length > 0;
+      const maxSecRow = periodRows.slice().sort((a, b) => (number(b.capacity_utilization_pct) || 0) - (number(a.capacity_utilization_pct) || 0))[0] || null;
       return {
         course_id, course_code: info.course_code, course_name: info.course_name,
         faculty_id: info.faculty_id, faculty_name: info.faculty_name,
-        enrollments: s.enrollments, classes: s.classes, utilization: s.capacity,
+        enrollments: s.enrollments, capacity: sum(periodRows, 'room_capacity'), classes: s.classes, utilization: s.capacity,
+        over_count: overRows.length, near_count: nearRows.length,
+        max_section: maxSecRow ? {section_id: maxSecRow.section_id, enrollments: number(maxSecRow.valid_enrollment_count), capacity: number(maxSecRow.room_capacity), utilization: number(maxSecRow.capacity_utilization_pct)} : null,
         response_rate: s.responseRate, rating: overall.target ?? s.rating,
         peer_rating: overall.faculty ?? null,
         rating_gap: overall.target != null && overall.faculty != null ? overall.target - overall.faculty : null,
@@ -165,7 +179,66 @@
       };
     }).sort((a, b) => String(a.course_code).localeCompare(String(b.course_code)));
   }
-  const api = {number, sum, ratio, filterSections, summarize, courseRating, surveyComparison, courseTrend, instructorLoad, gradeComparison, expansionSignal, SIGNAL_RULES, gradeDistribution, compareThreshold, coursePortfolio};
+  /* Exact linear-interpolated quantiles (Min, Q1, Median, Q3, Max) for peer sections in the same faculty per semester. */
+  function quantile(sorted, p) {
+    if (!sorted.length) return null;
+    const idx = (sorted.length - 1) * p, lo = Math.floor(idx), hi = Math.ceil(idx);
+    return lo === hi ? sorted[lo] : sorted[lo] + (sorted[hi] - sorted[lo]) * (idx - lo);
+  }
+  function facultyRatingBoxes(sections, facultyId, excludeCourseId) {
+    const semesters = [...new Map(sections.map(r => [r.semester_id, r])).values()].sort((a, b) => a.semester_order - b.semester_order);
+    return semesters.map(sem => {
+      const vals = sections
+        .filter(r => r.semester_id === sem.semester_id && r.faculty_id === facultyId && r.course_id !== excludeCourseId && number(r.valid_rating_count) > 0)
+        .map(r => number(r.rating_sum) / number(r.valid_rating_count))
+        .sort((a, b) => a - b);
+      if (!vals.length) return {semester_id: sem.semester_id, n: 0, min: null, q1: null, median: null, q3: null, max: null};
+      return {semester_id: sem.semester_id, n: vals.length, min: vals[0], q1: quantile(vals, 0.25), median: quantile(vals, 0.5), q3: quantile(vals, 0.75), max: vals[vals.length - 1]};
+    });
+  }
+  /* Course-level rating vs final-grade scatter points for a comparison window. */
+  function courseOutcomesScatter(sections, periodIds) {
+    const periods = new Set(periodIds);
+    const courseIds = [...new Set(sections.map(r => r.course_id))];
+    return courseIds.map(course_id => {
+      const rows = sections.filter(r => r.course_id === course_id && periods.has(r.semester_id));
+      if (!rows.length) return null;
+      const info = rows[0];
+      const completed = sum(rows, 'completed_count'), passed = sum(rows, 'passed_count');
+      const enrolled = sum(rows, 'valid_enrollment_count'), withdrawn = sum(rows, 'withdrawn_count');
+      const gradeWeighted = rows.reduce((t, r) => t + (number(r.avg_final_grade) || 0) * (number(r.completed_count) || 0), 0);
+      return {
+        course_id, course_code: info.course_code, course_name: info.course_name,
+        faculty_id: info.faculty_id, faculty_name: info.faculty_name,
+        rating: ratio(sum(rows, 'rating_sum'), sum(rows, 'valid_rating_count')),
+        avg_final_grade: ratio(gradeWeighted, completed),
+        pass_rate: ratio(passed, completed, 100),
+        withdraw_rate: ratio(withdrawn, enrolled + withdrawn, 100),
+        completed_count: completed, enrollments: enrolled
+      };
+    }).filter(Boolean).sort((a, b) => String(a.course_code).localeCompare(String(b.course_code)));
+  }
+  /* 6-semester pass rate & withdrawal rate trend for a course against faculty peers (excluding the course). */
+  function courseOutcomeTrend(sections, filters) {
+    const semesters = [...new Map(sections.map(r => [r.semester_id, r])).values()].sort((a, b) => a.semester_order - b.semester_order);
+    const course = sections.find(r => r.course_id === filters.course_id);
+    if (!course) return [];
+    return semesters.map(sem => {
+      const rows = sections.filter(r => r.semester_id === sem.semester_id && r.course_id === filters.course_id && (!filters.instructor_id || filters.instructor_id === 'all' || r.instructor_id === filters.instructor_id));
+      const peers = sections.filter(r => r.semester_id === sem.semester_id && r.faculty_id === course.faculty_id && r.course_id !== filters.course_id);
+      const comp = sum(rows, 'completed_count'), pass = sum(rows, 'passed_count'), enr = sum(rows, 'valid_enrollment_count'), wd = sum(rows, 'withdrawn_count');
+      const pComp = sum(peers, 'completed_count'), pPass = sum(peers, 'passed_count'), pEnr = sum(peers, 'valid_enrollment_count'), pWd = sum(peers, 'withdrawn_count');
+      const gradeWeighted = rows.reduce((t, r) => t + (number(r.avg_final_grade) || 0) * (number(r.completed_count) || 0), 0);
+      return {
+        semester_id: sem.semester_id, semester_label: sem.semester_label, classes: rows.length,
+        pass_rate: ratio(pass, comp, 100), withdraw_rate: ratio(wd, enr + wd, 100),
+        avg_final_grade: ratio(gradeWeighted, comp),
+        faculty_pass_rate: ratio(pPass, pComp, 100), faculty_withdraw_rate: ratio(pWd, pEnr + pWd, 100),
+        withdrawn_count: wd, passed_count: pass, completed_count: comp
+      };
+    });
+  }
+  const api = {number, sum, ratio, filterSections, summarize, courseRating, surveyComparison, courseTrend, instructorLoad, gradeComparison, expansionSignal, SIGNAL_RULES, gradeDistribution, compareThreshold, coursePortfolio, facultyRatingBoxes, courseOutcomesScatter, courseOutcomeTrend};
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   root.HUSTAnalytics = api;
 })(typeof window === 'undefined' ? globalThis : window);
