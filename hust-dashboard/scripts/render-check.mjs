@@ -46,19 +46,67 @@ render('reference','reference_haui');
 assert(context.HUST_APP.exportRows.length===37,'HaUI selected unit has 37 item comparisons');
 context.HUST_APP.state.reference='uit';render('reference','reference_uit');
 assert(context.HUST_APP.exportRows.reduce((s,r)=>s+r.timetable_count,0)===31250,'UIT denominator remains course-registration opportunities');
+const uitRateSvg=(element('main').innerHTML.match(/<svg[^>]*aria-label="UIT tỷ lệ phản hồi theo đơn vị"[\s\S]*?<\/svg>/)||[''])[0];
+assert(uitRateSvg.includes('>100<') && !uitRateSvg.includes('>23<') && !uitRateSvg.includes('>92<'),'UIT percentage bar chart uses 0-100 round axis ticks');
+context.HUST_APP.state.reference='haui';render('reference','reference_haui');
+const hauiHtml=element('main').innerHTML;
+const hauiSvg=(hauiHtml.match(/<svg[^>]*aria-label="So sánh HaUI năm 2023"[\s\S]*?<\/svg>/)||[''])[0];
+assert(hauiSvg.includes('>70<') && hauiSvg.includes('>85<') && !hauiSvg.includes('>74<') && !hauiSvg.includes('>91<'),'HaUI dot plot uses even 5-point axis ticks');
+assert(!hauiHtml.includes('<i class="square"></i>Chỉ số cấp trường'),'HaUI legend matches actual benchmark mark');
+render('standards');
+const stdSvg=(element('main').innerHTML.match(/<svg[^>]*aria-label="Đối chiếu số công bố với ngưỡng chuẩn"[\s\S]*?<\/svg>/)||[''])[0];
+assert(stdSvg.includes('>0%<'),'Standards bullet chart marks 0% baseline explicitly');
 render('course');
 const courseRows=context.HUST_APP.exportRows;
 assert(courseRows.length===6 && courseRows.every(r=>r.data_classification==='SYNTHETIC_DEMO_NOT_HUST'),'Course Metrics default exports six classified semester rows');
 assert(element('main').innerHTML.includes('Giữ quy mô hiện tại') && element('main').innerHTML.includes('ưu tiên xem lại chất lượng'),'EC305 keeps size but is flagged below department peers');
 context.HUST_APP.state.course={faculty_id:'FAC01',course_id:'CRS004',instructor_id:'all',period:'recent'};render('course','course_cs204');
 assert(element('main').innerHTML.includes('Cân nhắc gộp hoặc giảm lớp'),'CS204 sustained decline produces a shrink signal');
+assert(!/[▲▼]\s*[+−±]/.test(element('main').innerHTML),'Course Metrics avoids double sign arrows like ▼ −51,9%');
+assert(element('main').innerHTML.includes('79%'),'CS204 KPI summary reconciles the 6-semester -79% decline shown on preset');
 context.HUST_APP.state.course={faculty_id:'FAC01',course_id:'CRS001',instructor_id:'all',period:'2024-2025-S2'};render('course','course_cs101');
 assert(element('main').innerHTML.includes('Cân nhắc mở thêm lớp'),'CS101 in 2024-2025 HK2 (94% full, demand not falling) produces an expand signal');
+context.HUST_APP.state.course={faculty_id:'FAC03',course_id:'CRS016',instructor_id:'all',period:'2024-2025-S1'};context.HUST_APP.render();
+assert(element('main').innerHTML.includes('40%'),'EN102 <40% response triggers explicit <40% warning badge');
+for (const preset of [
+    {faculty_id:'FAC02',course_id:'CRS013',instructor_id:'all',period:'recent'},
+    {faculty_id:'FAC01',course_id:'CRS004',instructor_id:'all',period:'recent'},
+    {faculty_id:'FAC01',course_id:'CRS001',instructor_id:'all',period:'2024-2025-S2'},
+    {faculty_id:'FAC03',course_id:'CRS016',instructor_id:'all',period:'2024-2025-S1'},
+    {faculty_id:'FAC03',course_id:'CRS018',instructor_id:'all',period:'recent'}
+]) {
+    context.HUST_APP.state.course={...preset,weight:'response'};context.HUST_APP.render();
+    const pSvg=(element('main').innerHTML.match(/<svg[^>]*aria-label="Tổng quan 20 học phần[\s\S]*?<\/svg>/)||[''])[0];
+    const lastCircle=pSvg.lastIndexOf('<circle');
+    const courseLabels=[...pSvg.matchAll(/<text[^>]*data-label-course="([^"]+)"[^>]*x="([^"]+)"[^>]*y="([^"]+)"[^>]*text-anchor="([^"]+)"[^>]*>([^<]+)<\/text>/g)];
+    assert(courseLabels.length>=3 && pSvg.indexOf('data-label-course=')>lastCircle,'Portfolio course labels render in a top layer above all circles');
+    const circles=[...pSvg.matchAll(/<circle[^>]*cx="([^"]+)"[^>]*cy="([^"]+)"[^>]*r="([^"]+)"/g)].map(m=>({x:+m[1],y:+m[2],r:+m[3]}));
+    const boxes=courseLabels.map(m=>{const x=+m[2],y=+m[3],anc=m[4],w=m[5].length*7.2;const x0=anc==='end'?x-w:anc==='middle'?x-w/2:x;return {code:m[1],x0,x1:x0+w,y0:y-10,y1:y+3};});
+    for(let i=0;i<boxes.length;i++){
+        for(let j=i+1;j<boxes.length;j++){
+            const a=boxes[i],b=boxes[j];
+            if(a.x0<b.x1&&a.x1>b.x0&&a.y0<b.y1&&a.y1>b.y0) throw new Error('Portfolio label overlap: '+a.code+' vs '+b.code);
+        }
+        for(const c of circles){
+            const b=boxes[i];
+            if(c.x+c.r-1.5>b.x0&&c.x-c.r+1.5<b.x1&&c.y+c.r-1.5>b.y0&&c.y-c.r+1.5<b.y1) throw new Error('Portfolio label-circle overlap on '+b.code);
+        }
+    }
+    if(preset.course_id==='CRS016') assert(/data-pick-course="CRS016"[\s\S]*?<circle[^>]*fill="#ffffff"/i.test(pSvg),'Selected low-response course keeps hollow fill');
+}
 for (const c of [...new Map(context.HUST_DATA.demo.sections.map(r=>[r.course_id,r])).values()]) {
     context.HUST_APP.state.course={faculty_id:c.faculty_id,course_id:c.course_id,instructor_id:'all',period:'recent',weight:'section'};context.HUST_APP.render();
     const html=element('main').innerHTML, all=context.HUST_DATA.demo.sections.filter(r=>r.course_id===c.course_id);
     const svgOf=label=>(html.match(new RegExp('<svg[^>]*aria-label="'+label+'[\\s\\S]*?</svg>'))||[''])[0];
-    const segments=(svgOf('Lượt đăng ký theo học kỳ').match(/<g><title>/g)||[]).length;
+    const enrSvg=svgOf('Lượt đăng ký theo học kỳ');
+    const segments=(enrSvg.match(/<g><title>/g)||[]).length;
+    const deptCircles=[...enrSvg.matchAll(/<circle[^>]*cx="([^"]+)"[^>]*cy="([^"]+)"[^>]*r="3"/g)].map(m=>({x:+m[1],y:+m[2]}));
+    const topTexts=[...enrSvg.matchAll(/<text class="halo" x="([^"]+)" y="([^"]+)"/g)].map(m=>({x:+m[1],y:+m[2]}));
+    for(const d of deptCircles){
+        for(const t of topTexts){
+            if(Math.abs(d.x-t.x)<5 && Math.abs(d.y-(t.y-4))<8) throw new Error('Enrollment label hits benchmark dot in '+c.course_code);
+        }
+    }
     const dots=(svgOf('Điểm đánh giá từng lớp').match(/<circle[^>]*fill="#9dc3e6"/g)||[]).length;
     const recent=[...new Set(all.map(r=>r.semester_order))].sort((a,b)=>a-b).slice(-2);
     const meters=(html.match(/class="meter-row"/g)||[]).length;

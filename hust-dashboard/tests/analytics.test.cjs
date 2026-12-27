@@ -128,3 +128,14 @@ test('course trend keeps every section of a semester, whatever the section count
     assert.equal(trend[1].rating, (5 + 3 + 4) / 3);
     assert.equal(trend[1].rating_pooled, 250/70);
 });
+
+test('expansion signal distinguishes <40% severe low-response warning from <50% Chapter 2 threshold', () => {
+    const trend = [{academic_year:'Y1',classes:1,enrollments:100},{academic_year:'Y2',classes:1,enrollments:100}];
+    const mkRow = (resp, elig) => [{valid_enrollment_count:elig,room_capacity:50,capacity_utilization_pct:70,rating_sum:resp*4,valid_rating_count:resp,valid_response_count:resp,survey_eligible_count:elig}];
+    assert.equal(A.SIGNAL_RULES.warnResponseRate, 40);
+    const mild = A.expansionSignal(trend, mkRow(22, 50), 4.0); // 44% -> <50% only
+    assert.deepEqual(mild.flags, ['low_response']);
+    const severe = A.expansionSignal(trend, mkRow(15, 50), 4.0); // 30% -> <50% and <40%
+    assert.ok(severe.flags.includes('low_response'));
+    assert.ok(severe.flags.includes('very_low_response'));
+});

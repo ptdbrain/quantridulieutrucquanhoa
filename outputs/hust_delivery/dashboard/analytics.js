@@ -102,7 +102,7 @@
     });
   }
   /* Transparent rule of thumb for the department-head question "open more sections or not". Thresholds are returned with the result. */
-  const SIGNAL_RULES = {fullUtilization: 90, lowUtilization: 60, declinePct: -15, ratingGap: -0.3, minResponseRate: 50};
+  const SIGNAL_RULES = {fullUtilization: 90, lowUtilization: 60, declinePct: -15, ratingGap: -0.3, minResponseRate: 50, warnResponseRate: 40};
   function expansionSignal(trend, comparisonRows, peerRating = null, weight = 'response') {
     const taught = trend.filter(r => r.classes > 0);
     const latest = taught[taught.length - 1];
@@ -122,6 +122,7 @@
     if (utilization !== null && utilization >= SIGNAL_RULES.fullUtilization && (yoy === null || yoy >= 0)) code = 'expand';
     else if ((yoy !== null && yoy <= SIGNAL_RULES.declinePct) || (utilization !== null && utilization < SIGNAL_RULES.lowUtilization)) code = 'shrink';
     if (responseRate !== null && responseRate < SIGNAL_RULES.minResponseRate) flags.push('low_response');
+    if (responseRate !== null && responseRate < SIGNAL_RULES.warnResponseRate) flags.push('very_low_response');
     if (rating !== null && peerRating !== null && rating - peerRating <= SIGNAL_RULES.ratingGap) flags.push('below_peers');
     return {code, yoy_pct: yoy, last_year: lastYear, prior_year: priorYear || null, utilization, full_sections: fullSections, sections: comparisonRows.length, rating, peer_rating: peerRating, response_rate: responseRate, flags, rules: SIGNAL_RULES};
   }
