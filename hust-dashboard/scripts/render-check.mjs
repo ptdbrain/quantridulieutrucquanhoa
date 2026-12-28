@@ -56,13 +56,39 @@ assert(!hauiHtml.includes('<i class="square"></i>Chỉ số cấp trường'),'H
 render('standards');
 const stdSvg=(element('main').innerHTML.match(/<svg[^>]*aria-label="Đối chiếu số công bố với ngưỡng chuẩn"[\s\S]*?<\/svg>/)||[''])[0];
 assert(stdSvg.includes('>0%<'),'Standards bullet chart marks 0% baseline explicitly');
+/* Step 01: Macro Portfolio Overview checks */
+render('portfolio');
+assert(context.HUST_APP.exportRows.length===20 && context.HUST_APP.exportRows.every(r=>r.data_classification==='SYNTHETIC_DEMO_NOT_HUST'),'Step 01 Portfolio exports 20 classified HUST course rows');
+const top10OvCols=(element('main').innerHTML.match(/class="col-pick"/g)||[]).length;
+assert(top10OvCols===10 && element('main').innerHTML.includes('Biểu đồ cột ngang xếp hạng các học phần') && !element('main').innerHTML.includes('rotate(-40'),'Step 01 Top 10 mode renders 10 horizontal ranking bars without angled text');
+context.HUST_APP.state.portfolioTab='all';context.HUST_APP.render();
+const allOvCols=(element('main').innerHTML.match(/class="col-pick"/g)||[]).length;
+assert(allOvCols===20 && !element('main').innerHTML.includes('rotate(-40'),'Step 01 All-20 mode renders all 20 courses horizontally without angled text');
+const allHeatRows=(element('main').innerHTML.match(/<g class="heat-row"/g)||[]).length;
+const richRows=(element('main').innerHTML.match(/class="tr-pick/g)||[]).length;
+const dataBars=(element('main').innerHTML.match(/class="dbar-fill"/g)||[]).length;
+const tableSparks=(element('main').innerHTML.match(/class="table-spark"/g)||[]).length;
+assert(allHeatRows===20 && richRows===20 && dataBars===100 && tableSparks===20,'Step 01 renders 20-row Q01-Q05 Heatmap and 20-row Rich Data Table with 100 Data Bars & 20 Sparklines');
+context.HUST_APP.state.portfolio.faculty_id='FAC01';context.HUST_APP.render();
+const facOvCols=(element('main').innerHTML.match(/class="col-pick"/g)||[]).length;
+const facHeatRows=(element('main').innerHTML.match(/<g class="heat-row"/g)||[]).length;
+assert(facOvCols===7 && facHeatRows===7,'Step 01 unit filter scopes Ranking and Heatmap together to 7 CNTT&TT courses');
+context.HUST_APP.state.portfolio={faculty_id:'all',period:'recent'};context.HUST_APP.state.portfolioTab='top10';
+for (const m of ['rating','enrollments','utilization','fail','withdraw']) {
+    context.HUST_APP.state.portfolioMetric=m;context.HUST_APP.render();
+    assert(!element('main').innerHTML.includes('NaN'),'Step 01 metric '+m+' renders cleanly without NaN');
+}
+context.HUST_APP.state.portfolioMetric='rating';
+
+/* Step 02: Single-Course Deep Dive checks (zero duplication with Step 01!) */
 render('course');
 const courseRows=context.HUST_APP.exportRows;
-assert(courseRows.length===6 && courseRows.every(r=>r.data_classification==='SYNTHETIC_DEMO_NOT_HUST'),'Course Metrics default exports six classified semester rows');
-assert(element('main').innerHTML.includes('IT3011') && element('main').innerHTML.includes('Cấu trúc dữ liệu và thuật toán') && element('main').innerHTML.includes('Trường Công nghệ Thông tin và Truyền thông') && element('main').innerHTML.includes('Giữ quy mô hiện tại') && element('main').innerHTML.includes('Chất lượng giảng dạy &amp; học tập ổn định'),'Default course IT3011 (Cấu trúc dữ liệu và thuật toán, Trường CNTT&TT) renders cleanly with balanced status');
-assert(element('main').innerHTML.includes('Tỷ lệ đăng ký lớp') && element('main').innerHTML.includes('Tỷ lệ trượt môn') && element('main').innerHTML.includes('Tỷ lệ hủy học phần') && element('main').innerHTML.includes('/ 4') && !/\/\s*5(?!\d)/.test(element('main').innerHTML) && !element('main').innerHTML.includes('Phản hồi &lt; 50%'),'HUST 1-4 rating scale, registration, fail rate, and withdrawal rate KPIs render cleanly');
-assert(!/PGS\.TS\.|TS\.|ThS\.|course-instructor_id|Phân công số lớp/.test(element('main').innerHTML),'All personal instructor names, instructor filter, and instructor workload blocks are hidden as requested');
-assert(element('main').innerHTML.includes('Đường xu hướng phổ điểm'),'Grade distribution chart includes smooth distribution trend curve');
+assert(courseRows.length===6 && courseRows.every(r=>r.data_classification==='SYNTHETIC_DEMO_NOT_HUST'),'Step 02 Course Deep Dive exports six classified semester rows');
+assert(element('main').innerHTML.includes('IT3011') && element('main').innerHTML.includes('Cấu trúc dữ liệu và thuật toán') && element('main').innerHTML.includes('Giữ quy mô hiện tại') && element('main').innerHTML.includes('Chất lượng giảng dạy &amp; học tập ổn định'),'Step 02 default IT3011 renders cleanly with balanced status');
+assert(!element('main').innerHTML.includes('Biểu đồ nhiệt (Heatmap)') && !element('main').innerHTML.includes('Bảng tổng hợp chỉ số học phần') && !element('main').innerHTML.includes('class="col-pick"'),'Step 02 has zero duplicate macro widgets (no multi-course overview, heatmap, or 20-course table)');
+assert(element('main').innerHTML.includes('Tỷ lệ đăng ký lớp') && element('main').innerHTML.includes('Tỷ lệ trượt môn') && element('main').innerHTML.includes('Tỷ lệ hủy học phần') && element('main').innerHTML.includes('/ 5') && !/\/\s*4(?!\d)/.test(element('main').innerHTML) && !element('main').innerHTML.includes('Phản hồi &lt; 50%'),'Step 02 renders 1-5 rating scale, registration, fail rate, and withdrawal rate KPIs');
+assert(!/PGS\.TS\.|TS\.|ThS\.|course-instructor_id|Phân công số lớp/.test(element('main').innerHTML),'All personal instructor names, instructor filter, and instructor workload blocks are hidden');
+assert(element('main').innerHTML.includes('Đường xu hướng phổ điểm') && element('main').innerHTML.includes('Biểu đồ Pareto') && element('main').innerHTML.includes('Mốc Pareto 80%') && element('main').innerHTML.includes('Xu hướng tỷ lệ trượt môn') && element('main').innerHTML.includes('Xu hướng tỷ lệ hủy học phần'),'Step 02 renders grade distribution curve, 80/20 Pareto root-cause chart, and all 4 6-semester trends');
 context.HUST_APP.state.course={faculty_id:'FAC02',course_id:'CRS013',instructor_id:'all',period:'recent'};render('course','course_em3130');
 assert(element('main').innerHTML.includes('EM3130') && element('main').innerHTML.includes('Trường Kinh tế') && element('main').innerHTML.includes('Giữ quy mô hiện tại') && element('main').innerHTML.includes('Ưu tiên xem lại chất lượng giảng dạy'),'EM3130 (Kinh tế lượng) keeps size but is flagged below unit peers');
 context.HUST_APP.state.course={faculty_id:'FAC01',course_id:'CRS004',instructor_id:'all',period:'recent'};render('course','course_it3030');
@@ -73,27 +99,9 @@ context.HUST_APP.state.course={faculty_id:'FAC01',course_id:'CRS001',instructor_
 assert(element('main').innerHTML.includes('Cân nhắc mở thêm lớp') && element('main').innerHTML.includes('IT1110'),'IT1110 in 2024-2025 HK2 (94% full, demand not falling) produces an expand signal');
 context.HUST_APP.state.course={faculty_id:'FAC03',course_id:'CRS018',instructor_id:'all',period:'recent'};context.HUST_APP.render();
 assert(element('main').innerHTML.includes('EE2021') && element('main').innerHTML.includes('Theo dõi độ khó'),'EE2021 (Lý thuyết mạch điện I) flags low pass rate (<85%) for academic support');
-context.HUST_APP.state.course={faculty_id:'FAC01',course_id:'CRS002',instructor_id:'all',period:'recent',weight:'response'};
-context.HUST_APP.state.course={faculty_id:'FAC02',course_id:'CRS013',instructor_id:'all',period:'recent',weight:'response'};
-context.HUST_APP.state.portfolioTab='all';context.HUST_APP.render();
-const allOvCols=(element('main').innerHTML.match(/class="col-pick"/g)||[]).length;
-assert(allOvCols===20,'Overview vertical column chart renders all 20 courses in all-courses scope');
-context.HUST_APP.state.portfolioTab='faculty';context.HUST_APP.render();
-const facOvCols=(element('main').innerHTML.match(/class="col-pick"/g)||[]).length;
-assert(facOvCols===7 && !element('main').innerHTML.includes('cần lưu ý'),'Overview scope only offers faculty and institution without confusing attention group');
-for (const m of ['rating','enrollments','utilization']) {
-    context.HUST_APP.state.portfolioMetric=m;context.HUST_APP.render();
-    assert(!element('main').innerHTML.includes('NaN'),'Overview metric '+m+' renders cleanly without NaN');
-}
-context.HUST_APP.state.portfolioMetric='rating';
+context.HUST_APP.state.course={faculty_id:'FAC01',course_id:'CRS002',instructor_id:'all',period:'recent',weight:'response'};context.HUST_APP.render();
 assert(!element('main').innerHTML.includes('synthetic-banner') && !element('main').innerHTML.includes('preset-bar'),'Yellow synthetic banner and quick presets are removed as requested');
-assert(!element('navigation').innerHTML.includes('Tham chiếu Việt Nam') && !element('navigation').innerHTML.includes('Khảo sát & đầu ra') && element('navigation').innerHTML.includes('Tổng quan & chuẩn HUST'),'Sidebar keeps concise 2-step HUST analytical journey and removes graduate/reference links');
-const heatRows=(element('main').innerHTML.match(/<g class="heat-row"/g)||[]).length;
-assert(heatRows===7 && element('main').innerHTML.includes('Biểu đồ nhiệt (Heatmap)') && element('main').innerHTML.includes('Biểu đồ Pareto') && element('main').innerHTML.includes('Mốc Pareto 80%') && !element('main').innerHTML.includes('Điểm đánh giá theo từng tiêu chí (Q01–Q05)') && element('main').innerHTML.includes('Xu hướng tỷ lệ trượt môn') && element('main').innerHTML.includes('Xu hướng tỷ lệ hủy học phần'),'Zero duplicate Q01-Q05 chart: Section 2 pairs Q01-Q05 Heatmap with 80/20 Pareto root-cause chart');
-context.HUST_APP.state.compareScope='all';context.HUST_APP.render();
-const allHeatRows=(element('main').innerHTML.match(/<g class="heat-row"/g)||[]).length;
-assert(allHeatRows===20 && element('main').innerHTML.includes('EE2021') && element('main').innerHTML.includes('EM3130'),'Heatmap all-HUST scope renders all 20 courses across Q01-Q05');
-context.HUST_APP.state.compareScope='faculty';
+assert(element('navigation').innerHTML.includes('Toàn cảnh học phần') && element('navigation').innerHTML.includes('Chi tiết học phần') && !element('navigation').innerHTML.includes('Tham chiếu Việt Nam') && !element('navigation').innerHTML.includes('Khảo sát & đầu ra') && !element('navigation').innerHTML.includes('Tổng quan & chuẩn HUST'),'Sidebar presents clean 2-step flow: 01 Toàn cảnh học phần -> 02 Chi tiết học phần -> Nguồn & dữ liệu');
 for (const c of [...new Map(context.HUST_DATA.demo.sections.map(r=>[r.course_id,r])).values()]) {
     context.HUST_APP.state.course={faculty_id:c.faculty_id,course_id:c.course_id,instructor_id:'all',period:'recent',weight:'section'};context.HUST_APP.render();
     const html=element('main').innerHTML, all=context.HUST_DATA.demo.sections.filter(r=>r.course_id===c.course_id);

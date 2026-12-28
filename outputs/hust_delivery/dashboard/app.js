@@ -30,6 +30,44 @@
         CRS019: {code: 'EE2000', name: 'Tín hiệu và hệ thống'},
         CRS020: {code: 'EE3410', name: 'Điện tử công suất'}
     };
+    const SURVEY_CRITERIA = {
+        Q01: {
+            code: 'TC1',
+            short: 'Nội dung môn',
+            title: 'Đề cương & nội dung học phần',
+            desc: 'Chuẩn đầu ra phổ biến rõ từ đầu kỳ; kiến thức hệ thống, cập nhật và vừa sức theo số tín chỉ.'
+        },
+        Q02: {
+            code: 'TC2',
+            short: 'Phương pháp dạy',
+            title: 'Phương pháp giảng dạy & truyền đạt',
+            desc: 'Bài giảng trình bày mạch lạc, dễ hiểu; gắn kết rõ lý thuyết với ví dụ và bài toán thực tế.'
+        },
+        Q03: {
+            code: 'TC3',
+            short: 'Tạo hứng thú',
+            title: 'Tương tác & tạo hứng thú học tập',
+            desc: 'Giờ học khuyến khích trao đổi, giải đáp thắc mắc kịp thời và khơi gợi động lực tự học.'
+        },
+        Q04: {
+            code: 'TC4',
+            short: 'Học liệu & slide',
+            title: 'Giáo trình, slide & học liệu thực hành',
+            desc: 'Slide bài giảng, tài liệu tham khảo và hướng dẫn bài tập/thí nghiệm đầy đủ, dễ tra cứu.'
+        },
+        Q05: {
+            code: 'TC5',
+            short: 'Kiểm tra & thi',
+            title: 'Kiểm tra, chấm điểm & đánh giá',
+            desc: 'Trọng số điểm quá trình – cuối kỳ công khai; đề thi công bằng, bám sát chuẩn đầu ra.'
+        },
+        OVERALL: {
+            code: 'Tổng TB',
+            short: 'TB 5 tiêu chí',
+            title: 'Điểm trung bình tổng hợp 5 tiêu chí',
+            desc: 'Trung bình cộng điểm phản hồi của sinh viên trên 5 tiêu chí khảo sát (thang Likert 1–5).'
+        }
+    };
     if (D && D.demo && !D.demo._hustMapped) {
         for (const list of [D.demo.sections, D.demo.survey, D.demo.grades]) {
             if (!Array.isArray(list)) continue;
@@ -39,22 +77,59 @@
                     row.course_code = HUST_COURSES[row.course_id].code;
                     row.course_name = HUST_COURSES[row.course_id].name;
                 }
+                if (row.question_id && SURVEY_CRITERIA[row.question_id]) {
+                    row.question_text = SURVEY_CRITERIA[row.question_id].title + ': ' + SURVEY_CRITERIA[row.question_id].desc;
+                }
             }
         }
-        /* Convert 1-5 evaluation ratings linearly to HUST's official 1-4 scale: r4 = 1 + 0.75 * (r5 - 1). */
-        for (const row of (D.demo.sections || [])) {
-            const n = Number(row.valid_rating_count) || 0;
-            row.rating_sum = 0.25 * n + 0.75 * (Number(row.rating_sum) || 0);
-            row.overall_avg_rating = n > 0 ? row.rating_sum / n : null;
+        /* Expressive 1-5 evaluation scale with realistic spread across courses, semesters, sections, and Q01-Q05 criteria. */
+        const COURSE_DELTA = {
+            CRS007: 0.24, CRS003: 0.12, CRS002: -0.04, CRS006: -0.24, CRS001: -0.28, CRS005: -0.50, CRS004: -0.90,
+            CRS012: 0.24, CRS011: 0.08, CRS008: -0.06, CRS014: -0.24, CRS009: -0.32, CRS010: -0.48, CRS013: -0.14,
+            CRS019: 0.22, CRS015: 0.04, CRS020: -0.14, CRS018: -0.10, CRS016: -0.34, CRS017: -0.72
+        };
+        const Q_BASE = {Q01: 0.16, Q02: 0.12, Q03: -0.25, Q04: 0.10, Q05: -0.13};
+        const secHash = s => {let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 997; return h / 997;};
+        const surveyBySec = new Map();
+        for (const r of (D.demo.survey || [])) {
+            if (!surveyBySec.has(r.section_id)) surveyBySec.set(r.section_id, []);
+            surveyBySec.get(r.section_id).push(r);
         }
-        for (const row of (D.demo.survey || [])) {
-            const n = Number(row.section_valid_rating_count) || 0;
-            row.section_rating_sum = 0.25 * n + 0.75 * (Number(row.section_rating_sum) || 0);
-            row.section_avg_rating = n > 0 ? row.section_rating_sum / n : null;
+        for (const sec of (D.demo.sections || [])) {
+            const ord = Number(sec.semester_order) || 1;
+            const slope = sec.course_id === 'CRS002' ? (ord - 4.5) * 0.075
+                : sec.course_id === 'CRS004' ? -(ord - 3.5) * 0.05
+                : (secHash(sec.course_id) - 0.5) * 0.04 * (ord - 3.5);
+            const secJ = (secHash(sec.section_id) - 0.5) * 0.26;
+            const delta = (COURSE_DELTA[sec.course_id] || 0) + slope + secJ;
+            const sRows = surveyBySec.get(sec.section_id) || [];
+            const qRows = sRows.filter(r => r.question_id !== 'OVERALL');
+            const rawTw = qRows.map(r => (secHash(sec.course_id + '|' + r.question_id) - 0.5) * 0.26 + (Q_BASE[r.question_id] || 0));
+            const twMean = rawTw.reduce((a, b) => a + b, 0) / (rawTw.length || 1);
+            let tSum = 0, tCnt = 0;
+            qRows.forEach((r, idx) => {
+                const cnt = Number(r.section_valid_rating_count) || 0;
+                const old = cnt > 0 ? Number(r.section_rating_sum) / cnt : 4.0;
+                const nv = Math.max(1.4, Math.min(4.92, old + delta + (rawTw[idx] - twMean)));
+                r.section_rating_sum = nv * cnt;
+                r.section_avg_rating = nv;
+                tSum += r.section_rating_sum;
+                tCnt += cnt;
+            });
+            const ovRow = sRows.find(r => r.question_id === 'OVERALL');
+            if (ovRow && tCnt > 0) {
+                const ovCnt = Number(ovRow.section_valid_rating_count) || tCnt;
+                ovRow.section_avg_rating = tSum / tCnt;
+                ovRow.section_rating_sum = ovRow.section_avg_rating * ovCnt;
+            }
+            if (tCnt > 0) {
+                const scCnt = Number(sec.valid_rating_count) || tCnt;
+                sec.overall_avg_rating = tSum / tCnt;
+                sec.rating_sum = sec.overall_avg_rating * scCnt;
+            }
         }
         /* Calibrate pass rates (~86-92% for core HUST courses, ~95% Project, ~80% tough EE2021)
            and realistic lower withdrawal rates (~1-3%) while keeping section totals & A-F sums 100% consistent. */
-        const secHash = s => {let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) % 997; return h / 997;};
         const gradesBySec = new Map();
         for (const g of (D.demo.grades || [])) {
             if (!gradesBySec.has(g.section_id)) gradesBySec.set(g.section_id, {});
@@ -94,10 +169,10 @@
     }
     const shortSchool = (facultyId, fallback = 'đơn vị') => HUST_SCHOOLS[facultyId]?.short || fallback;
     const main = document.getElementById('main');
-    /* Cohesive 2-step analytical journey: Course/Class/Faculty micro view -> HUST institution macro & standards -> Sources. */
+    /* 2-step Shneiderman BI flow: 01 Macro Portfolio Overview (20 courses) -> click to drill down -> 02 Single-Course Deep Dive -> Sources. */
     const routes = [
-        ['course', '01', 'Phân tích học phần'],
-        ['overview', '02', 'Tổng quan & chuẩn HUST'],
+        ['portfolio', '01', 'Toàn cảnh học phần'],
+        ['course', '02', 'Chi tiết học phần'],
         ['sources', '⊞', 'Nguồn & dữ liệu']
     ];
     function pageBridge(prevId, nextId) {
@@ -107,7 +182,8 @@
         return `<nav class="page-bridge" aria-label="Điều hướng mạch phân tích">${prev}${next}</nav>`;
     }
     const COURSE_DEFAULT = {faculty_id: 'FAC01', course_id: 'CRS002', instructor_id: 'all', period: 'recent', weight: 'response'};
-    const state = {view: 'course', standardGroup: 'all', graduateGroup: 'job_alignment', reference: 'haui', referenceUnit: 'CNTT', referenceDomain: 'all', sourceSearch: '', portfolioTab: 'faculty', portfolioMetric: 'rating', compareScope: 'faculty', course: {...COURSE_DEFAULT}};
+    const PORTFOLIO_DEFAULT = {faculty_id: 'all', period: 'recent'};
+    const state = {view: 'portfolio', standardGroup: 'all', graduateGroup: 'job_alignment', reference: 'haui', referenceUnit: 'CNTT', referenceDomain: 'all', sourceSearch: '', portfolioTab: 'top10', portfolioMetric: 'rating', compareScope: 'all', tableScope: 'all', portfolio: {...PORTFOLIO_DEFAULT}, course: {...COURSE_DEFAULT}};
     let currentExport = [], currentExportName = 'hust_public_metrics';
     const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
     const fmt = (value, digits = 0) => value === null || value === undefined || Number.isNaN(Number(value)) ? '—' : Number(value).toLocaleString('vi-VN', {maximumFractionDigits: digits, minimumFractionDigits: digits});
@@ -305,73 +381,142 @@
     function statTile(label, value, unit, statusBadge, note, spark = '', valueTone = '') {
         return `<article class="kpi kpi-v2"><div class="kpi-label">${esc(label)}</div><div class="kpi-row"><div class="kpi-value${valueTone ? ' tone-' + valueTone : ''}">${esc(value)}<small>${esc(unit)}</small></div>${spark}</div>${statusBadge ? `<div class="kpi-status">${statusBadge}</div>` : ''}<div class="kpi-note">${note}</div></article>`;
     }
-    /* Overview: Vertical Column Chart with Reference Line (switchable across rating / enrollments / class registration rate). */
-    function overviewColumnChart(items, selectedCourseId, selectedCode, metricKey, scopeKey, unitShort = 'đơn vị') {
-        if (!items.length) return '<div class="empty">Không có học phần trong phạm vi đã chọn.</div>';
-        const many = items.length > 9;
-        const width = Math.max(660, chartWidth()), height = many ? 304 : 294;
-        const left = 48, right = 112, top = 40, bottom = many ? 226 : 218;
-        const valOf = c => metricKey === 'enrollments' ? (c.enrollments || 0) : metricKey === 'utilization' ? (c.utilization || 0) : (c.rating || 0);
-        const rawMax = Math.max(...items.map(valOf), 1);
-        const axis = metricKey === 'rating' ? {max: 4, ticks: [0, 1, 2, 3, 4]} : metricKey === 'utilization' ? {max: Math.max(110, Math.ceil(rawMax / 20) * 20), ticks: [0, 25, 50, 75, 100, ...(rawMax > 100 ? [120] : [])]} : niceAxis(rawMax * 1.15);
-        const max = axis.max, plotW = width - left - right, plotH = bottom - top;
-        const band = plotW / items.length, colW = Math.min(many ? 24 : 48, band * .62);
-        const angled = many || band < 52;
-        const cx = i => left + band * i + band / 2, y = v => bottom - clamp(v, 0, max) / max * plotH;
-        const refVal = metricKey === 'utilization' ? 100 : items.reduce((s, c) => s + valOf(c), 0) / items.length;
-        const scopeWord = scopeKey === 'all' ? 'TB toàn ĐH' : 'TB đơn vị';
-        const refLabel = metricKey === 'utilization' ? 'Mức 100%' : scopeWord + ': ' + (metricKey === 'rating' ? fmt(refVal, 2) : fmt(refVal, 0));
-        const grid = axis.ticks.filter(v => v <= max).map(v => `<line x1="${left}" x2="${width - right}" y1="${y(v)}" y2="${y(v)}" stroke="${C.grid}"/><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end" fill="${C.axis}" font-size="11">${metricKey === 'utilization' ? fmt(v) + '%' : fmt(v, metricKey === 'rating' ? 1 : 0)}</text>`).join('');
-        const colorOf = c => {
-            if (c.course_id === selectedCourseId) return C.blue;
-            if (metricKey === 'rating') {
-                return c.flags.includes('below_peers') ? C.alert : '#7b8fa6';
-            }
-            if (metricKey === 'enrollments') {
-                return (c.yoy_pct !== null && c.yoy_pct <= A.SIGNAL_RULES.declinePct) ? C.alert : '#7b8fa6';
-            }
-            if (c.flags.includes('over_capacity') || (c.utilization || 0) > 100) return C.alert;
-            if ((c.utilization || 0) >= A.SIGNAL_RULES.fullUtilization) return '#d97706';
-            return '#7b8fa6';
-        };
-        const bars = items.map((c, i) => {
-            const v = valOf(c), selected = c.course_id === selectedCourseId, fill = colorOf(c);
-            const bx = cx(i) - colW / 2, by = y(v), bh = Math.max(2, bottom - by);
+    /* Overview helpers shared by Vertical Column Chart (unit scope) and Horizontal Ranking Bar Chart (Top 10 / All 20). */
+    function overviewMetricValue(c, metricKey) {
+        if (metricKey === 'enrollments') return c.enrollments || 0;
+        if (metricKey === 'utilization') return c.utilization || 0;
+        if (metricKey === 'fail') return c.fail_rate || 0;
+        if (metricKey === 'withdraw') return c.withdraw_rate || 0;
+        return c.rating || 0;
+    }
+    function overviewMetricColor(c, selectedCourseId, metricKey) {
+        if (c.course_id === selectedCourseId) return C.blue;
+        if (metricKey === 'rating') return c.flags.includes('below_peers') ? C.alert : '#7b8fa6';
+        if (metricKey === 'enrollments') return (c.yoy_pct !== null && c.yoy_pct <= A.SIGNAL_RULES.declinePct) ? C.alert : '#7b8fa6';
+        if (metricKey === 'fail') return (c.fail_rate || 0) > 15 ? C.alert : (c.fail_rate || 0) > 12 ? '#d97706' : '#7b8fa6';
+        if (metricKey === 'withdraw') return (c.withdraw_rate || 0) >= 3.0 ? C.alert : (c.withdraw_rate || 0) >= 2.3 ? '#d97706' : '#7b8fa6';
+        if (c.flags.includes('over_capacity') || (c.utilization || 0) > 100) return C.alert;
+        if ((c.utilization || 0) >= A.SIGNAL_RULES.fullUtilization) return '#d97706';
+        return '#7b8fa6';
+    }
+    function overviewMetricFormat(v, metricKey, compact = false) {
+        if (metricKey === 'rating') return fmt(v, compact ? 1 : 2);
+        if (metricKey === 'enrollments') return fmt(v, 0);
+        if (metricKey === 'utilization') return fmt(v, compact ? 0 : 1) + '%';
+        return fmt(v, 1) + '%';
+    }
+    function overviewMetricTooltip(c, metricKey) {
+        if (metricKey === 'utilization') {
             const remSeats = (c.capacity || 0) - (c.enrollments || 0);
             const seatStatus = remSeats < 0 ? `vượt ${fmt(Math.abs(remSeats))} chỉ tiêu` : remSeats === 0 ? 'đủ 100% chỉ tiêu' : `còn trống ${fmt(remSeats)} chỗ`;
             const secSummary = c.over_count > 0
                 ? `${c.over_count} lớp vượt chỉ tiêu (>100%)${c.near_count > 0 ? `, ${c.near_count} lớp gần đủ (90–100%)` : ''}`
                 : c.near_count > 0 ? `${c.near_count} lớp gần đủ chỉ tiêu (90–100%), chưa vượt mức` : 'Tất cả các lớp đều dưới 90% chỉ tiêu';
             const maxSecLine = c.max_section ? `\nLớp cao nhất: ${c.max_section.section_id} (${fmt(c.max_section.enrollments)}/${fmt(c.max_section.capacity)} chỉ tiêu · ${fmt(c.max_section.utilization, 1)}%)` : '';
-            const tip = metricKey === 'utilization'
-                ? `${c.course_code} · ${c.course_name} (${c.classes} lớp)\nTỷ lệ đăng ký lớp: ${fmt(c.utilization, 1)}% (${fmt(c.enrollments)} / ${fmt(c.capacity)} chỉ tiêu · ${seatStatus})${maxSecLine}\nPhân loại: ${secSummary}\nNhấn vào cột để xem chi tiết từng lớp`
-                : `${c.course_code} · ${c.course_name} (${shortSchool(c.faculty_id, c.faculty_name)})\nĐiểm đánh giá: ${fmt(c.rating, 2)}/4 (so đơn vị ${signed(c.rating_gap, 2)})\nLượt đăng ký: ${fmt(c.enrollments)} lượt (${c.yoy_pct === null ? '—' : signed(c.yoy_pct, 1) + '%'} so năm trước)\nTỷ lệ đăng ký lớp: ${fmt(c.utilization, 1)}% (${fmt(c.enrollments)}/${fmt(c.capacity)} chỉ tiêu)\nNhấn vào cột để xem chi tiết`;
+            return `${c.course_code} · ${c.course_name} (${c.classes} lớp)\nTỷ lệ đăng ký lớp: ${fmt(c.utilization, 1)}% (${fmt(c.enrollments)} / ${fmt(c.capacity)} chỉ tiêu · ${seatStatus})${maxSecLine}\nPhân loại: ${secSummary}\nNhấn để xem chi tiết từng lớp`;
+        }
+        return `${c.course_code} · ${c.course_name} (${shortSchool(c.faculty_id, c.faculty_name)})\nSV đánh giá môn: ${fmt(c.rating, 2)}/5 (so đơn vị ${signed(c.rating_gap, 2)})\nTỷ lệ đăng ký lớp: ${fmt(c.utilization, 1)}% (${fmt(c.enrollments)}/${fmt(c.capacity)} chỉ tiêu)\nTrượt điểm F: ${fmt(c.fail_rate, 1)}% · Hủy môn: ${fmt(c.withdraw_rate, 1)}% · Điểm thi TB: ${fmt(c.avg_final_grade, 2)}/10\nNhấn để chuyển sang học phần này`;
+    }
+    function overviewMetricMeta(metricKey, selectedCode, unitShort, isHorizontal = false) {
+        if (metricKey === 'rating') return {
+            desc: isHorizontal ? 'Xếp hạng từ học phần có điểm sinh viên đánh giá thấp nhất cần ưu tiên rà soát trước (thang 1–5, không phải điểm thi).' : 'Điểm khảo sát trung bình của sinh viên chấm cho từng học phần (thang 1–5, không phải điểm thi của SV).',
+            legend: [['bar', C.blue, 'Học phần ' + esc(selectedCode)], ['bar', C.alert, 'Thấp hơn ' + esc(unitShort) + ' ≥ 0,3'], ['bar', '#7b8fa6', 'Đạt mức ổn định']]
+        };
+        if (metricKey === 'enrollments') return {
+            desc: 'Tổng số lượt sinh viên đăng ký học của từng học phần trong kỳ đối chiếu.',
+            legend: [['bar', C.blue, 'Học phần ' + esc(selectedCode)], ['bar', C.alert, 'Giảm ≥ 15% so năm trước'], ['bar', '#7b8fa6', 'Ổn định / Tăng']]
+        };
+        if (metricKey === 'fail') return {
+            desc: 'Xếp hạng tỷ lệ sinh viên trượt môn (điểm F trên tổng SV hoàn thành, %).',
+            legend: [['bar', C.blue, 'Học phần ' + esc(selectedCode)], ['bar', C.alert, 'Trượt cao (> 15%)'], ['bar', '#d97706', 'Cần lưu ý (12–15%)'], ['bar', '#7b8fa6', 'Bình thường (≤ 12%)']]
+        };
+        if (metricKey === 'withdraw') return {
+            desc: 'Xếp hạng tỷ lệ sinh viên hủy / rút học phần giữa kỳ trên tổng đăng ký ban đầu (%).',
+            legend: [['bar', C.blue, 'Học phần ' + esc(selectedCode)], ['bar', C.alert, 'Hủy cao (≥ 3,0%)'], ['bar', '#d97706', 'Cần theo dõi (2,3–2,9%)'], ['bar', '#7b8fa6', 'Mức thấp (< 2,3%)']]
+        };
+        return {
+            desc: 'Tỷ lệ sĩ số đăng ký thực tế so với tổng chỉ tiêu mở lớp (%). Vượt 100% là lớp vượt chỉ tiêu.',
+            legend: [['bar', C.blue, 'Học phần ' + esc(selectedCode)], ['bar', C.alert, 'Có lớp vượt chỉ tiêu (> 100%)'], ['bar', '#d97706', 'Gần đủ chỉ tiêu (90–100%)'], ['bar', '#7b8fa6', 'Bình thường (< 90%)']]
+        };
+    }
+    /* Overview (Unit scope): Vertical Column Chart with Reference Line. */
+    function overviewColumnChart(items, selectedCourseId, selectedCode, metricKey, unitShort = 'đơn vị') {
+        if (!items.length) return '<div class="empty">Không có học phần trong phạm vi đã chọn.</div>';
+        const width = Math.max(660, chartWidth()), height = 294;
+        const left = 48, right = 112, top = 40, bottom = 218;
+        const valOf = c => overviewMetricValue(c, metricKey);
+        const rawMax = Math.max(...items.map(valOf), 1);
+        const isPct = metricKey === 'fail' || metricKey === 'withdraw';
+        const axis = metricKey === 'rating' ? {max: 5, ticks: [0, 1, 2, 3, 4, 5]} : metricKey === 'utilization' ? {max: Math.max(110, Math.ceil(rawMax / 20) * 20), ticks: [0, 25, 50, 75, 100, ...(rawMax > 100 ? [120] : [])]} : niceAxis(rawMax * 1.2);
+        const max = axis.max, plotW = width - left - right, plotH = bottom - top;
+        const band = plotW / items.length, colW = Math.min(48, band * .6);
+        const cx = i => left + band * i + band / 2, y = v => bottom - clamp(v, 0, max) / max * plotH;
+        const refVal = metricKey === 'utilization' ? 100 : items.reduce((s, c) => s + valOf(c), 0) / items.length;
+        const refLabel = metricKey === 'utilization' ? 'Mức 100%' : 'TB đơn vị: ' + overviewMetricFormat(refVal, metricKey);
+        const grid = axis.ticks.filter(v => v <= max).map(v => `<line x1="${left}" x2="${width - right}" y1="${y(v)}" y2="${y(v)}" stroke="${C.grid}"/><text x="${left - 8}" y="${y(v) + 4}" text-anchor="end" fill="${C.axis}" font-size="11">${metricKey === 'utilization' || isPct ? fmt(v, v % 1 ? 1 : 0) + '%' : fmt(v, metricKey === 'rating' ? 1 : 0)}</text>`).join('');
+        const bars = items.map((c, i) => {
+            const v = valOf(c), selected = c.course_id === selectedCourseId, fill = overviewMetricColor(c, selectedCourseId, metricKey);
+            const bx = cx(i) - colW / 2, by = y(v), bh = Math.max(2, bottom - by);
+            const tip = overviewMetricTooltip(c, metricKey);
             const selRing = selected ? `<rect x="${bx - 2.5}" y="${by - 2.5}" width="${colW + 5}" height="${bh + 2.5}" rx="5" fill="none" stroke="${C.blue}" stroke-width="1.8" stroke-dasharray="3 2"/>` : '';
-            const xLabel = angled
-                ? `<text x="${cx(i) + 3}" y="${bottom + 14}" text-anchor="end" transform="rotate(-40 ${(cx(i) + 3).toFixed(1)} ${bottom + 14})" fill="${selected ? C.blue : C.text}" font-size="11" font-weight="${selected ? 700 : 600}">${esc(c.course_code)}</text>`
-                : `<text x="${cx(i)}" y="${bottom + 18}" text-anchor="middle" fill="${selected ? C.blue : C.text}" font-size="12" font-weight="${selected ? 700 : 600}">${esc(c.course_code)}</text><text x="${cx(i)}" y="${bottom + 36}" text-anchor="middle" fill="${C.muted}" font-size="10.5">${esc(short(c.course_name, Math.max(12, Math.floor(band / 6.2))))}</text>`;
+            const xLabel = `<text x="${cx(i)}" y="${bottom + 18}" text-anchor="middle" fill="${selected ? C.blue : C.text}" font-size="12" font-weight="${selected ? 700 : 600}">${esc(c.course_code)}</text><text x="${cx(i)}" y="${bottom + 36}" text-anchor="middle" fill="${C.muted}" font-size="10.5">${esc(short(c.course_name, Math.max(12, Math.floor(band / 6.2))))}</text>`;
             return `<g class="col-pick" data-pick-course="${esc(c.course_id)}" data-pick-faculty="${esc(c.faculty_id)}"><title>${esc(tip)}</title>${selRing}<path class="anim-col" style="--i:${i}" d="${roundTop(bx, by, colW, bh, 4)}" fill="${fill}" opacity="${selected ? '1' : '.88'}"/>${xLabel}</g>`;
         }).join('');
         const barVals = items.map((c, i) => {
             const v = valOf(c), selected = c.course_id === selectedCourseId;
-            const valTxt = metricKey === 'rating' ? fmt(v, many ? 1 : 2) : metricKey === 'utilization' ? fmt(v, 0) + '%' : fmt(v, 0);
-            return `<text class="halo anim-fade" style="--i:${i}" x="${cx(i)}" y="${y(v) - 7}" text-anchor="middle" fill="${selected ? C.blue : C.text}" font-size="${many ? 9.5 : 11.5}" font-weight="${selected ? 700 : 600}" pointer-events="none">${valTxt}</text>`;
+            const valTxt = metricKey === 'utilization' ? fmt(v, 0) + '%' : overviewMetricFormat(v, metricKey);
+            return `<text class="halo anim-fade" style="--i:${i}" x="${cx(i)}" y="${y(v) - 7}" text-anchor="middle" fill="${selected ? C.blue : C.text}" font-size="11.5" font-weight="${selected ? 700 : 600}" pointer-events="none">${valTxt}</text>`;
         }).join('');
         const refColor = metricKey === 'utilization' ? C.alert : '#334155';
         const refLine = `<line x1="${left}" x2="${width - right}" y1="${y(refVal)}" y2="${y(refVal)}" stroke="${refColor}" stroke-width="1.6" stroke-dasharray="5 4"/><text x="${width - right + 8}" y="${y(refVal) + 4}" text-anchor="start" fill="${refColor}" font-size="11" font-weight="600">${esc(refLabel)}</text>`;
-        const legendItems = metricKey === 'rating'
-            ? [['bar', C.blue, 'Học phần ' + esc(selectedCode)], ['bar', C.alert, 'Thấp hơn ' + esc(unitShort) + ' ≥ 0,3'], ['bar', '#7b8fa6', 'Đạt mức ổn định']]
-            : metricKey === 'enrollments'
-                ? [['bar', C.blue, 'Học phần ' + esc(selectedCode)], ['bar', C.alert, 'Giảm ≥ 15% so năm trước'], ['bar', '#7b8fa6', 'Ổn định / Tăng']]
-                : [['bar', C.blue, 'Học phần ' + esc(selectedCode)], ['bar', C.alert, 'Có lớp vượt chỉ tiêu (> 100%)'], ['bar', '#d97706', 'Gần đủ chỉ tiêu (90–100%)'], ['bar', '#7b8fa6', 'Bình thường (< 90%)']];
-        const metricDesc = metricKey === 'rating'
-            ? 'Điểm khảo sát trung bình của sinh viên (thang 1–4) cho từng học phần.'
-            : metricKey === 'enrollments'
-                ? 'Tổng số lượt sinh viên đăng ký học của từng học phần trong kỳ đối chiếu.'
-                : 'Tỷ lệ sĩ số đăng ký thực tế so với tổng chỉ tiêu mở lớp (%). Vượt 100% là lớp vượt chỉ tiêu.';
-        return `<p class="chart-sub">${metricDesc}</p>` + legend(legendItems) +
+        const meta = overviewMetricMeta(metricKey, selectedCode, unitShort, false);
+        return `<p class="chart-sub">${meta.desc}</p>` + legend(meta.legend) +
             `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ cột so sánh các học phần" xmlns="http://www.w3.org/2000/svg"><title>Biểu đồ cột so sánh các học phần</title>${grid}${bars}${refLine}${barVals}<line x1="${left}" x2="${width - right}" y1="${bottom}" y2="${bottom}" stroke="#9aa2ad"/></svg>` +
             `<p class="chart-hint">Nhấn vào bất kỳ cột nào để chuyển sang phân tích chi tiết học phần đó.</p>`;
+    }
+    /* Overview (Top 10 / All 20 HUST): Horizontal Ranking Bar Chart — full horizontal course names with zero angled text! */
+    function overviewRankingBarChart(items, allPool, selectedCourseId, selectedCode, metricKey, unitShort = 'đơn vị') {
+        if (!items.length) return '<div class="empty">Không có học phần trong phạm vi đã chọn.</div>';
+        const width = Math.max(720, chartWidth()), rowH = 34, top = 36, bottomPad = 32;
+        const left = 296, right = 112, bottom = top + items.length * rowH, height = bottom + bottomPad;
+        const valOf = c => overviewMetricValue(c, metricKey);
+        const rawMax = Math.max(...allPool.map(valOf), 1);
+        const isPct = metricKey === 'fail' || metricKey === 'withdraw';
+        const axis = metricKey === 'rating' ? {max: 5, ticks: [0, 1, 2, 3, 4, 5]} : metricKey === 'utilization' ? {max: Math.max(110, Math.ceil(rawMax / 20) * 20), ticks: [0, 25, 50, 75, 100, ...(rawMax > 100 ? [120] : [])]} : niceAxis(rawMax * 1.18);
+        const max = axis.max, plotW = width - left - right;
+        const x = v => left + clamp(v, 0, max) / max * plotW;
+        const refVal = metricKey === 'utilization' ? 100 : allPool.reduce((s, c) => s + valOf(c), 0) / allPool.length;
+        const refLabel = metricKey === 'utilization' ? 'Mức 100%' : 'TB toàn ĐH: ' + overviewMetricFormat(refVal, metricKey);
+        const grid = axis.ticks.filter(v => v <= max).map(v => `<line x1="${x(v)}" x2="${x(v)}" y1="${top}" y2="${bottom}" stroke="${C.grid}"/><text x="${x(v)}" y="${bottom + 18}" text-anchor="middle" fill="${C.axis}" font-size="10.5">${metricKey === 'utilization' || isPct ? fmt(v, v % 1 ? 1 : 0) + '%' : fmt(v, metricKey === 'rating' ? 1 : 0)}</text>`).join('');
+        const rowBgs = items.map((c, i) => {
+            const ry = top + i * rowH, selected = c.course_id === selectedCourseId;
+            return selected ? `<rect x="4" y="${ry + 2}" width="${width - 8}" height="${rowH - 4}" rx="5" fill="#eef6fd" stroke="${C.blue}" stroke-width="1.2"/>` : i % 2 === 1 ? `<rect x="4" y="${ry + 2}" width="${width - 8}" height="${rowH - 4}" rx="4" fill="#fafbfc"/>` : '';
+        }).join('');
+        const refColor = metricKey === 'utilization' ? C.alert : '#334155';
+        const refX = x(refVal);
+        const refAnchor = refX > width - right - 70 ? 'end' : refX < left + 70 ? 'start' : 'middle';
+        const refLine = `<line x1="${refX}" x2="${refX}" y1="${top - 6}" y2="${bottom}" stroke="${refColor}" stroke-width="1.5" stroke-dasharray="5 4"/><text x="${refX}" y="${top - 11}" text-anchor="${refAnchor}" fill="${refColor}" font-size="10.5" font-weight="700">${esc(refLabel)}</text>`;
+        const bars = items.map((c, i) => {
+            const v = valOf(c), selected = c.course_id === selectedCourseId, fill = overviewMetricColor(c, selectedCourseId, metricKey);
+            const ry = top + i * rowH, by = ry + 7, bh = 20, bw = Math.max(3, x(v) - left);
+            const tip = overviewMetricTooltip(c, metricKey);
+            const extraFlag = metricKey === 'utilization' && c.over_count > 0 ? ` (${c.over_count} lớp >100%)` : '';
+            const valTxt = overviewMetricFormat(v, metricKey) + extraFlag;
+            const rankColor = fill === C.alert ? C.alert : selected ? C.blue : C.muted;
+            return `<g class="col-pick" data-pick-course="${esc(c.course_id)}" data-pick-faculty="${esc(c.faculty_id)}"><title>${esc(tip)}</title><rect x="4" y="${ry + 2}" width="${width - 8}" height="${rowH - 4}" fill="transparent"/>` +
+                `<text x="26" y="${ry + 21}" text-anchor="end" fill="${rankColor}" font-size="11" font-weight="700">#${i + 1}</text>` +
+                `<text x="36" y="${ry + 21}" fill="${selected ? C.blue : C.text}" font-size="11.5" font-weight="700">${esc(c.course_code)}</text>` +
+                `<text x="94" y="${ry + 21}" fill="${selected ? C.text : C.muted}" font-size="11.5" font-weight="${selected ? 600 : 400}">${esc(short(c.course_name, 26))}</text>` +
+                `<rect class="anim-bar" style="--i:${i}" x="${left}" y="${by}" width="${bw}" height="${bh}" rx="3.5" fill="${fill}" opacity="${selected ? '1' : '.9'}"/>` +
+                `<text class="halo anim-fade" style="--i:${i}" x="${left + bw + 8}" y="${ry + 21}" fill="${fill === C.alert ? C.alert : selected ? C.blue : C.text}" font-size="11.5" font-weight="${selected || fill === C.alert ? 700 : 600}">${esc(valTxt)}</text></g>`;
+        }).join('');
+        const meta = overviewMetricMeta(metricKey, selectedCode, unitShort, true);
+        const selInView = items.some(c => c.course_id === selectedCourseId);
+        const selRank = allPool.findIndex(c => c.course_id === selectedCourseId) + 1;
+        const rankNote = !selInView && selRank > 0 ? ` Học phần đang xem <b>${esc(selectedCode)}</b> xếp hạng <b>#${selRank}/${allPool.length}</b> ở tiêu chí này.` : '';
+        return `<p class="chart-sub">${meta.desc}</p>` + legend(meta.legend) +
+            `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ cột ngang xếp hạng các học phần" xmlns="http://www.w3.org/2000/svg"><title>Biểu đồ cột ngang xếp hạng học phần</title>${rowBgs}${grid}${refLine}${bars}<line x1="${left}" x2="${left}" y1="${top}" y2="${bottom}" stroke="#9aa2ad"/></svg>` +
+            `<p class="chart-hint">Nhấn vào bất kỳ hàng nào để chuyển sang phân tích chi tiết học phần đó.${rankNote}</p>`;
     }
     /* Section 2A: Stacked Column + Line Combo Chart (enrollments split by class + faculty avg line). */
     function enrollmentChart(trend) {
@@ -436,7 +581,7 @@
         const width = 540, height = 312, left = 40, right = 22, top = 30, bottom = 238, n = trend.length;
         const all = trend.flatMap(r => [r.rating, r.faculty_peer_rating, ...r.sections.map(s => s.rating)])
             .concat(boxes.flatMap(b => [b.min, b.max]));
-        const min = axisFloor(all), max = 4;
+        const min = axisFloor(all), max = 5;
         const band = (width - left - right) / n, cx = i => left + band * i + band / 2, y = v => bottom - (v - min) / (max - min) * (bottom - top);
         const ticks = []; for (let v = min; v <= max + 1e-9; v += .5) ticks.push(v);
         const grid = ticks.map(v => `<line x1="${left}" x2="${width - right}" y1="${y(v)}" y2="${y(v)}" stroke="${C.grid}"/><text x="${left - 7}" y="${y(v) + 4}" text-anchor="end" fill="${C.axis}" font-size="10.5">${fmt(v, 1)}</text>`).join('');
@@ -457,10 +602,10 @@
             const k = r.sections.length, spacing = Math.min(14, band * .46 / Math.max(1, k - 1));
             return r.sections.map((s, j) => {
                 if (s.rating === null) return '';
-                return `<circle cx="${cx(i) + (j - (k - 1) / 2) * spacing}" cy="${y(s.rating)}" r="${clamp(3 + 4.8 * Math.sqrt((s.responses || 0) / maxResp), 3.6, 7.2)}" fill="${C.blueOld}" fill-opacity=".88" stroke="#fff" stroke-width="1.5"><title>${esc(r.semester_label)} · Lớp ${esc(s.section_id)}: ${fmt(s.rating, 2)}/4 (${fmt(s.enrollments)} SV)</title></circle>`;
+                return `<circle cx="${cx(i) + (j - (k - 1) / 2) * spacing}" cy="${y(s.rating)}" r="${clamp(3 + 4.8 * Math.sqrt((s.responses || 0) / maxResp), 3.6, 7.2)}" fill="${C.blueOld}" fill-opacity=".88" stroke="#fff" stroke-width="1.5"><title>${esc(r.semester_label)} · Lớp ${esc(s.section_id)}: ${fmt(s.rating, 2)}/5 (${fmt(s.enrollments)} SV)</title></circle>`;
             }).join('');
         }).join('');
-        const avg = trend.map((r, i) => r.rating === null ? '' : `<g><title>${esc(r.semester_label)}: TB ${esc(courseCode)} đạt ${fmt(r.rating, 2)}/4 · TB ${esc(unitShort)}: ${fmt(r.faculty_peer_rating, 2)}/4 (${r.classes} lớp)</title><circle cx="${cx(i)}" cy="${y(r.rating)}" r="5.5" fill="${C.blue}" stroke="#fff" stroke-width="2"/><text class="halo" x="${cx(i)}" y="${Math.min(y(r.rating), ...r.sections.filter(s => s.rating !== null).map(s => y(s.rating) - 7)) - 8}" text-anchor="middle" fill="${C.blue}" font-size="11.5" font-weight="700">${fmt(r.rating, 1)}</text></g>`).join('');
+        const avg = trend.map((r, i) => r.rating === null ? '' : `<g><title>${esc(r.semester_label)}: TB ${esc(courseCode)} đạt ${fmt(r.rating, 2)}/5 · TB ${esc(unitShort)}: ${fmt(r.faculty_peer_rating, 2)}/5 (${r.classes} lớp)</title><circle cx="${cx(i)}" cy="${y(r.rating)}" r="5.5" fill="${C.blue}" stroke="#fff" stroke-width="2"/><text class="halo" x="${cx(i)}" y="${Math.min(y(r.rating), ...r.sections.filter(s => s.rating !== null).map(s => y(s.rating) - 7)) - 8}" text-anchor="middle" fill="${C.blue}" font-size="11.5" font-weight="700">${fmt(r.rating, 1)}</text></g>`).join('');
         const xl = trend.map((r, i) => `<text x="${cx(i)}" y="${bottom + 18}" text-anchor="middle" fill="${C.text}" font-size="10.5" font-weight="600">${esc(shortSem(r.semester_label))}</text><text x="${cx(i)}" y="${bottom + 34}" text-anchor="middle" fill="${C.muted}" font-size="10">${r.classes ? r.classes + ' lớp' : '—'}</text>`).join('');
         return legend([['box', '#64748b', 'Phân bố môn khác · ' + esc(unitShort) + ' (Q1–Q3 & trung vị)'], ['line', C.blue, 'Trung bình ' + esc(courseCode)], ['dot', C.blueOld, 'Từng lớp ' + esc(courseCode)]]) +
             `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Điểm đánh giá từng lớp và trung bình môn theo học kỳ, so với đơn vị và toàn ĐH" xmlns="http://www.w3.org/2000/svg"><title>Boxplot phân bố đơn vị và đường xu hướng học phần qua 6 kỳ</title>${highlightBand}${grid}${boxSvg}${dots}<path class="anim-line" pathLength="100" d="${path('rating')}" fill="none" stroke="${C.blue}" stroke-width="2.5" stroke-linejoin="round"/>${avg}${xl}<line x1="${left}" x2="${width - right}" y1="${bottom}" y2="${bottom}" stroke="#9aa2ad"/></svg>` +
@@ -636,17 +781,15 @@
             `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ cột phân phối điểm chữ A đến F kèm đường xu hướng so với đơn vị" xmlns="http://www.w3.org/2000/svg"><title>Phân phối điểm chữ A–F và đường xu hướng</title>${grid}${groups}${trendOverlay}${barVals.join('')}<line x1="${left}" x2="${width - right}" y1="${bottom}" y2="${bottom}" stroke="#9aa2ad"/></svg>` +
             `<p class="chart-hint">Cách đọc: Đường cong đậm nối đỉnh cột A → F cho thấy hình dáng phổ điểm của ${esc(courseCode)} (${fmt(totalStudents)} SV hoàn thành) lệch về nhóm khá–giỏi hay dồn về D–F so với đường nét đứt ${esc(unitShort)}.</p>`;
     }
-    /* Section 2A: Matrix Heatmap of Courses x 5 Survey Criteria (Q01-Q05 + Overall) on HUST 1-4 scale. */
-    const Q_SHORT = {Q01: 'Nội dung', Q02: 'Truyền đạt', Q03: 'Hứng thú', Q04: 'Học liệu', Q05: 'Đánh giá', OVERALL: 'Tổng TB'};
+    /* Section 2A: Matrix Heatmap of Courses x 5 Student Evaluation Criteria (TC1-TC5 + Overall) on 1-5 Likert scale. */
     function questionHeatmapChart(surveyRows, periodIds, selectedCourseId, selectedFacultyId, selectedCode, scopeKey, unitShort) {
         const pSet = new Set(periodIds);
         const filtered = surveyRows.filter(r => pSet.has(r.semester_id) && (scopeKey === 'all' || r.faculty_id === selectedFacultyId));
         if (!filtered.length) return '<div class="empty">Chưa có dữ liệu khảo sát theo tiêu chí trong kỳ đã chọn.</div>';
         const qCols = ['Q01', 'Q02', 'Q03', 'Q04', 'Q05', 'OVERALL'];
-        const qMeta = new Map();
+        const qOnly = ['Q01', 'Q02', 'Q03', 'Q04', 'Q05'];
         const byCourse = new Map();
         for (const r of filtered) {
-            if (!qMeta.has(r.question_id)) qMeta.set(r.question_id, r.question_text);
             if (!byCourse.has(r.course_id)) {
                 byCourse.set(r.course_id, {
                     course_id: r.course_id, course_code: r.course_code, course_name: r.course_name,
@@ -672,12 +815,20 @@
             const vals = rows.map(r => r.scores[q]).filter(v => v !== null);
             colAvgs[q] = vals.length ? vals.reduce((t, v) => t + v, 0) / vals.length : null;
         }
+        const minCritVal = Math.min(...qOnly.map(k => colAvgs[k] ?? 9));
+        const criteriaCards = `<div class="criteria-grid" aria-label="Giải thích 5 tiêu chí sinh viên đánh giá học phần">` +
+            qOnly.map(q => {
+                const meta = SURVEY_CRITERIA[q], avg = colAvgs[q], isLow = avg !== null && avg === minCritVal;
+                return `<div class="crit-card${isLow ? ' is-lowest' : ''}"><div class="crit-top"><span class="crit-code">${esc(meta.code)}</span><span class="crit-avg">TB: <b>${fmt(avg, 2)}</b>/5${isLow ? ' · Thấp nhất' : ''}</span></div><div class="crit-title">${esc(meta.title)}</div><p class="crit-desc">${esc(meta.desc)}</p></div>`;
+            }).join('') +
+            `</div>` +
+            `<p class="likert-note"><b>Thang đo khảo sát sinh viên (Likert 1–5):</b> 1 = Hoàn toàn không đồng ý · 2 = Không đồng ý · 3 = Phân vân / Trung lập · 4 = Đồng ý · 5 = Hoàn toàn đồng ý.</p>`;
         const heatStyle = v => {
             if (v === null) return {bg: '#f1f5f9', fg: '#64748b'};
-            if (v < 3.0) return {bg: '#c62828', fg: '#ffffff'};
-            if (v < 3.25) return {bg: '#f5b971', fg: '#1e242c'};
-            if (v < 3.40) return {bg: '#e2ecf5', fg: '#1e242c'};
-            if (v < 3.50) return {bg: '#7eb6d9', fg: '#0f2438'};
+            if (v < 3.50) return {bg: '#c62828', fg: '#ffffff'};
+            if (v < 3.85) return {bg: '#f5b971', fg: '#1e242c'};
+            if (v < 4.15) return {bg: '#e2ecf5', fg: '#1e242c'};
+            if (v < 4.45) return {bg: '#7eb6d9', fg: '#0f2438'};
             return {bg: '#1f6aa5', fg: '#ffffff'};
         };
         const many = rows.length > 9;
@@ -689,9 +840,9 @@
         const summaryTop = top + rows.length * rowH + 12;
         const height = summaryTop + rowH + 10;
         const headers = qCols.map((q, j) => {
-            const cx = colX(j) + cellW / 2, isAll = q === 'OVERALL';
-            return `<text x="${cx}" y="17" text-anchor="middle" fill="${isAll ? C.blue : C.text}" font-size="11.5" font-weight="700">${esc(isAll ? 'Tổng TB' : q)}</text>` +
-                `<text x="${cx}" y="33" text-anchor="middle" fill="${C.muted}" font-size="10.5">${esc(isAll ? '5 tiêu chí' : Q_SHORT[q] || '')}</text>`;
+            const cx = colX(j) + cellW / 2, isAll = q === 'OVERALL', meta = SURVEY_CRITERIA[q];
+            return `<text x="${cx}" y="17" text-anchor="middle" fill="${isAll ? C.blue : C.text}" font-size="11.5" font-weight="700">${esc(meta.code)}</text>` +
+                `<text x="${cx}" y="33" text-anchor="middle" fill="${C.muted}" font-size="10">${esc(meta.short)}</text>`;
         }).join('');
         const bodyRows = rows.map((r, i) => {
             const ry = top + i * rowH, isSel = r.course_id === selectedCourseId;
@@ -699,11 +850,11 @@
             const labelSvg = `<text x="12" y="${ry + rowH / 2 + 4}" fill="${isSel ? C.blue : C.text}" font-size="11.5" font-weight="700">${esc(r.course_code)}</text>` +
                 `<text x="70" y="${ry + rowH / 2 + 4}" fill="${isSel ? C.text : C.muted}" font-size="11.5" font-weight="${isSel ? 600 : 400}">${esc(short(r.course_name, 26))}</text>`;
             const cells = qCols.map((q, j) => {
-                const v = r.scores[q], st = heatStyle(v), isAll = q === 'OVERALL';
+                const v = r.scores[q], st = heatStyle(v), isAll = q === 'OVERALL', meta = SURVEY_CRITERIA[q];
                 const x = colX(j), y = ry + 3, ch = rowH - 6;
                 const diff = v !== null && colAvgs[q] !== null ? v - colAvgs[q] : null;
-                const qTitle = isAll ? 'Tổng TB 5 tiêu chí' : `${q} · ${Q_SHORT[q]} (${qMeta.get(q) || ''})`;
-                const tip = `${r.course_code} · ${r.course_name} (${shortSchool(r.faculty_id, r.faculty_name)})\n${qTitle}\nĐiểm: ${fmt(v, 2)} / 4 (so TB cột ${signed(diff, 2)})\nNhấn vào hàng để xem chi tiết học phần`;
+                const qTitle = isAll ? meta.title : `${meta.code} · ${meta.title}\n(${meta.desc})`;
+                const tip = `${r.course_code} · ${r.course_name} (${shortSchool(r.faculty_id, r.faculty_name)})\n${qTitle}\nĐiểm đạt: ${fmt(v, 2)} / 5 (so TB cột ${signed(diff, 2)})\nNhấn vào hàng để xem chi tiết học phần`;
                 return `<g><title>${esc(tip)}</title><rect class="anim-cell" style="--i:${i + j}" x="${x}" y="${y}" width="${cellW}" height="${ch}" rx="4" fill="${st.bg}"${isSel && isAll ? ` stroke="#0f172a" stroke-width="1.4"` : ''}/><text class="anim-fade" style="--i:${i}" x="${x + cellW / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" fill="${st.fg}" font-size="${many ? 11 : 12}" font-weight="${isAll || isSel ? 700 : 600}">${fmt(v, 2)}</text></g>`;
             }).join('');
             return `<g class="heat-row" data-pick-course="${esc(r.course_id)}" data-pick-faculty="${esc(r.faculty_id)}">${rowBg}${labelSvg}${cells}</g>`;
@@ -712,19 +863,19 @@
         const summaryLabel = scopeKey === 'all' ? 'TB toàn ĐH (20 môn)' : `TB ${unitShort} (${rows.length} môn)`;
         const summaryRow = `<text x="12" y="${summaryTop + rowH / 2 + 4}" fill="${C.text}" font-size="11.5" font-weight="700">${esc(summaryLabel)}</text>` +
             qCols.map((q, j) => {
-                const v = colAvgs[q], x = colX(j), y = summaryTop + 3, ch = rowH - 6;
-                const lowestQ = q !== 'OVERALL' && v !== null && v === Math.min(...['Q01', 'Q02', 'Q03', 'Q04', 'Q05'].map(k => colAvgs[k] ?? 9));
-                return `<g><title>${esc(summaryLabel)} · ${esc(q === 'OVERALL' ? 'Tổng TB' : q + ' ' + Q_SHORT[q])}: ${fmt(v, 2)} / 4</title><rect x="${x}" y="${y}" width="${cellW}" height="${ch}" rx="4" fill="${lowestQ ? '#fef3c7' : '#f1f5f9'}" stroke="${lowestQ ? '#d97706' : '#cbd5e1'}" stroke-width="1"/><text x="${x + cellW / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" fill="${lowestQ ? '#b45309' : C.text}" font-size="11.5" font-weight="700">${fmt(v, 2)}</text></g>`;
+                const v = colAvgs[q], x = colX(j), y = summaryTop + 3, ch = rowH - 6, meta = SURVEY_CRITERIA[q];
+                const lowestQ = q !== 'OVERALL' && v !== null && v === minCritVal;
+                return `<g><title>${esc(summaryLabel)} · ${esc(meta.code + ' ' + meta.title)}: ${fmt(v, 2)} / 5</title><rect x="${x}" y="${y}" width="${cellW}" height="${ch}" rx="4" fill="${lowestQ ? '#fef3c7' : '#f1f5f9'}" stroke="${lowestQ ? '#d97706' : '#cbd5e1'}" stroke-width="1"/><text x="${x + cellW / 2}" y="${y + ch / 2 + 4}" text-anchor="middle" fill="${lowestQ ? '#b45309' : C.text}" font-size="11.5" font-weight="700">${fmt(v, 2)}</text></g>`;
             }).join('');
-        return legend([
-            ['bar', '#c62828', '< 3,00 (Cần cải thiện)'],
-            ['bar', '#f5b971', '3,00–3,24 (TB thấp)'],
-            ['bar', '#e2ecf5', '3,25–3,39 (Ổn định)'],
-            ['bar', '#7eb6d9', '3,40–3,49 (Khá tốt)'],
-            ['bar', '#1f6aa5', '≥ 3,50 (Xuất sắc)']
+        return criteriaCards + legend([
+            ['bar', '#c62828', '< 3,50 (Cần cải thiện)'],
+            ['bar', '#f5b971', '3,50–3,84 (TB thấp)'],
+            ['bar', '#e2ecf5', '3,85–4,14 (Ổn định)'],
+            ['bar', '#7eb6d9', '4,15–4,44 (Khá tốt)'],
+            ['bar', '#1f6aa5', '≥ 4,45 (Xuất sắc)']
         ]) +
-            `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ nhiệt điểm đánh giá các học phần theo 5 tiêu chí Q01 đến Q05" xmlns="http://www.w3.org/2000/svg"><title>Biểu đồ nhiệt Học phần × 5 tiêu chí Q01–Q05</title>${headers}${bodyRows}${divider}${summaryRow}</svg>` +
-            `<p class="chart-hint">Cách đọc: Quét theo <b>hàng ngang</b> để thấy học phần nổi bật (xanh đậm) hay yếu đều (đỏ); quét theo <b>cột dọc</b> và hàng <b>TB cuối bảng</b> (ô viền cam là tiêu chí thấp nhất) để tìm điểm cần cải thiện chung. Nhấn vào hàng bất kỳ để chuyển học phần.</p>`;
+            `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ nhiệt điểm đánh giá các học phần theo 5 tiêu chí TC1 đến TC5" xmlns="http://www.w3.org/2000/svg"><title>Biểu đồ nhiệt Học phần × 5 tiêu chí đánh giá TC1–TC5</title>${headers}${bodyRows}${divider}${summaryRow}</svg>` +
+            `<p class="chart-hint">Cách đọc: Quét theo <b>hàng ngang</b> để thấy học phần nổi bật (xanh đậm) hay yếu đều (đỏ); quét theo <b>cột dọc</b> và hàng <b>TB cuối bảng</b> (ô viền cam là tiêu chí thấp nhất) để tìm điểm nghẽn chung của hệ thống. Nhấn vào hàng bất kỳ để chuyển học phần.</p>`;
     }
     /* Section 3C & 3D: Dedicated 6-semester Area + Line Trend Chart (Fail rate or Course withdrawal rate vs unit benchmark). */
     function singleRateTrendChart(trend, {kind, color, areaFill, highlight = [], targetLabel = 'Học phần', unitShort = 'đơn vị'} = {}) {
@@ -764,6 +915,122 @@
             `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="Biểu đồ xu hướng ${esc(metricLabel)} qua 6 học kỳ" xmlns="http://www.w3.org/2000/svg"><title>Xu hướng ${esc(metricLabel)} qua 6 kỳ</title>${hlBand}${grid}${areaPath ? `<path d="${areaPath}" fill="${areaFill}"/>` : ''}<path d="${lineOf('peer')}" fill="none" stroke="${C.dept}" stroke-width="1.8" stroke-dasharray="4 3"/><path class="anim-line" pathLength="100" d="${lineOf('val')}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/>${dots}<line x1="${left}" x2="${width - right}" y1="${bottom}" y2="${bottom}" stroke="#9aa2ad"/>${xl}</svg>` +
             `<p class="chart-hint">${hint}</p>`;
     }
+    /* Section 4: Rich 20-Course Summary Data Table with inline Data Bars and 6-semester Sparklines. */
+    function tableSparkline(values, isSelected = false) {
+        const pts = (values || []).map((v, i) => [i, v]).filter(p => p[1] !== null && p[1] !== undefined);
+        if (pts.length < 2) return '—';
+        const w = 80, h = 24, pad = 3;
+        const lo = Math.min(...pts.map(p => p[1]), 3.2), hi = Math.max(...pts.map(p => p[1]), 4.8), span = hi - lo || 1;
+        const x = i => pad + i / ((values.length || 6) - 1) * (w - pad * 2);
+        const y = v => h - pad - (v - lo) / span * (h - pad * 2);
+        const first = pts[0], last = pts[pts.length - 1];
+        const lineColor = last[1] < 3.5 ? C.alert : isSelected ? C.blue : '#475569';
+        const tip = `Xu hướng SV đánh giá 6 kỳ: ${pts.map(p => fmt(p[1], 2)).join(' → ')}`;
+        return `<svg class="table-spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(tip)}" xmlns="http://www.w3.org/2000/svg"><title>${esc(tip)}</title><polyline points="${pts.map(p => x(p[0]).toFixed(1) + ',' + y(p[1]).toFixed(1)).join(' ')}" fill="none" stroke="${lineColor}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${x(first[0]).toFixed(1)}" cy="${y(first[1]).toFixed(1)}" r="2" fill="#94a3b8"/><circle cx="${x(last[0]).toFixed(1)}" cy="${y(last[1]).toFixed(1)}" r="2.8" fill="${lineColor}" stroke="#fff" stroke-width="1"/></svg>`;
+    }
+    function dataBarCell(valText, pct, color, subText = '') {
+        const w = clamp(Number(pct) || 0, 2, 100).toFixed(1);
+        return `<div class="dbar-cell"><div class="dbar-top"><b>${valText}</b>${subText ? `<span>${subText}</span>` : ''}</div><div class="dbar-track"><span class="dbar-fill" style="width:${w}%;background:${color}"></span></div></div>`;
+    }
+    function courseSummaryRichTable(portfolioRows, selectedCourseId) {
+        if (!portfolioRows.length) return '<div class="empty">Không có dữ liệu học phần.</div>';
+        const maxFail = Math.max(20, ...portfolioRows.map(r => r.fail_rate || 0));
+        const maxWd = Math.max(4, ...portfolioRows.map(r => r.withdraw_rate || 0));
+        const rows = [...portfolioRows].sort((a, b) => a.faculty_id.localeCompare(b.faculty_id) || a.course_code.localeCompare(b.course_code));
+        const body = rows.map(c => {
+            const isSel = c.course_id === selectedCourseId;
+            const rColor = c.flags.includes('below_peers') ? C.alert : isSel ? C.blue : '#3b82f6';
+            const gColor = (c.avg_final_grade || 0) < 6.0 ? C.alert : (c.avg_final_grade || 0) >= 8.0 ? C.good : '#2a807a';
+            const uColor = c.over_count > 0 ? C.alert : (c.utilization || 0) >= 90 ? '#d97706' : '#64748b';
+            const fColor = (c.fail_rate || 0) > 15 ? C.alert : (c.fail_rate || 0) > 12 ? '#d97706' : '#94a3b8';
+            const wColor = (c.withdraw_rate || 0) >= 3.0 ? '#c2410c' : '#94a3b8';
+            const shortUnit = shortSchool(c.faculty_id, c.faculty_name).replace(/^Trường\s+/, '');
+            return `<tr class="tr-pick${isSel ? ' is-selected' : ''}" data-pick-course="${esc(c.course_id)}" data-pick-faculty="${esc(c.faculty_id)}" title="Nhấn để mở phân tích sâu học phần ${esc(c.course_code)}">` +
+                `<td><div class="course-cell"><div><b class="code">${esc(c.course_code)}</b>${isSel ? ' <span class="unit-pill active">Đang chọn</span>' : ''}</div><div class="cname">${esc(c.course_name)}</div></div></td>` +
+                `<td><span class="unit-pill">${esc(shortUnit)}</span></td>` +
+                `<td class="number">${dataBarCell(fmt(c.rating, 2), (c.rating || 0) / 5 * 100, rColor, '/ 5')}</td>` +
+                `<td class="number">${dataBarCell(fmt(c.avg_final_grade, 2), (c.avg_final_grade || 0) / 10 * 100, gColor, '/ 10')}</td>` +
+                `<td class="number">${dataBarCell(fmt(c.utilization, 1) + '%', Math.min(100, c.utilization || 0), uColor, `${fmt(c.enrollments)}/${fmt(c.capacity)}`)}</td>` +
+                `<td class="number">${dataBarCell(fmt(c.fail_rate, 1) + '%', (c.fail_rate || 0) / maxFail * 100, fColor)}</td>` +
+                `<td class="number">${dataBarCell(fmt(c.withdraw_rate, 1) + '%', (c.withdraw_rate || 0) / maxWd * 100, wColor)}</td>` +
+                `<td class="spark-col">${tableSparkline(c.rating_series, isSel)}</td>` +
+                `</tr>`;
+        }).join('');
+        return `<div class="table-scroll rich-table-wrap"><table class="data-table rich-table"><thead><tr><th>Học phần</th><th>Đơn vị</th><th class="number">SV đánh giá</th><th class="number">Điểm thi TB</th><th class="number">Tỷ lệ ĐK lớp</th><th class="number">Trượt (F)</th><th class="number">Hủy môn</th><th class="spark-col">Xu hướng ĐG 6 kỳ</th></tr></thead><tbody>${body}</tbody></table></div>` +
+            `<p class="chart-hint" style="margin-top:10px">Cách đọc: Thanh màu (Data Bar) dưới mỗi con số giúp đối chiếu nhanh độ lớn giữa các môn; cột cuối là đường Sparkline điểm SV đánh giá qua 6 học kỳ. <b>Nhấn vào bất kỳ dòng nào để chuyển sang Bước 02 phân tích sâu học phần đó.</b></p>`;
+    }
+    /* ---------- Step 01: Macro Portfolio Overview across 20 HUST Courses ---------- */
+    function portfolio() {
+        const s = D.demo.sections, pf = state.portfolio, weight = 'response';
+        const pairs = (rows, id, label) => [...new Map(rows.map(r => [r[id], typeof label === 'function' ? label(r) : r[label]])).entries()].sort((a, b) => String(a[1]).localeCompare(String(b[1]), 'vi'));
+        const faculties = pairs(s, 'faculty_id', 'faculty_name');
+        if (pf.faculty_id !== 'all' && !faculties.some(([id]) => id === pf.faculty_id)) pf.faculty_id = 'all';
+        const allSemesters = [...new Map(s.map(r => [r.semester_id, r])).values()].sort((a, b) => a.semester_order - b.semester_order);
+        if (pf.period !== 'recent' && !allSemesters.some(r => r.semester_id === pf.period)) pf.period = 'recent';
+        const periodRows = pf.period === 'recent' ? allSemesters.slice(-2) : allSemesters.filter(r => r.semester_id === pf.period);
+        const periodIds = periodRows.map(r => r.semester_id), periodLabel = periodRows.map(r => r.semester_label).join(' + ');
+        const allPortfolio = A.coursePortfolio(s, D.demo.survey, periodIds, weight);
+        const scopedPortfolio = pf.faculty_id === 'all' ? allPortfolio : allPortfolio.filter(c => c.faculty_id === pf.faculty_id);
+        const scopedSections = s.filter(r => periodIds.includes(r.semester_id) && (pf.faculty_id === 'all' || r.faculty_id === pf.faculty_id));
+        const sumAll = A.summarize(scopedSections);
+        const scopeTitle = pf.faculty_id === 'all' ? 'Toàn ĐH Bách khoa' : shortSchool(pf.faculty_id, faculties.find(([id]) => id === pf.faculty_id)?.[1]);
+        const selCourse = allPortfolio.find(c => c.course_id === state.course.course_id) || scopedPortfolio[0] || allPortfolio[0];
+        currentExport = scopedPortfolio.map(({max_section, rating_series, flags, ...r}) => ({data_classification: 'SYNTHETIC_DEMO_NOT_HUST', period: periodLabel, ...r}));
+        currentExportName = 'hust_course_portfolio_' + (pf.faculty_id === 'all' ? 'all20' : pf.faculty_id);
+        /* Macro KPIs across the selected scope (distinct from single-course KPIs on Step 02). */
+        const byRatingAsc = [...scopedPortfolio].sort((a, b) => (a.rating ?? 9) - (b.rating ?? 9));
+        const bestC = byRatingAsc[byRatingAsc.length - 1], worstC = byRatingAsc[0];
+        const lowRatingCnt = scopedPortfolio.filter(c => c.flags.includes('below_peers')).length;
+        const overClassCnt = sumAll.overSections;
+        const highFailCnt = scopedPortfolio.filter(c => (c.fail_rate || 0) > 15).length;
+        const highWdCnt = scopedPortfolio.filter(c => (c.withdraw_rate || 0) >= 3.0).length;
+        const worstFail = [...scopedPortfolio].sort((a, b) => (b.fail_rate || 0) - (a.fail_rate || 0))[0];
+        const worstWd = [...scopedPortfolio].sort((a, b) => (b.withdraw_rate || 0) - (a.withdraw_rate || 0))[0];
+        const failAvg = sumAll.passRate !== null ? 100 - sumAll.passRate : null;
+        const failCntTotal = Math.max(0, sumAll.completed - sumAll.passed);
+        /* Ranking chart: Horizontal Top 10 / All 20 when viewing whole university, or Vertical Column when filtered to 1 school. */
+        const activeMetric = ['rating', 'enrollments', 'utilization', 'fail', 'withdraw'].includes(state.portfolioMetric) ? state.portfolioMetric : 'rating';
+        const sortByMetric = (a, b) => activeMetric === 'rating'
+            ? ((a.rating ?? 9) - (b.rating ?? 9))
+            : (overviewMetricValue(b, activeMetric) - overviewMetricValue(a, activeMetric));
+        const sortedScoped = scopedPortfolio.slice().sort(sortByMetric);
+        const isUnitView = pf.faculty_id !== 'all';
+        const rankLimit = !isUnitView && state.portfolioTab === 'top10' ? 'top10' : 'all';
+        const visibleRank = isUnitView ? sortedScoped : (rankLimit === 'top10' ? sortedScoped.slice(0, 10) : sortedScoped);
+        const rankBody = isUnitView
+            ? overviewColumnChart(visibleRank, selCourse.course_id, selCourse.course_code, activeMetric, scopeTitle)
+            : overviewRankingBarChart(visibleRank, sortedScoped, selCourse.course_id, selCourse.course_code, activeMetric, scopeTitle);
+        const rankScopeCtrl = isUnitView ? '' : `<div class="ctrl-group"><span class="ctrl-label">Hiển thị</span><div class="segmented overview-tabs" role="tablist" aria-label="Số lượng xếp hạng"><button type="button" data-portfolio-tab="top10" class="${rankLimit === 'top10' ? 'active' : ''}" aria-pressed="${rankLimit === 'top10'}">Top 10 cần chú ý</button><button type="button" data-portfolio-tab="all" class="${rankLimit === 'all' ? 'active' : ''}" aria-pressed="${rankLimit === 'all'}">Tất cả ${scopedPortfolio.length} môn</button></div></div>`;
+        const rankingCard = `<section class="card overview-card">` +
+            `<div class="overview-head">` +
+            `<div class="overview-title"><h2>${isUnitView ? 'So sánh các học phần · ' + esc(scopeTitle) : 'Xếp hạng học phần toàn ĐH (Cột ngang)'}</h2><span class="period-pill">${esc(periodLabel)}</span></div>` +
+            `<div class="overview-controls">` +
+            `<div class="ctrl-group"><span class="ctrl-label">Tiêu chí</span><div class="segmented overview-tabs" role="tablist" aria-label="Tiêu chí xếp hạng">` +
+            `<button type="button" data-portfolio-metric="rating" class="${activeMetric === 'rating' ? 'active' : ''}" aria-pressed="${activeMetric === 'rating'}">SV đánh giá môn</button>` +
+            `<button type="button" data-portfolio-metric="utilization" class="${activeMetric === 'utilization' ? 'active' : ''}" aria-pressed="${activeMetric === 'utilization'}">Tỷ lệ đăng ký lớp</button>` +
+            `<button type="button" data-portfolio-metric="fail" class="${activeMetric === 'fail' ? 'active' : ''}" aria-pressed="${activeMetric === 'fail'}">Tỷ lệ trượt (F)</button>` +
+            `<button type="button" data-portfolio-metric="withdraw" class="${activeMetric === 'withdraw' ? 'active' : ''}" aria-pressed="${activeMetric === 'withdraw'}">Tỷ lệ hủy môn</button>` +
+            `<button type="button" data-portfolio-metric="enrollments" class="${activeMetric === 'enrollments' ? 'active' : ''}" aria-pressed="${activeMetric === 'enrollments'}">Lượt đăng ký</button>` +
+            `</div></div>${rankScopeCtrl}</div></div>` +
+            `<div class="card-body" style="padding-top:12px">${rankBody}</div></section>`;
+        return hero('01 · TOÀN CẢNH & SÀNG LỌC HỌC PHẦN', `Toàn cảnh ${scopedPortfolio.length} học phần · ${esc(scopeTitle)}<br><span class="hero-sub">Quét nhanh xếp hạng, ma trận 5 tiêu chí khảo sát và bảng tổng hợp — nhấn vào học phần bất kỳ để mổ xẻ sâu ở Bước 02</span>`, 'Tầng tổng quan giúp lãnh đạo đào tạo phát hiện ngay học phần nào bị đánh giá thấp, quá tải lớp, trượt nhiều hay hủy cao trước khi đi sâu chẩn đoán nguyên nhân.', 'Dữ liệu mô phỏng · seed 42', periodLabel) +
+            `<div class="filters filters-portfolio"><div class="filter"><label for="pf-faculty">PHẠM VI ĐƠN VỊ</label><select id="pf-faculty"><option value="all"${pf.faculty_id === 'all' ? ' selected' : ''}>Toàn ĐH Bách khoa (${allPortfolio.length} học phần)</option>${faculties.map(([id, name]) => `<option value="${esc(id)}"${pf.faculty_id === id ? ' selected' : ''}>${esc(name)} (${allPortfolio.filter(c => c.faculty_id === id).length})</option>`).join('')}</select></div>` +
+            `<div class="filter"><label for="pf-period">HỌC KỲ ĐỐI CHIẾU</label><select id="pf-period"><option value="recent"${pf.period === 'recent' ? ' selected' : ''}>2 kỳ gần nhất</option>${allSemesters.slice().reverse().map(r => `<option value="${esc(r.semester_id)}"${pf.period === r.semester_id ? ' selected' : ''}>${esc(r.semester_label)}</option>`).join('')}</select></div>` +
+            `<button class="button button-light" id="reset-portfolio">Đặt lại</button><a class="button" href="#course">Mổ xẻ ${esc(selCourse.course_code)} →</a></div>` +
+            `<div class="kpi-grid">` +
+            statTile('SV đánh giá TB toàn phạm vi', fmt(sumAll.rating, 2), '/ 5', lowRatingCnt ? pill(`${lowRatingCnt} môn thấp hơn đơn vị`) : pill('Tất cả đạt chuẩn', 'green'), `Cao nhất: <b>${esc(bestC?.course_code)} (${fmt(bestC?.rating, 2)})</b> · Thấp nhất: <b>${esc(worstC?.course_code)} (${fmt(worstC?.rating, 2)})</b>`) +
+            statTile('Tỷ lệ đăng ký lớp chung', fmt(sumAll.capacity, 1), '%', overClassCnt ? pill(`${overClassCnt} lớp vượt chỉ tiêu`) : pill('Không có lớp quá tải', 'green'), `<b>${fmt(sumAll.enrollments)} / ${fmt(sumAll.totalCapacity)}</b> chỉ tiêu · <b>${sumAll.classes} lớp</b> mở`) +
+            statTile('Tỷ lệ trượt môn chung (F)', fmt(failAvg, 1), '%', highFailCnt ? pill(`${highFailCnt} môn trượt > 15%`) : pill('Trong ngưỡng kiểm soát', 'green'), `Tổng <b>${fmt(failCntTotal)} SV</b> trượt · Cao nhất: <b>${esc(worstFail?.course_code)} (${fmt(worstFail?.fail_rate, 1)}%)</b>`, donutRing(failAvg, {size: 56, stroke: 6, color: highFailCnt ? C.alert : C.good, centerText: fmt(failAvg, 0) + '%', label: 'Tỷ lệ trượt môn chung'})) +
+            statTile('Tỷ lệ hủy học phần chung', fmt(sumAll.withdrawRate, 1), '%', highWdCnt ? pill(`${highWdCnt} môn hủy ≥ 3,0%`, 'amber') : pill('Mức hủy thấp', 'green'), `Tổng <b>${fmt(sumAll.withdrawn)} lượt</b> hủy · Cao nhất: <b>${esc(worstWd?.course_code)} (${fmt(worstWd?.withdraw_rate, 1)}%)</b>`, donutRing(Math.min(100, (sumAll.withdrawRate || 0) * 10), {size: 56, stroke: 6, color: highWdCnt ? '#d97706' : C.blue, centerText: fmt(sumAll.withdrawRate, 1) + '%', label: 'Tỷ lệ hủy học phần chung'})) +
+            `</div>` +
+            `<div class="section-title"><div><h2>1 · Xếp hạng &amp; phát hiện nhanh học phần cần ưu tiên</h2><p>Chuyển giữa 5 tiêu chí để chỉ đích danh học phần nào đánh giá thấp, quá tải chỉ tiêu, trượt cao hay hủy nhiều. Nhấn vào hàng/cột để chuyển sang Bước 02.</p></div></div>` +
+            rankingCard +
+            `<div class="section-title"><div><h2>2 · Ma trận khảo sát sinh viên theo 5 tiêu chí đánh giá (TC1–TC5)</h2><p>Giải thích rõ 5 tiêu chí lấy ý kiến người học trên thang 1–5 và quét đồng thời ${scopedPortfolio.length} học phần để tìm học phần yếu toàn diện cùng tiêu chí cần cải thiện chung.</p></div></div>` +
+            card(`Biểu đồ nhiệt (Heatmap) · ${scopedPortfolio.length} học phần × 5 tiêu chí sinh viên đánh giá (TC1–TC5)`, `${esc(scopeTitle)} · ${esc(periodLabel)}`, questionHeatmapChart(D.demo.survey, periodIds, selCourse.course_id, pf.faculty_id === 'all' ? selCourse.faculty_id : pf.faculty_id, selCourse.course_code, pf.faculty_id === 'all' ? 'all' : 'faculty', scopeTitle)) +
+            `<div class="section-title"><div><h2>3 · Bảng tra cứu tổng hợp (${scopedPortfolio.length} học phần · Data Bar &amp; Sparkline)</h2><p>Đối chiếu số liệu chính xác giữa tất cả học phần kèm thanh màu độ lớn và xu hướng đánh giá 6 học kỳ. Nhấn vào dòng bất kỳ để mở Bước 02.</p></div></div>` +
+            card('Bảng tổng hợp chỉ số học phần', `${esc(scopeTitle)} · ${esc(periodLabel)}`, courseSummaryRichTable(scopedPortfolio, selCourse.course_id)) +
+            `<nav class="page-bridge" aria-label="Điều hướng mạch phân tích"><span></span><a class="bridge-link bridge-next" href="#course"><span>Bước tiếp theo · Chẩn đoán sâu 1 môn</span><b>02 · Chi tiết học phần (${esc(selCourse.course_code)}) →</b></a></nav>`;
+    }
     function decisionPanel(signal, periodLabel, ctx = {}) {
         if (!signal) return '';
         const R = signal.rules, u = signal.utilization, yoy = signal.yoy_pct;
@@ -787,20 +1054,23 @@
             sizeReason = `Tỷ lệ đăng ký chung ở mức <b>${fmt(u, 1)}%</b>, nhưng có <b>${overSections}/${signal.sections} lớp vượt 100% chỉ tiêu</b> cần cân đối lại sĩ số giữa các lớp.`;
         }
         let qualTitle = 'Chất lượng giảng dạy & học tập ổn định', qualTone = 'green', qualTag = 'Đạt chuẩn';
-        let qualReason = `Điểm đánh giá đạt <b>${fmt(signal.rating, 2)}/4</b> (TB ${esc(unitShort)}: ${fmt(signal.peer_rating, 2)})${passRate !== null && passRate !== undefined ? `, tỷ lệ qua môn đạt <b>${fmt(passRate, 1)}%</b> (điểm TK TB ${fmt(avgGrade, 2)}/10)` : ''}.`;
+        let qualReason = `Điểm đánh giá đạt <b>${fmt(signal.rating, 2)}/5</b> (TB ${esc(unitShort)}: ${fmt(signal.peer_rating, 2)})${passRate !== null && passRate !== undefined ? `, tỷ lệ qua môn đạt <b>${fmt(passRate, 1)}%</b> (điểm TK TB ${fmt(avgGrade, 2)}/10)` : ''}.`;
         if (signal.flags.includes('below_peers')) {
             qualTitle = 'Ưu tiên xem lại chất lượng giảng dạy'; qualTone = 'red'; qualTag = 'Cần cải thiện';
-            qualReason = `Điểm đánh giá chỉ đạt <b>${fmt(signal.rating, 2)}/4</b>, thấp hơn TB ${esc(unitShort)} <b>${fmt(Math.abs(gap), 2)} điểm</b> (${fmt(signal.peer_rating, 2)})${withdrawRate !== null && withdrawRate >= 3.0 ? `; tỷ lệ rút môn cao hơn mặt bằng ở mức <b>${fmt(withdrawRate, 1)}%</b>` : passRate !== null ? `; tỷ lệ qua môn đạt <b>${fmt(passRate, 1)}%</b>` : ''}.`;
+            qualReason = `Điểm đánh giá chỉ đạt <b>${fmt(signal.rating, 2)}/5</b>, thấp hơn TB ${esc(unitShort)} <b>${fmt(Math.abs(gap), 2)} điểm</b> (${fmt(signal.peer_rating, 2)})${withdrawRate !== null && withdrawRate >= 3.0 ? `; tỷ lệ rút môn cao hơn mặt bằng ở mức <b>${fmt(withdrawRate, 1)}%</b>` : passRate !== null ? `; tỷ lệ qua môn đạt <b>${fmt(passRate, 1)}%</b>` : ''}.`;
         } else if (passRate !== null && passRate !== undefined && passRate < 85) {
             qualTitle = 'Theo dõi độ khó & hỗ trợ sinh viên'; qualTone = 'amber'; qualTag = 'Qua môn thấp';
-            qualReason = `Điểm giảng dạy ổn định (<b>${fmt(signal.rating, 2)}/4</b>), nhưng tỷ lệ qua môn chỉ đạt <b>${fmt(passRate, 1)}%</b> (điểm TK TB <b>${fmt(avgGrade, 2)}/10</b>${dfShare ? `, nhóm D &amp; F chiếm ${fmt(dfShare, 1)}%` : ''}).`;
+            qualReason = `Điểm giảng dạy ổn định (<b>${fmt(signal.rating, 2)}/5</b>), nhưng tỷ lệ qua môn chỉ đạt <b>${fmt(passRate, 1)}%</b> (điểm TK TB <b>${fmt(avgGrade, 2)}/10</b>${dfShare ? `, nhóm D &amp; F chiếm ${fmt(dfShare, 1)}%` : ''}).`;
         } else if (withdrawRate !== null && withdrawRate !== undefined && withdrawRate >= 3.5) {
             qualTitle = 'Giảng dạy tốt · lưu ý tỷ lệ rút môn'; qualTone = 'amber'; qualTag = 'Rút môn cao';
-            qualReason = `Điểm đánh giá đạt <b>${fmt(signal.rating, 2)}/4</b> và qua môn <b>${fmt(passRate, 1)}%</b>, nhưng tỷ lệ rút học phần ở mức <b>${fmt(withdrawRate, 1)}%</b>.`;
+            qualReason = `Điểm đánh giá đạt <b>${fmt(signal.rating, 2)}/5</b> và qua môn <b>${fmt(passRate, 1)}%</b>, nhưng tỷ lệ rút học phần ở mức <b>${fmt(withdrawRate, 1)}%</b>.`;
         }
+        const critNote = ctx.bestCrit && ctx.worstCrit
+            ? ` Trong 5 tiêu chí khảo sát SV: điểm cao nhất là <b>${esc(ctx.bestCrit.code)} · ${esc(ctx.bestCrit.short)} (${fmt(ctx.bestCrit.val, 2)}/5)</b>, điểm thấp nhất là <b>${esc(ctx.worstCrit.code)} · ${esc(ctx.worstCrit.short)} (${fmt(ctx.worstCrit.val, 2)}/5)</b>.`
+            : '';
         const badgeTone = t => t === 'green' ? 'green' : t === 'amber' ? 'amber' : t === 'red' ? '' : 'gray';
         return `<section class="card decision-v2">` +
-            `<div class="decision-head"><span class="eyebrow" style="margin:0">ĐỀ XUẤT QUẢN LÝ &amp; HÀNH ĐỘNG</span><span class="period-pill">${esc(periodLabel)}</span></div>` +
+            `<div class="decision-head"><span class="eyebrow" style="margin:0">ĐÁNH GIÁ TỔNG HỢP &amp; ĐỀ XUẤT HÀNH ĐỘNG</span><span class="period-pill">${esc(periodLabel)}</span></div>` +
             `<div class="decision-cols">` +
                 `<div class="decision-box">` +
                     `<div class="decision-top"><span class="decision-kicker">1 · Quy mô &amp; chỉ tiêu mở lớp</span><span class="badge ${badgeTone(sizeTone)}">${esc(sizeTag)}</span></div>` +
@@ -810,7 +1080,7 @@
                 `<div class="decision-box">` +
                     `<div class="decision-top"><span class="decision-kicker">2 · Chất lượng giảng dạy &amp; kết quả học tập</span><span class="badge ${badgeTone(qualTone)}">${esc(qualTag)}</span></div>` +
                     `<div class="decision-verdict tone-${qualTone}">${esc(qualTitle)}</div>` +
-                    `<p class="decision-why">${qualReason}</p>` +
+                    `<p class="decision-why">${qualReason}${critNote}</p>` +
                 `</div>` +
             `</div>` +
             `<details class="decision-criteria"><summary>Xem tiêu chí đánh giá tự động</summary><p><b>Quy mô lớp:</b> mở thêm khi tỷ lệ đăng ký lớp ≥ ${R.fullUtilization}% và nhu cầu không giảm; giảm/gộp lớp khi đăng ký giảm ≥ ${Math.abs(R.declinePct)}% so năm trước hoặc tỷ lệ đăng ký &lt; ${R.lowUtilization}%; điều phối sĩ số khi có lớp vượt 100% chỉ tiêu. <b>Chất lượng &amp; học tập:</b> cảnh báo giảng dạy khi thấp hơn TB đơn vị ≥ ${fmt(Math.abs(R.ratingGap), 1)} điểm; lưu ý hỗ trợ học tập khi tỷ lệ qua môn &lt; 85% hoặc rút môn ≥ 3,5%.</p></details>` +
@@ -862,28 +1132,7 @@
         currentExport = trend.map(({sections, ...r}) => ({data_classification: 'SYNTHETIC_DEMO_NOT_HUST', course_code: info.course_code, ...r}));
         currentExportName = 'course_metrics_' + info.course_code;
         const sectionTable = trend.flatMap(r => r.sections.map((sec, idx) => ({sem: r.semester_label, class_no: 'Lớp ' + (idx + 1), ...sec})));
-        const portfolio = A.coursePortfolio(s, D.demo.survey, globalPeriodIds, weight);
-        const facultyPortfolio = portfolio.filter(c => c.faculty_id === f.faculty_id);
-        const activeTab = state.portfolioTab === 'all' ? 'all' : 'faculty';
-        const activeMetric = ['rating', 'enrollments', 'utilization'].includes(state.portfolioMetric) ? state.portfolioMetric : 'rating';
-        const visiblePortfolio = (activeTab === 'all' ? portfolio : facultyPortfolio)
-            .slice().sort((a, b) => activeMetric === 'rating' ? ((a.rating ?? 9) - (b.rating ?? 9)) : activeMetric === 'enrollments' ? ((b.enrollments || 0) - (a.enrollments || 0)) : ((b.utilization || 0) - (a.utilization || 0)));
         const unitShort = shortSchool(f.faculty_id, info.faculty_name);
-        const overviewCard = `<section class="card overview-card">` +
-            `<div class="overview-head">` +
-            `<div class="overview-title"><h2>So sánh học phần</h2><span class="period-pill">${esc(globalPeriodLabel)}</span></div>` +
-            `<div class="overview-controls">` +
-            `<div class="ctrl-group"><span class="ctrl-label">Tiêu chí</span><div class="segmented overview-tabs" role="tablist" aria-label="Tiêu chí so sánh">` +
-            `<button type="button" data-portfolio-metric="rating" class="${activeMetric === 'rating' ? 'active' : ''}" aria-pressed="${activeMetric === 'rating'}">Điểm đánh giá</button>` +
-            `<button type="button" data-portfolio-metric="enrollments" class="${activeMetric === 'enrollments' ? 'active' : ''}" aria-pressed="${activeMetric === 'enrollments'}">Lượt SV đăng ký</button>` +
-            `<button type="button" data-portfolio-metric="utilization" class="${activeMetric === 'utilization' ? 'active' : ''}" aria-pressed="${activeMetric === 'utilization'}">Tỷ lệ đăng ký lớp</button>` +
-            `</div></div>` +
-            `<div class="ctrl-group"><label class="ctrl-label" for="portfolio-scope">Phạm vi</label><select id="portfolio-scope" class="compact-select">` +
-            `<option value="faculty"${activeTab === 'faculty' ? ' selected' : ''}>${esc(unitShort)} (${facultyPortfolio.length})</option>` +
-            `<option value="all"${activeTab === 'all' ? ' selected' : ''}>Toàn ĐH Bách khoa (${portfolio.length})</option>` +
-            `</select></div>` +
-            `</div></div>` +
-            `<div class="card-body" style="padding-top:12px">${overviewColumnChart(visiblePortfolio, f.course_id, info.course_code, activeMetric, activeTab, unitShort)}</div></section>`;
         const boxes = A.facultyRatingBoxes(s, f.faculty_id, f.course_id);
         const outcomeTrend = A.courseOutcomeTrend(s, {course_id: f.course_id, instructor_id: 'all'});
         const totalCompleted = grades.reduce((t, r) => t + r.course_count, 0);
@@ -906,25 +1155,27 @@
         const wdVal = summary.withdrawRate;
         const wdColor = wdVal === null ? C.muted : wdVal >= 3.5 ? C.alert : wdVal >= 2.5 ? '#d97706' : C.blue;
         const wdBadge = wdVal === null ? '' : wdVal >= 3.5 ? pill('Tỷ lệ hủy cao (≥ 3,5%)') : wdVal >= 2.5 ? pill('Cần theo dõi (2,5–3,5%)', 'amber') : pill('Mức hủy thấp (< 2,5%)', 'green');
-        return hero('01 · PHÂN TÍCH HỌC PHẦN & KẾT QUẢ ĐÀO TẠO', esc(info.course_code) + ' · ' + esc(info.course_name) + '<br><span class="hero-sub">' + esc(info.faculty_name) + ' · Điểm số, đăng ký lớp, tiêu chí đánh giá &amp; xu hướng 6 kỳ</span>', 'Mạch theo dõi 3 phần tách bạch: hiện trạng điểm số và tỷ lệ đăng ký → đánh giá chi tiết 5 tiêu chí → toàn bộ xu hướng biến động qua 6 học kỳ.', 'Dữ liệu mô phỏng · seed 42', '2022–2025 · 6 học kỳ') +
-            `<div class="filters filters-compact">${courseSelect('faculty_id', 'ĐƠN VỊ (TRƯỜNG)', faculties)}${courseSelect('course_id', 'HỌC PHẦN', courses)}${courseSelect('period', 'HỌC KỲ', [['recent', '2 kỳ gần nhất'], ...semesters.slice().reverse().map(r => [r.semester_id, r.semester_label])])}<button class="button button-light" id="reset-course">Đặt lại</button></div>` +
-            overviewCard +
+        const qItems = questions
+            .filter(q => q.question_id !== 'OVERALL' && q.target !== null && q.target !== undefined && SURVEY_CRITERIA[q.question_id])
+            .map(q => ({...SURVEY_CRITERIA[q.question_id], val: q.target}))
+            .sort((a, b) => b.val - a.val);
+        const bestCrit = qItems[0] || null, worstCrit = qItems[qItems.length - 1] || null;
+        return hero('02 · CHẨN ĐOÁN SÂU TỪNG HỌC PHẦN', esc(info.course_code) + ' · ' + esc(info.course_name) + '<br><span class="hero-sub">' + esc(info.faculty_name) + ' · Bóc tách phổ điểm, từng lớp lẻ, nguyên nhân Pareto &amp; xu hướng 6 học kỳ</span>', 'Đi sâu vào cấu trúc bên trong của riêng học phần đang chọn — những thông tin chi tiết cấp lớp và nguyên nhân gốc rễ mà bảng tổng quan Bước 01 không thể hiển thị.', 'Dữ liệu mô phỏng · seed 42', '2022–2025 · 6 học kỳ') +
+            `<div class="filters filters-course-deep"><a class="button button-light" href="#portfolio">← 01 · Toàn cảnh 20 môn</a>${courseSelect('faculty_id', 'ĐƠN VỊ (TRƯỜNG)', faculties)}${courseSelect('course_id', 'HỌC PHẦN', courses)}${courseSelect('period', 'HỌC KỲ', [['recent', '2 kỳ gần nhất'], ...semesters.slice().reverse().map(r => [r.semester_id, r.semester_label])])}<button class="button button-light" id="reset-course">Đặt lại</button></div>` +
             `<div class="kpi-grid">` +
-            statTile('Điểm đánh giá (thang 4)', fmt(overall.target, 1), '/ 4', ratingBadge, `TB ${esc(unitShort)}: <b>${fmt(overall.faculty, 2)}</b> · Toàn ĐH: <b>${fmt(overall.institution, 2)}</b>`, sparkline(trend.map(r => r.rating), highlight, 2), gap !== null && gap <= A.SIGNAL_RULES.ratingGap ? 'red' : '') +
+            statTile('SV đánh giá (thang 5)', fmt(overall.target, 1), '/ 5', ratingBadge, `TB ${esc(unitShort)}: <b>${fmt(overall.faculty, 2)}</b> · Toàn ĐH: <b>${fmt(overall.institution, 2)}</b>`, sparkline(trend.map(r => r.rating), highlight, 2), gap !== null && gap <= A.SIGNAL_RULES.ratingGap ? 'red' : '') +
             statTile('Tỷ lệ đăng ký lớp', fmt(summary.capacity, 1), '%', capBadge, `<b>${fmt(summary.enrollments)} / ${fmt(summary.totalCapacity)}</b> chỉ tiêu (${summary.classes} lớp) · ${spanLine}`, sparkline(trend.map(r => r.classes ? r.utilization : null), highlight, 0), summary.overSections > 0 || (yoyVal !== null && yoyVal <= A.SIGNAL_RULES.declinePct) ? 'red' : '') +
             statTile('Tỷ lệ trượt môn (điểm F)', fmt(failVal, 1), '%', failBadge, `<b>${fmt(failCount)} / ${fmt(summary.completed)} SV</b> trượt · Qua môn: <b>${fmt(passVal, 1)}%</b>`, donutRing(failVal, {size: 56, stroke: 6, color: failColor, centerText: fmt(failVal, 0) + '%', label: 'Tỷ lệ trượt môn điểm F'}), failVal !== null && failVal > 15 ? 'red' : '') +
             statTile('Tỷ lệ hủy học phần', fmt(wdVal, 1), '%', wdBadge, `<b>${fmt(summary.withdrawn)} lượt</b> hủy / <b>${fmt(summary.enrollments + summary.withdrawn)}</b> lượt đăng ký`, donutRing(Math.min(100, (wdVal || 0) * 10), {size: 56, stroke: 6, color: wdColor, centerText: fmt(wdVal, 1) + '%', label: 'Tỷ lệ hủy học phần'}), wdVal !== null && wdVal >= 3.5 ? 'red' : '') +
             `</div>` +
-            decisionPanel(signal, periodLabel, {unitShort, overSections: summary.overSections, passRate: summary.passRate, avgFinalGrade: summary.avgFinalGrade, withdrawRate: summary.withdrawRate, dfCourse}) +
-            `<div class="section-title"><div><h2>1 · Hiện trạng điểm số &amp; mức độ đăng ký lớp (${esc(periodLabel)})</h2><p>Quan sát phổ điểm chữ A–F kèm đường cong xu hướng và mức độ đăng ký so với chỉ tiêu của từng lớp trong kỳ hiện tại.</p></div></div>` +
+            `<div class="section-title"><div><h2>1 · Cấu trúc điểm số &amp; sĩ số từng lớp lẻ (${esc(periodLabel)})</h2><p>Bóc tách hình dáng phổ điểm chữ A–F và kiểm tra cụ thể từng lớp học phần xem có lớp nào bị quá tải cục bộ hay không.</p></div></div>` +
             `<div class="grid equal">` +
             card('Phân phối điểm chữ A–F & đường xu hướng', `${esc(info.course_code)}: điểm F ${fmt(failVal, 1)}% · nhóm D & F ${fmt(dfCourse, 1)}% (TB ${esc(unitShort)}: ${fmt(dfPeer, 1)}%)`, gradeDistributionChart(grades, totalCompleted, summary.completion, info.course_code, unitShort)) +
             card('Tỷ lệ đăng ký từng lớp so với chỉ tiêu', `${esc(periodLabel)} · tổng đăng ký ${fmt(summary.enrollments)}/${fmt(summary.totalCapacity)} chỉ tiêu (${fmt(summary.capacity, 1)}%)`, capacityPairedBarChart(periodTrend)) +
             `</div>` +
-            `<div class="section-title"><div><h2>2 · Đánh giá theo 5 tiêu chí &amp; phân tích nguyên nhân trượt / hủy môn</h2><p>Quét điểm đánh giá 5 tiêu chí (Q01–Q05) trên ma trận nhiệt, sau đó chẩn đoán nhóm nguyên nhân cốt lõi khiến sinh viên trượt hoặc hủy học phần.</p></div></div>` +
-            `<section class="card overview-card"><div class="overview-head"><div class="overview-title"><h2>Biểu đồ nhiệt (Heatmap) · Học phần × 5 tiêu chí Q01–Q05</h2><span class="period-pill">${esc(globalPeriodLabel)}</span></div><div class="overview-controls"><div class="ctrl-group"><span class="ctrl-label">Phạm vi</span><div class="segmented overview-tabs" role="tablist" aria-label="Phạm vi biểu đồ nhiệt"><button type="button" data-compare-scope="faculty" class="${state.compareScope !== 'all' ? 'active' : ''}" aria-pressed="${state.compareScope !== 'all'}">${esc(unitShort)} (${facultyPortfolio.length})</button><button type="button" data-compare-scope="all" class="${state.compareScope === 'all' ? 'active' : ''}" aria-pressed="${state.compareScope === 'all'}">Toàn ĐH Bách khoa (${portfolio.length})</button></div></div></div></div><div class="card-body" style="padding-top:12px">${questionHeatmapChart(D.demo.survey, globalPeriodIds, f.course_id, f.faculty_id, info.course_code, state.compareScope === 'all' ? 'all' : 'faculty', unitShort)}</div></section>` +
+            `<div class="section-title"><div><h2>2 · Chẩn đoán nguyên nhân trượt môn &amp; hủy học phần (Pareto 80/20)</h2><p>Xác định nhóm nguyên nhân gốc rễ chiếm ~80% số trường hợp trượt điểm F hoặc hủy học phần của ${esc(info.course_code)} để ưu tiên xử lý trước.</p></div></div>` +
             card('Biểu đồ Pareto · Nguyên nhân sinh viên trượt & hủy học phần', `${esc(info.course_code)} · ${fmt(failCount + summary.withdrawn)} trường hợp (${fmt(failCount)} trượt điểm F, ${fmt(summary.withdrawn)} hủy học phần · dữ liệu mô phỏng)`, difficultyParetoChart(f.course_id, f.faculty_id, info.course_code, failCount + summary.withdrawn)) +
-            `<div class="section-title"><div><h2>3 · Xu hướng biến động qua 6 học kỳ (2022–2025)</h2><p>Gom toàn bộ chuỗi thời gian 6 kỳ tương ứng 4 chỉ số cốt lõi: điểm đánh giá, lượt đăng ký, tỷ lệ trượt môn và tỷ lệ hủy học phần.</p></div></div>` +
+            `<div class="section-title"><div><h2>3 · Diễn biến lịch sử qua 6 học kỳ (2022–2025)</h2><p>Theo dõi xu hướng dài hạn của 4 chỉ số cốt lõi để biết tình trạng hiện tại là nhất thời hay kéo dài nhiều năm.</p></div></div>` +
             `<div class="grid equal">` +
             card('Xu hướng điểm đánh giá & Boxplot phân bố đơn vị', `Vị trí ${esc(info.course_code)} trong phân bố các học phần khác thuộc ${esc(unitShort)} qua 6 kỳ`, ratingBoxplotLineChart(trend, boxes, weight, highlight, targetScopeLabel, unitShort)) +
             card('Xu hướng lượt đăng ký & số lớp mở qua 6 kỳ', `So sánh ${esc(info.course_code)} với trung bình 1 học phần thuộc ${esc(unitShort)}`, enrollmentChart(trend)) +
@@ -933,10 +1184,12 @@
             card('Xu hướng tỷ lệ trượt môn (điểm F) qua 6 kỳ', `${esc(info.course_code)}: kỳ đối chiếu ${fmt(failVal, 1)}% trượt (qua môn ${fmt(passVal, 1)}%)`, singleRateTrendChart(outcomeTrend, {kind: 'fail', color: C.alert, areaFill: 'rgba(179,38,30,0.08)', highlight, targetLabel: targetScopeLabel, unitShort})) +
             card('Xu hướng tỷ lệ hủy học phần qua 6 kỳ', `${esc(info.course_code)}: kỳ đối chiếu ${fmt(wdVal, 1)}% hủy học phần`, singleRateTrendChart(outcomeTrend, {kind: 'withdraw', color: '#c2410c', areaFill: 'rgba(194,65,12,0.09)', highlight, targetLabel: targetScopeLabel, unitShort})) +
             `</div>` +
-            tableDetails(trend, [{label: 'Học kỳ', render: r => esc(r.semester_label)}, {label: 'Lớp', number: true, render: r => r.classes}, {label: 'Lượt đăng ký', number: true, render: r => fmt(r.enrollments)}, {label: '% so kỳ trước', number: true, render: r => r.pct_change_vs_previous === null ? '—' : signed(r.pct_change_vs_previous, 1)}, {label: 'Tỷ lệ ĐK lớp', number: true, render: r => fmt(r.utilization, 1) + '%'}, {label: 'Điểm ĐG (/4)', number: true, render: r => fmt(r.rating_pooled, 2)}, {label: 'TB đơn vị', number: true, render: r => fmt(r.faculty_peer_rating, 2)}, {label: 'TB toàn ĐH', number: true, render: r => fmt(r.institution_peer_rating, 2)}], 'Xem bảng số liệu chi tiết theo học kỳ').replace('<details>', '<details class="compact-table">') +
-            tableDetails(sectionTable, [{label: 'Học kỳ', render: r => esc(r.sem)}, {label: 'Mã lớp', render: r => esc(r.section_id)}, {label: 'Ký hiệu', render: r => esc(r.class_no)}, {label: 'SV / chỉ tiêu', number: true, render: r => fmt(r.enrollments) + ' / ' + fmt(r.capacity)}, {label: 'Tỷ lệ ĐK lớp', number: true, render: r => fmt(r.utilization, 1) + '%'}, {label: 'Điểm lớp (/4)', number: true, render: r => fmt(r.rating, 2)}], 'Xem bảng chi tiết từng lớp học phần').replace('<details>', '<details class="compact-table">') +
+            `<div class="section-title"><div><h2>4 · Đánh giá tổng hợp &amp; đề xuất hành động</h2><p>Kết luận đối chiếu tự động từ quy mô lớp, phổ điểm A–F, 5 tiêu chí khảo sát sinh viên (TC1–TC5) và xu hướng 6 học kỳ của ${esc(info.course_code)}.</p></div></div>` +
+            decisionPanel(signal, periodLabel, {unitShort, overSections: summary.overSections, passRate: summary.passRate, avgFinalGrade: summary.avgFinalGrade, withdrawRate: summary.withdrawRate, dfCourse, bestCrit, worstCrit}) +
+            tableDetails(trend, [{label: 'Học kỳ', render: r => esc(r.semester_label)}, {label: 'Lớp', number: true, render: r => r.classes}, {label: 'Lượt đăng ký', number: true, render: r => fmt(r.enrollments)}, {label: '% so kỳ trước', number: true, render: r => r.pct_change_vs_previous === null ? '—' : signed(r.pct_change_vs_previous, 1)}, {label: 'Tỷ lệ ĐK lớp', number: true, render: r => fmt(r.utilization, 1) + '%'}, {label: 'Điểm ĐG (/5)', number: true, render: r => fmt(r.rating_pooled, 2)}, {label: 'TB đơn vị', number: true, render: r => fmt(r.faculty_peer_rating, 2)}, {label: 'TB toàn ĐH', number: true, render: r => fmt(r.institution_peer_rating, 2)}], 'Xem bảng số liệu chi tiết theo học kỳ').replace('<details>', '<details class="compact-table">') +
+            tableDetails(sectionTable, [{label: 'Học kỳ', render: r => esc(r.sem)}, {label: 'Mã lớp', render: r => esc(r.section_id)}, {label: 'Ký hiệu', render: r => esc(r.class_no)}, {label: 'SV / chỉ tiêu', number: true, render: r => fmt(r.enrollments) + ' / ' + fmt(r.capacity)}, {label: 'Tỷ lệ ĐK lớp', number: true, render: r => fmt(r.utilization, 1) + '%'}, {label: 'Điểm lớp (/5)', number: true, render: r => fmt(r.rating, 2)}], 'Xem bảng chi tiết từng lớp học phần').replace('<details>', '<details class="compact-table">') +
             `<details class="compact-table changes-details"><summary>Đối chiếu thiết kế với bản gốc Chapter 2 (The Big Book of Dashboards)</summary><div class="changes-table">${table(CHAPTER2_CHANGES.map(([a, b, c]) => ({a, b, c})), [{key: 'a', label: 'Trong sách'}, {key: 'b', label: 'Hạn chế khi đọc'}, {key: 'c', label: 'Cải tiến trên dashboard'}])}</div></details>` +
-            pageBridge('', 'overview');
+            pageBridge('portfolio', 'sources');
     }
     const coverage = [
         ['Quy mô, học phần & số lớp', 'Có số tổng hợp', '41.581 sinh viên bậc đại học năm 2024–2025; 124 học phần và 809 lớp blended năm 2025. Chưa có danh sách lớp.'],
@@ -961,7 +1214,7 @@
         `<div class="section-title"><div><h2>Danh mục nguồn</h2><p>Trạng thái thu thập và giới hạn phạm vi của từng nguồn công bố.</p></div><span class="source-count">${rows.length} / ${D.sources.length} nguồn</span></div><div class="filters filters-inline"><div class="filter"><label for="source-search">TÌM THEO NGUỒN, TIÊU ĐỀ HOẶC MÃ NGUỒN</label><input id="source-search" value="${esc(state.sourceSearch)}" placeholder="Ví dụ: HUST, báo cáo 2023, blended learning…" type="search"></div></div>` +
         card('Danh sách nguồn đối chiếu', 'Nhấn vào tiêu đề để mở liên kết công bố gốc', '<div class="compact-table">' + table(rows, [{label: 'Nguồn', render: r => `<a href="${urlSafe(r.source_url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a><div class="muted">${esc(r.institution)}</div>`}, {label: 'Trạng thái', render: r => `<span class="chip ${sourceStatus(r.status) === 'Đã thu thập bảng' ? 'ok' : 'missing'}">${sourceStatus(r.status)}</span>`}, {key: 'notes', label: 'Phạm vi / giới hạn'}]) + '</div>') +
         `<div class="section-title"><h2>Tải bộ bàn giao đồ án</h2></div><div class="download-list"><a class="button" href="downloads/Slide_Course_Metrics_Dashboard_IT5425.pptx" download>↓ Slide báo cáo (.pptx)</a><a class="button" href="downloads/Bao_cao_Course_Metrics_Dashboard_IT5425.docx" download>↓ Báo cáo đồ án (.docx)</a><a class="button button-light" href="downloads/hust_public_data.xlsx" download>↓ Dữ liệu thực · Excel</a><a class="button button-light" href="downloads/hust_public_data.sqlite" download>↓ SQLite</a><a class="button button-light" href="downloads/hust_data_request_templates.zip" download>↓ Mẫu xin dữ liệu HUST</a></div>` +
-        pageBridge('overview', 'course');
+        pageBridge('course', '');
     }
     let chartObserver = null;
     function observeCharts() {
@@ -989,9 +1242,9 @@
     function render() {
         const focusId = document.activeElement?.id;
         document.getElementById('navigation').innerHTML = routes.map(([id, icon, label], i) => `${i === 2 ? '<div class="nav-divider"></div><p class="nav-label">TÀI LIỆU &amp; NGUỒN</p>' : ''}<a href="#${id}" class="${state.view === id ? 'active' : ''}"${state.view === id ? ' aria-current="page"' : ''}><span class="${/^\d+$/.test(icon) ? 'nav-step' : 'nav-icon'}" aria-hidden="true">${icon}</span>${label}</a>`).join('');
-        document.getElementById('breadcrumb').textContent = routes.find(r => r[0] === state.view)?.[2] || 'Phân tích học phần';
+        document.getElementById('breadcrumb').textContent = routes.find(r => r[0] === state.view)?.[2] || 'Toàn cảnh học phần';
         document.getElementById('updated-at').textContent = '12.2026';
-        main.innerHTML = ({course, overview, standards, graduates, reference, sources}[state.view] || course)();
+        main.innerHTML = ({portfolio, course, overview, standards, graduates, reference, sources}[state.view] || portfolio)();
         const tipNode = document.getElementById('chart-tooltip');
         if (tipNode && tipNode.classList) {tipNode.classList.remove('visible'); tipNode.setAttribute('aria-hidden', 'true');}
         bindControls();
@@ -1014,17 +1267,25 @@
             if (el.dataset.courseFilter === 'course_id') state.course.instructor_id = 'all';
             render();
         }));
-        bind('portfolio-scope', event => {state.portfolioTab = event.target.value; render();});
+        bind('pf-faculty', event => {state.portfolio.faculty_id = event.target.value; render();});
+        bind('pf-period', event => {state.portfolio.period = event.target.value; state.course.period = event.target.value; render();});
+        document.getElementById('reset-portfolio')?.addEventListener('click', () => {state.portfolio = {...PORTFOLIO_DEFAULT}; state.portfolioTab = 'top10'; state.portfolioMetric = 'rating'; render();});
+        document.querySelectorAll('[data-portfolio-tab]').forEach(el => el.addEventListener('click', () => {
+            state.portfolioTab = el.dataset.portfolioTab;
+            render();
+        }));
         document.querySelectorAll('[data-portfolio-metric]').forEach(el => el.addEventListener('click', () => {
             state.portfolioMetric = el.dataset.portfolioMetric;
             render();
         }));
-        document.querySelectorAll('[data-compare-scope]').forEach(el => el.addEventListener('click', () => {
-            state.compareScope = el.dataset.compareScope;
-            render();
-        }));
         document.querySelectorAll('[data-pick-course]').forEach(el => el.addEventListener('click', () => {
-            state.course = {...state.course, faculty_id: el.dataset.pickFaculty, course_id: el.dataset.pickCourse, instructor_id: 'all'};
+            state.course = {...state.course, faculty_id: el.dataset.pickFaculty, course_id: el.dataset.pickCourse, instructor_id: 'all', period: state.view === 'portfolio' ? state.portfolio.period : state.course.period};
+            if (state.view !== 'course') {
+                state.view = 'course';
+                if (typeof location !== 'undefined') location.hash = 'course';
+                if (typeof window.scrollTo === 'function') window.scrollTo({top: 0, behavior: 'smooth'});
+                return;
+            }
             render();
         }));
         document.getElementById('reset-course')?.addEventListener('click', () => {state.course = {...COURSE_DEFAULT}; render();});
@@ -1084,9 +1345,9 @@
             introduction = 'Nguồn tham chiếu độc lập của ' + (state.reference === 'haui' ? 'HaUI' : 'UIT') + ', không phải dữ liệu HUST.';
         } else if (!id && state.view === 'graduates') {
             ids = ['hust_graduate_survey_2017', 'hust_political_studies_2023_2024', 'hust_scls_dialogue_2024'];
-        } else if (!id && state.view === 'course') {
+        } else if (!id && (state.view === 'course' || state.view === 'portfolio')) {
             ids = [];
-            introduction = 'SYNTHETIC DEMO · trường mô phỏng, seed 42. Các bảng demo do mã trong repository sinh ra, không phải số liệu HUST và không có nguồn khảo sát thực tế.';
+            introduction = 'SYNTHETIC DEMO · danh mục học phần HUST trên bộ dữ liệu mô phỏng tái lập (seed 42), phục vụ kiểm chứng mô hình phân tích.';
         }
         const rows = id ? D.sources.filter(r => r.source_id === id) : D.sources.filter(r => ids.includes(r.source_id));
         document.getElementById('source-content').innerHTML = `<p>${esc(introduction)}</p><ul>${rows.map(r => `<li><a href="${urlSafe(r.source_url)}" target="_blank" rel="noopener">${esc(r.title)} ↗</a><br>${esc(r.notes || 'Xem phạm vi và kỳ báo cáo ngay trên biểu đồ.')}</li>`).join('')}</ul><p>Với nguồn công khai: chưa tải PDF gốc hoặc đối chiếu hình ảnh. Với dữ liệu mô phỏng: các kết quả chỉ kiểm chứng phương pháp.</p><a href="#sources" id="all-sources-link">Xem toàn bộ nguồn và phần còn thiếu →</a>`;
@@ -1095,7 +1356,7 @@
     }
     function downloadRows(rows, name) {
         if (!rows.length) {toast('Không có dữ liệu để xuất trong phạm vi này.'); return;}
-        const classification = state.view === 'course' ?'SYNTHETIC_DEMO_NOT_HUST' : 'PUBLIC_REAL_SOURCE_RECORDS';
+        const classification = (state.view === 'course' || state.view === 'portfolio') ? 'SYNTHETIC_DEMO_NOT_HUST' : 'PUBLIC_REAL_SOURCE_RECORDS';
         const output = rows.map(r => ({data_classification: classification, ...r}));
         const columns = [...new Set(output.flatMap(Object.keys))];
         const cell = v => '"' + String(v ?? '').replaceAll('"', '""') + '"';
@@ -1105,8 +1366,8 @@
     function toast(message) {const el = document.getElementById('toast'); el.textContent = message; el.classList.add('visible'); setTimeout(() => el.classList.remove('visible'), 3000);}
     function readRoute() {
         const hash = location.hash.slice(1), [rawRoute, query = ''] = hash.split('?');
-        const route = rawRoute === 'demo' ? 'course' : rawRoute; /* old links to the synthetic demo keep working */
-        state.view = routes.some(r => r[0] === route) ? route : 'course';
+        const route = rawRoute === 'demo' ? 'course' : rawRoute;
+        state.view = routes.some(r => r[0] === route) ? route : 'portfolio';
         const params = new URLSearchParams(query);
         if (state.view === 'reference' && ['haui', 'uit'].includes(params.get('source'))) state.reference = params.get('source');
         render();
@@ -1117,7 +1378,7 @@
     document.getElementById('source-dialog').addEventListener('click', event => {if (event.target === event.currentTarget) event.currentTarget.close();});
     document.getElementById('print-button').addEventListener('click', () => window.print());
     let resizeTimer = 0, lastWidth = main.clientWidth;
-    window.addEventListener('resize', () => {clearTimeout(resizeTimer); resizeTimer = setTimeout(() => {if (state.view === 'course' && Math.abs(main.clientWidth - lastWidth) > 30) {lastWidth = main.clientWidth; const y = window.scrollY; render(); window.scrollTo(0, y);}}, 150);});
+    window.addEventListener('resize', () => {clearTimeout(resizeTimer); resizeTimer = setTimeout(() => {if ((state.view === 'course' || state.view === 'portfolio') && Math.abs(main.clientWidth - lastWidth) > 30) {lastWidth = main.clientWidth; const y = window.scrollY; render(); window.scrollTo(0, y);}}, 150);});
     window.addEventListener('hashchange', readRoute);
     readRoute();
 })();
